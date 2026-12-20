@@ -1,0 +1,49 @@
+{
+  "chapter": "19-input-iio",
+  "questions": [
+    {
+      "q": "某板卡有一颗温度传感器：内核需要在越过阈值时降频保护，同时应用还要读取原始采样、scale 与采样频率。下列设计最合理的是？",
+      "options": [
+        "同时独立注册 IIO、hwmon、thermal 三个设备，各自调用一次 I2C 读温度，互不共享状态。",
+        "只注册 input 设备，把温度作为 EV_ABS 事件上报，应用自行换算。",
+        "以一份带锁的采样函数为事实来源：注册 thermal zone 做保护，注册 IIO 给应用采样；hwmon 监控由 thermal 核心的 hwmon 接口提供，不再单独重复注册。",
+        "只注册 hwmon，因为 hwmon 会自动执行 trip/governor 降频策略。"
+      ],
+      "answer": 2,
+      "explain": "正确项是 C。thermal 负责策略、IIO 负责采样契约，二者应共享同一份读数与锁；thermal 核心可通过 CONFIG_THERMAL_HWMON 暴露 hwmon 兼容属性，重复注册容易产生两份不一致的温度。A 会带来多份读数和锁竞争；B 把温度错误地当成输入事件；D 错在 hwmon 只提供监控属性，不执行 trip/governor 策略。"
+    },
+    {
+      "q": "某按键驱动在中断线程里调用了 input_report_key(input, KEY_ENTER, pressed)，但 evtest 看不到任何事件，设备节点存在且能力位已设置。最可能遗漏的调用是？",
+      "options": [
+        "input_set_capability()，因为能力位必须在每次上报前重新设置。",
+        "input_set_abs_params()，按键必须按绝对轴上报。",
+        "input_register_device()，因为设备注册应在每次中断时进行。",
+        "input_sync()，它在一次事件批次末尾提交，evdev 才会把事件交给用户态。"
+      ],
+      "answer": 3,
+      "explain": "正确项是 D。input_report_*() 只把事件压入当前批次，input_sync() 才提交整批并唤醒读者。A 错在能力位在注册前设置一次即可；C 错在设备应在 probe 中注册一次，而不是中断里；B 错在按键是 EV_KEY，不需要绝对轴参数。"
+    },
+    {
+      "q": "某 IIO 温度通道按 ABI 暴露：in_temp_raw = 16，in_temp_scale = 62.5，in_temp_offset = 0；温度通道换算后的单位是毫摄氏度。用户态按公式计算，得到的温度是？",
+      "options": [
+        "16 °C。",
+        "1000 毫摄氏度，即 1 °C。",
+        "62.5 °C。",
+        "1000 °C。"
+      ],
+      "answer": 1,
+      "explain": "正确项是 B。IIO 约定先加 offset 再乘 scale：16 × 62.5 = 1000 毫摄氏度 = 1 °C。A 忽略了 scale；C 把 scale 当成温度；D 把毫摄氏度误当成摄氏度。若 raw=0 需要表示 -40 °C，则应在 offset 中填 -640（raw 码），而不是把 -40 填进 scale。"
+    },
+    {
+      "q": "关于 hwmon 与 thermal 的接口约定，下列说法正确的是？",
+      "options": [
+        "hwmon 温度属性与 thermal 的 get_temp() 都以毫摄氏度表示温度；hwmon 只提供监控属性，trip/governor 策略属于 thermal。",
+        "devm_hwmon_device_register_with_info() 返回 int 错误码，0 表示成功。",
+        "thermal 的 get_temp() 在硬中断上下文中用 spinlock 保护，因此里面可以直接 msleep() 等待 I2C 完成。",
+        "thermal 核心不会创建任何 hwmon 节点，所以必须为每个 thermal zone 再注册一个 hwmon 设备。"
+      ],
+      "answer": 0,
+      "explain": "正确项是 A。hwmon 温度与 thermal 温度都使用毫摄氏度；策略在 thermal。B 错在 devm_hwmon_device_register_with_info() 返回 struct device * 或 ERR_PTR；C 错在 thermal 更新路径持互斥锁、处于可睡眠上下文，硬中断中直接调用会出问题，更不能 msleep 在硬中断；D 错在 thermal 核心可通过 CONFIG_THERMAL_HWMON 提供 hwmon 兼容属性。"
+    }
+  ]
+}

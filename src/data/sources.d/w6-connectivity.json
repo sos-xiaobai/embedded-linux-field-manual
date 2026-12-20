@@ -1,0 +1,197 @@
+[
+  {
+    "id": "w6-netdev-h",
+    "title": "Linux v6.18 include/linux/netdevice.h",
+    "url": "https://github.com/torvalds/linux/blob/v6.18/include/linux/netdevice.h",
+    "scope": "net_device_ops、NAPI_POLL_WEIGHT、netif_napi_add() 宏/内联、NETDEV_TX_OK/BUSY 以及 skb 释放 helper 的 v6.18 声明与注释。",
+    "kind": "source-code",
+    "tier": 1
+  },
+  {
+    "id": "w6-net-dev-c",
+    "title": "Linux v6.18 net/core/dev.c",
+    "url": "https://github.com/torvalds/linux/blob/v6.18/net/core/dev.c",
+    "scope": "__dev_queue_xmit、dev_hard_start_xmit、netif_receive_skb、__napi_poll 与 NAPI 调度/预算检查的实际实现。",
+    "kind": "source-code",
+    "tier": 1
+  },
+  {
+    "id": "w6-sch-generic-c",
+    "title": "Linux v6.18 net/sched/sch_generic.c",
+    "url": "https://github.com/torvalds/linux/blob/v6.18/net/sched/sch_generic.c",
+    "scope": "qdisc enqueue/dequeue、__qdisc_run 与 sch_direct_xmit 的发送队列代码路径。",
+    "kind": "source-code",
+    "tier": 1
+  },
+  {
+    "id": "w6-skbuff-h",
+    "title": "Linux v6.18 include/linux/skbuff.h",
+    "url": "https://github.com/torvalds/linux/blob/v6.18/include/linux/skbuff.h",
+    "scope": "sk_buff 几何、dataref、skb_clone()/pskb_copy()/skb_copy() 与 napi_consume_skb() 的声明和文档注释。",
+    "kind": "source-code",
+    "tier": 1
+  },
+  {
+    "id": "w6-net-statistics",
+    "title": "Interface statistics",
+    "url": "https://docs.kernel.org/networking/statistics.html",
+    "scope": "ip -s -s link、rtnl_link_stats64、ethtool -S 等接口统计的来源与口径。",
+    "kind": "official-doc",
+    "tier": 1
+  },
+  {
+    "id": "w6-net-procfs-c",
+    "title": "Linux v6.18 net/core/net-procfs.c",
+    "url": "https://github.com/torvalds/linux/blob/v6.18/net/core/net-procfs.c",
+    "scope": "/proc/net/dev 与 /proc/net/softnet_stat 的列定义和计数来源；softnet_stat 的列随内核版本变化。",
+    "kind": "source-code",
+    "tier": 1
+  },
+  {
+    "id": "w6-ethtool-h",
+    "title": "Linux v6.18 include/linux/ethtool.h",
+    "url": "https://github.com/torvalds/linux/blob/v6.18/include/linux/ethtool.h",
+    "scope": "ethtool_ops 回调与“现代驱动不必再实现 get_drvinfo”等 v6.18 约定。",
+    "kind": "source-code",
+    "tier": 1
+  },
+  {
+    "id": "w6-ss-man",
+    "title": "ss(8) — Linux manual page",
+    "url": "https://man7.org/linux/man-pages/man8/ss.8.html",
+    "scope": "ss 查看 socket、TCP 状态与进程关联的用法。",
+    "kind": "manual",
+    "tier": 2
+  },
+  {
+    "id": "w6-cfg80211-h",
+    "title": "Linux v6.18 include/net/cfg80211.h",
+    "url": "https://github.com/torvalds/linux/blob/v6.18/include/net/cfg80211.h",
+    "scope": "cfg80211 的 Introduction 与 Device registration 文档、wiphy/wireless_dev，以及 cfg80211_ops 的 scan/connect/auth/assoc 等回调。",
+    "kind": "source-code",
+    "tier": 1
+  },
+  {
+    "id": "w6-mac80211-h",
+    "title": "Linux v6.18 include/net/mac80211.h",
+    "url": "https://github.com/torvalds/linux/blob/v6.18/include/net/mac80211.h",
+    "scope": "ieee80211_ops、ieee80211_alloc_hw()/register_hw() 与 ieee80211_rx()/tx_status 等 mac80211 驱动接口。",
+    "kind": "source-code",
+    "tier": 1
+  },
+  {
+    "id": "w6-hwsim-c",
+    "title": "Linux v6.18 drivers/net/wireless/virtual/mac80211_hwsim.c",
+    "url": "https://github.com/torvalds/linux/blob/v6.18/drivers/net/wireless/virtual/mac80211_hwsim.c",
+    "scope": "hwsim 的 radios 参数、ieee80211_alloc_hw_nm()/ieee80211_register_hw() 注册方式，以及 hwsim0 监控 netdev 的创建。",
+    "kind": "source-code",
+    "tier": 1
+  },
+  {
+    "id": "w6-reg-c",
+    "title": "Linux v6.18 net/wireless/reg.c",
+    "url": "https://github.com/torvalds/linux/blob/v6.18/net/wireless/reg.c",
+    "scope": "cfg80211 通过 request_firmware_nowait() 加载 regulatory.db 与 regulatory.db.p7s 签名、监管域规则应用。",
+    "kind": "source-code",
+    "tier": 1
+  },
+  {
+    "id": "w6-brcm80211",
+    "title": "Broadcom brcmsmac(PCIe) and brcmfmac(SDIO/USB) drivers",
+    "url": "https://wireless.docs.kernel.org/en/latest/en/users/drivers/brcm80211.html",
+    "scope": "SoftMAC（brcmsmac）与 FullMAC（brcmfmac）的对照；brcmfmac 的 SDIO/USB/PCIe 总线层、固件与 SDIO NVRAM 需求。",
+    "kind": "official-doc",
+    "tier": 1
+  },
+  {
+    "id": "w6-hostapd-conf",
+    "title": "hostapd.conf — hostapd configuration file (hostap community source mirror)",
+    "url": "https://github.com/masap/hostap/blob/master/hostapd/hostapd.conf",
+    "scope": "hostapd 配置字段语义：wpa=2、wpa_key_mgmt=SAE/WPA-PSK、ieee80211w=2 与 WPA3-Personal-only 的关系；上游托管在 w1.fi，当前链接为 GitHub 上的 hostap 社区源码镜像。",
+    "kind": "source-code",
+    "tier": 2,
+    "publisher": "hostap project (community mirror)"
+  },
+  {
+    "id": "w6-usb2-spec",
+    "title": "USB 2.0 Specification",
+    "url": "https://www.usb.org/document-library/usb-20-specification",
+    "scope": "USB 2.0 基础规范入口：描述符、枚举、传输类型与 Chapter 9 设备框架的权威依据。",
+    "kind": "specification",
+    "tier": 1,
+    "publisher": "USB Implementers Forum (USB-IF)"
+  },
+  {
+    "id": "w6-usb3-spec",
+    "title": "USB 3.2 Revision 1.1 - June 2022",
+    "url": "https://www.usb.org/document-library/usb-32-revision-11-june-2022",
+    "scope": "USB 3.2 规范入口：SuperSpeed、双总线与 USB 3 描述符/能力结构的规范依据。",
+    "kind": "specification",
+    "tier": 1,
+    "publisher": "USB Implementers Forum (USB-IF)"
+  },
+  {
+    "id": "w6-usbmon",
+    "title": "usbmon",
+    "url": "https://docs.kernel.org/usb/usbmon.html",
+    "scope": "usbmon 的 debugfs 文本接口、/dev/usbmonN 二进制接口、S/C/E 事件格式与“只反映 HCD 请求”的局限。",
+    "kind": "official-doc",
+    "tier": 1
+  },
+  {
+    "id": "w6-usb-h",
+    "title": "Linux v6.18 include/linux/usb.h",
+    "url": "https://github.com/torvalds/linux/blob/v6.18/include/linux/usb.h",
+    "scope": "usb_driver、struct urb、usb_anchor、usb_fill_*_urb、usb_alloc_coherent 与完成上下文的 v6.18 注释。",
+    "kind": "source-code",
+    "tier": 1
+  },
+  {
+    "id": "w6-usb-urb-c",
+    "title": "Linux v6.18 drivers/usb/core/urb.c",
+    "url": "https://github.com/torvalds/linux/blob/v6.18/drivers/usb/core/urb.c",
+    "scope": "usb_submit_urb() 的所有权与完成契约、GFP 选择规则、usb_kill_anchored_urbs() 的等待语义。",
+    "kind": "source-code",
+    "tier": 1
+  },
+  {
+    "id": "w6-usb-hcd-c",
+    "title": "Linux v6.18 drivers/usb/core/hcd.c",
+    "url": "https://github.com/torvalds/linux/blob/v6.18/drivers/usb/core/hcd.c",
+    "scope": "usb_hcd_giveback_urb() 在调用完成回调前解除 anchor、传递 URB 所有权并 drop 引用的顺序。",
+    "kind": "source-code",
+    "tier": 1
+  },
+  {
+    "id": "w6-usb-gadget-serial",
+    "title": "Linux Gadget Serial Driver v2.0",
+    "url": "https://docs.kernel.org/usb/gadget_serial.html",
+    "scope": "g_serial 的传统用法：modprobe g_serial、gadget 侧 /dev/ttyGS0 与 host 侧 cdc_acm 的 /dev/ttyACM0。",
+    "kind": "official-doc",
+    "tier": 1
+  },
+  {
+    "id": "w6-usb-dma",
+    "title": "USB DMA",
+    "url": "https://docs.kernel.org/driver-api/usb/dma.html",
+    "scope": "USB 缓冲区的 DMA 就绪要求、USB core 自动映射、URB_NO_TRANSFER_DMA_MAP 与 usb_alloc_coherent 的适用边界。",
+    "kind": "official-doc",
+    "tier": 1
+  },
+  {
+    "id": "w6-firmware-request",
+    "title": "request_firmware API",
+    "url": "https://docs.kernel.org/driver-api/firmware/request_firmware.html",
+    "scope": "request_firmware()/request_firmware_nowait() 的上下文、固件文件命名与 release_firmware() 约定。",
+    "kind": "official-doc",
+    "tier": 1
+  },
+  {
+    "id": "w6-rfkill",
+    "title": "rfkill - RF kill switch support",
+    "url": "https://docs.kernel.org/driver-api/rfkill.html",
+    "scope": "rfkill 的 hard block 与 soft block 区别、/dev/rfkill 与 sysfs 用户态接口。",
+    "kind": "official-doc",
+    "tier": 1
+  }
+]

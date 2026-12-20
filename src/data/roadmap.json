@@ -1,0 +1,122 @@
+{
+  "weeks": [
+    {
+      "week": 1,
+      "hours": "6–7 h",
+      "title": "先建立坐标：整机与启动",
+      "focus": "输出：手画一张“ROM → 引导 → 内核 → init → 应用”的图，并写下每一段的证据来源；开始搭 LAB 01 环境。",
+      "chapters": ["01-map", "02-boot"],
+      "lab": "lab-01-qemu"
+    },
+    {
+      "week": 2,
+      "hours": "6–7 h",
+      "title": "工具链与设备树",
+      "focus": "输出：用 readelf 检查一个交叉编译产物；反编译一个 DTB，标出 compatible、reg、interrupts、clocks。",
+      "chapters": ["03-toolchain", "04-devicetree"]
+    },
+    {
+      "week": 3,
+      "hours": "6–7 h",
+      "title": "进入内核：源码、模块与日志",
+      "focus": "输出：LAB 02 跑通；用 dynamic debug 打开自己模块的一条 dev_dbg，并解释 Kbuild 产出的 .ko 里有什么。",
+      "chapters": ["05-kernel-module"],
+      "lab": "lab-02-module"
+    },
+    {
+      "week": 4,
+      "hours": "7–8 h",
+      "title": "字符设备：把 ABI 做对",
+      "focus": "输出：LAB 03 的 misc 设备 + 用户态测试；自己列出 read/poll/ioctl 的返回值、错误码与并发边界。",
+      "chapters": ["06-char-device"],
+      "lab": "lab-03-chardev"
+    },
+    {
+      "week": 5,
+      "hours": "7–8 h",
+      "title": "设备模型：等待被匹配",
+      "focus": "输出：LAB 04 跑通；从 dmesg 与 sysfs 证明 driver 拿到了 DT 里的资源，并画出 probe 失败时的清理路径。",
+      "chapters": ["07-device-model"],
+      "lab": "lab-04-devicetree"
+    },
+    {
+      "week": 6,
+      "hours": "6–7 h",
+      "title": "中断：上半部与睡眠边界",
+      "focus": "输出：一张 GIC → irqdomain → generic IRQ → threaded handler 的路径图；写出为什么不能在硬中断里 msleep 的最小反例。",
+      "chapters": ["08-interrupts"]
+    },
+    {
+      "week": 7,
+      "hours": "7–8 h",
+      "title": "并发：先问谁在碰它",
+      "focus": "输出：为一个“中断 + 工作队列 + ioctl”共享的环形缓冲写锁与上下文分析表；跑一次 lockdep 或在代码评审中找锁顺序。",
+      "chapters": ["09-concurrency"]
+    },
+    {
+      "week": 8,
+      "hours": "7–8 h",
+      "title": "内存与 DMA：地址与所有权",
+      "focus": "输出：画出 coherent 与 streaming DMA 两种映射的所有权时间线；标出 map/unmap/sync 的配对与错误路径。",
+      "chapters": ["10-memory-dma"]
+    },
+    {
+      "week": 9,
+      "hours": "6–7 h",
+      "title": "时间与电源：让设备正确地睡",
+      "focus": "输出：给一个外设画 runtime PM 状态机（active/autosuspend/suspended），并写出 probe 失败时如何平衡引用计数。",
+      "chapters": ["11-time-pm"]
+    },
+    {
+      "week": 10,
+      "hours": "8–9 h",
+      "title": "接口与可观测性",
+      "focus": "输出：一个 epoll/eventfd 或 poll 用户态小程序；LAB 05 用 ftrace 观察一次驱动读路径。",
+      "chapters": ["12-kernel-interfaces", "25-debug-trace"],
+      "lab": "lab-05-tracing"
+    },
+    {
+      "week": 11,
+      "hours": "8–9 h",
+      "title": "把外设接进来：GPIO 与 I2C/SPI",
+      "focus": "输出：一个带 DT binding 的 I2C 传感器驱动骨架（probe/remove/regmap/读数），检查每个错误分支的资源释放。",
+      "chapters": ["17-gpio-pinctrl", "18-i2c-spi-regmap"]
+    },
+    {
+      "week": 12,
+      "hours": "6–7 h",
+      "title": "从寄存器到子系统：input/IIO/thermal",
+      "focus": "输出：按键或温度传感器应该进哪个子系统的选择表；写一个 input 或 IIO 上报路径，说清用户态看到什么。",
+      "chapters": ["19-input-iio"]
+    },
+    {
+      "week": 13,
+      "hours": "6–7 h",
+      "title": "系统视角：调度与虚拟内存",
+      "focus": "输出：用你自己的话解释 EEVDF 的 eligible/deadline、页表与缺页；找一个系统响应慢或内存涨的现场，列出观测点。",
+      "chapters": ["13-scheduler", "14-vm"]
+    },
+    {
+      "week": 14,
+      "hours": "7–8 h",
+      "title": "持久化：VFS 与块层/闪存",
+      "focus": "输出：给出一个只读 rootfs + overlay + A/B 的存储布局草图；解释 fsync、日志、UBI 与磨损均衡各自解决哪一部分问题。",
+      "chapters": ["15-vfs", "16-block-storage"]
+    },
+    {
+      "week": 15,
+      "hours": "8–9 h",
+      "title": "让“能跑”变成“不坏”：安全与测试",
+      "focus": "输出：LAB 06 的 KUnit 测试；为一个驱动列 8 条错误路径测试和 3 条信任链检查；跑 checkpatch + sparse。",
+      "chapters": ["26-security-reliability", "28-testing"],
+      "lab": "lab-06-kunit"
+    },
+    {
+      "week": 16,
+      "hours": "7–8 h",
+      "title": "收束：架构、Bring-up 与交付",
+      "focus": "输出：选一个你熟悉的驱动，画出重构后的分层/ops/状态机；写一份新板 bring-up 检查清单与可量化的验收条件。",
+      "chapters": ["29-design-patterns", "30-bringup-product"]
+    }
+  ]
+}

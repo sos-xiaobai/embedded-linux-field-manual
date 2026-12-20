@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>嵌入式 Linux 全景手册 — 从裸机到驱动架构</title>
+  <meta name="description" content="为有 STM32 裸机经验、计算机背景的 Linux 驱动工程师准备的系统学习手册：6 个阶段、30 章，覆盖启动、设备树、内核驱动、系统机制、外设子系统、调试、实时、安全与架构。">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#f3efe5">
+  <meta property="og:title" content="嵌入式 Linux 全景手册">
+  <meta property="og:description" content="从裸机到系统，把嵌入式 Linux 真正学通。30 章 · 6 阶段 · 可回溯的官方来源。">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='9' fill='%2317231e'/%3E%3Cpath d='M10 13h20M10 20h13M10 27h20' stroke='%23f3efe5' stroke-width='2.4' stroke-linecap='round'/%3E%3Ccircle cx='28' cy='20' r='3' fill='%23d95f36'/%3E%3C/svg%3E">
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('el-manual:theme');
+        var theme = saved === 'light' || saved === 'dark'
+          ? saved
+          : (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        document.documentElement.dataset.theme = theme;
+        var meta = document.querySelector('meta[name="theme-color"]');
+        if (meta) meta.setAttribute('content', theme === 'dark' ? '#0e1411' : '#f3efe5');
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="assets/styles.css?v=1d21a71dd8">
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到正文</a>
+  <div id="app">
+    <div class="boot-screen" role="status" aria-live="polite">
+      <svg class="boot-mark" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="9" fill="#17231e"/><path d="M10 13h20M10 20h13M10 27h20" stroke="#f3efe5" stroke-width="2.4" stroke-linecap="round"/><circle cx="28" cy="20" r="3" fill="#d95f36"/></svg>
+      <p class="boot-kicker">EMBEDDED LINUX FIELD MANUAL</p>
+      <p class="boot-title">正在展开整机地图…</p>
+    </div>
+  </div>
+  <div id="toast-region" class="toast-region" role="status" aria-live="polite" aria-atomic="true"></div>
+  <div id="overlay-root"></div>
+  <noscript>
+    <div class="noscript-card">
+      <h1>嵌入式 Linux 全景手册</h1>
+      <p>本手册的导航、搜索、标记进度与自测需要启用 JavaScript。请启用后刷新页面；正文与所有数据均在本目录内，无需联网即可阅读。</p>
+    </div>
+  </noscript>
+  <script src="assets/content.js?v=1d21a71dd8"></script>
+  <script src="assets/app.js?v=1d21a71dd8"></script>
+</body>
+</html>

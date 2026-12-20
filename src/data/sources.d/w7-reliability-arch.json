@@ -1,0 +1,122 @@
+[
+  {
+    "id": "w7-tfa-tbb",
+    "title": "Trusted Board Boot",
+    "url": "https://trustedfirmware-a.readthedocs.io/en/latest/design/trusted-board-boot.html",
+    "scope": "TF-A 认证框架与 Trusted Board Boot 的证书链、镜像认证概念；不绑定具体 SoC 的 OTP、熔丝或密钥存储实现。"
+  },
+  {
+    "id": "w7-uboot-fit-signature",
+    "title": "U-Boot FIT Signature Verification",
+    "url": "https://docs.u-boot.org/en/latest/usage/fit/signature.html",
+    "scope": "FIT 镜像签名与签名配置、required 公钥、CONFIG_FIT_REQUIRE_CONFIG_SIGS 及防配置混搭的机制。"
+  },
+  {
+    "id": "w7-module-signing",
+    "title": "Module signing",
+    "url": "https://docs.kernel.org/admin-guide/module-signing.html",
+    "scope": "CONFIG_MODULE_SIG*、module.sig_enforce 与模块签名强制加载的行为及密钥配置。"
+  },
+  {
+    "id": "w7-rt-configuration",
+    "title": "Real-Time Kernel configuration",
+    "url": "https://docs.kernel.org/core-api/real-time/kernel-configuration.html",
+    "scope": "实时系统集成中 cpufreq、cpuidle、NO_HZ、lockup detector、lockdep、EFI runtime 等配置对最坏延迟的影响。"
+  },
+  {
+    "id": "w7-rt-differences",
+    "title": "How realtime kernels differ",
+    "url": "https://docs.kernel.org/core-api/real-time/differences.html",
+    "scope": "PREEMPT_RT 下 sleeping spinlock、强制线程化中断与执行上下文的关键差异。"
+  },
+  {
+    "id": "w7-rt-hardware",
+    "title": "Considering hardware",
+    "url": "https://docs.kernel.org/core-api/real-time/hardware.html",
+    "scope": "内存与 cache、总线和固件等硬件层面的实时延迟噪声来源。"
+  },
+  {
+    "id": "w7-kconfig-preempt",
+    "title": "Linux v6.18 kernel/Kconfig.preempt",
+    "url": "https://github.com/torvalds/linux/blob/v6.18/kernel/Kconfig.preempt",
+    "scope": "v6.18 抢占模型与 PREEMPT_RT 的 Kconfig 定义：依赖 EXPERT、ARCH_SUPPORTS_RT，属于可选编译配置。"
+  },
+  {
+    "id": "w7-kunit-tool",
+    "title": "Running tests with kunit_tool",
+    "url": "https://docs.kernel.org/dev-tools/kunit/run_wrapper.html",
+    "scope": "kunit.py run 的 --kunitconfig、--arch、--filter、--json、--raw_output 等用法与 TAP 解析。"
+  },
+  {
+    "id": "w7-kunit-test-header",
+    "title": "Linux v6.18 include/kunit/test.h",
+    "url": "https://github.com/torvalds/linux/blob/v6.18/include/kunit/test.h",
+    "scope": "v6.18 中 KUNIT_ARRAY_PARAM、KUNIT_CASE_PARAM 与 test->param_value 的真实声明，用于核对参数化用例写法。"
+  },
+  {
+    "id": "w7-notifier-header",
+    "title": "Linux v6.18 include/linux/notifier.h",
+    "url": "https://github.com/torvalds/linux/blob/v6.18/include/linux/notifier.h",
+    "scope": "notifier_block、四类 notifier 链的上下文约束与 NOTIFY_* 返回值定义。"
+  },
+  {
+    "id": "w7-component-core",
+    "title": "Linux v6.18 drivers/base/component.c",
+    "url": "https://github.com/torvalds/linux/blob/v6.18/drivers/base/component.c",
+    "scope": "component 聚合的匹配、依赖等待与 bind/unbind 实现，补充 component 文档的 API 描述。"
+  },
+  {
+    "id": "w7-mfd-core",
+    "title": "Linux v6.18 drivers/mfd/mfd-core.c",
+    "url": "https://github.com/torvalds/linux/blob/v6.18/drivers/mfd/mfd-core.c",
+    "scope": "MFD cell 如何被创建为 platform device 并传递资源与平台数据。"
+  },
+  {
+    "id": "w7-rk8xx-core",
+    "title": "Linux v6.18 drivers/mfd/rk8xx-core.c",
+    "url": "https://github.com/torvalds/linux/blob/v6.18/drivers/mfd/rk8xx-core.c",
+    "scope": "RK8xx PMIC 的真实 MFD cell 列表：regulator、RTC、pinctrl、pwrkey、charger 等子设备拆分。"
+  },
+  {
+    "id": "w7-swupdate-description",
+    "title": "SWUpdate: syntax and tags with the default parser",
+    "url": "https://sbabic.github.io/swupdate/sw-description.html",
+    "scope": "sw-description 的 images/bootenv/software collections 双副本策略，以及 recovery_status 更新事务标记。"
+  },
+  {
+    "id": "w7-swupdate-signed",
+    "title": "SWUpdate: Update images from verified source",
+    "url": "https://sbabic.github.io/swupdate/signed_images.html",
+    "scope": "SWUpdate 对 .swu 镜像的签名校验配置与信任根，说明签名并非自动启用。"
+  },
+  {
+    "id": "w7-watchdog-api",
+    "title": "The Linux Watchdog driver API",
+    "url": "https://docs.kernel.org/watchdog/watchdog-api.html",
+    "scope": "/dev/watchdog 的用户态行为：magic close、nowayout、WDIOC_KEEPALIVE/SETTIMEOUT 等 ioctl。"
+  },
+  {
+    "id": "w7-systemd-exec",
+    "title": "systemd.exec — Execution environment configuration",
+    "url": "https://www.freedesktop.org/software/systemd/man/latest/systemd.exec.html",
+    "scope": "systemd 服务的 User、CapabilityBoundingSet、NoNewPrivileges、SystemCallFilter、ProtectSystem 等沙箱指令语义。"
+  },
+  {
+    "id": "w7-sysrq",
+    "title": "Linux Magic System Request Key Hacks",
+    "url": "https://docs.kernel.org/admin-guide/sysrq.html",
+    "scope": "Magic SysRq 的触发方式与 c、w、l 等诊断/崩溃命令，用于看门狗、hung task 与 pstore 验证。"
+  },
+  {
+    "id": "w7-rauc-using",
+    "title": "Using RAUC",
+    "url": "https://rauc.readthedocs.io/en/latest/using.html",
+    "scope": "rauc install、rauc status mark-good/mark-bad、bundle 签名与更新后确认的具体命令语义。"
+  },
+  {
+    "id": "w7-rauc-integration",
+    "title": "Integrating RAUC",
+    "url": "https://rauc.readthedocs.io/en/latest/integration.html",
+    "scope": "RAUC 与 U-Boot bootchooser 的集成，包括 BOOT_A_LEFT、BOOT_B_LEFT、BOOT_ORDER 变量及 system.conf slot 配置。"
+  }
+]

@@ -1,0 +1,49 @@
+{
+  "chapter": "04-devicetree",
+  "questions": [
+    {
+      "q": "某节点的父节点声明了 #address-cells = <2>、#size-cells = <2>，节点内写着 reg = <0x0 0x10004000 0x0 0x1000>。下列解读正确的是？",
+      "options": [
+        "起始地址为 0x0、长度为 0x10004000，后两个 cell 是中断标志。",
+        "它表示四个独立寄存器，地址依次是 0x0、0x10004000、0x0、0x1000。",
+        "起始地址为 0x10004000、大小为 0x1000：前两个 cell 是 64 位地址，后两个 cell 是 64 位大小。",
+        "这是非法写法：reg 必须恰好两个 cell，与父节点无关。"
+      ],
+      "answer": 2,
+      "explain": "正确项是 C。子节点 reg 的编码由父节点的 #address-cells 与 #size-cells 决定；2+2 表示高/低两个 cell 组成 64 位地址 0x0000000010004000，随后两个 cell 组成大小 0x1000。A、B 错在把 cell 当成独立字段或标志；D 错在 reg 的 cell 数可变，正是由父节点声明的。若父节点是 #address-cells = <1>、#size-cells = <0> 的 I2C 控制器，子节点才只写一个地址 cell。"
+    },
+    {
+      "q": "DTS 中有节点 compatible = \"acme,acme-uart\"、status = \"okay\"；驱动也在 of_match_table 中写了同一字符串，但 probe() 始终没有被调用。下列哪一项通常不会是原因？",
+      "options": [
+        "驱动既没有编入内核，也没有作为模块加载。",
+        "驱动没有在 probe 中显式调用 pinctrl_select_state() 去应用 pinctrl-0 的 default 状态。",
+        "设备树中该节点的 compatible 拼写与驱动不一致（例如大小写或逗号位置不同）。",
+        "节点所在父总线没有被填充（例如父节点兼容串不匹配任何总线驱动）。"
+      ],
+      "answer": 1,
+      "explain": "正确项是 B。pinctrl-0 声明的 default 状态通常由驱动核心在调用 probe 之前应用，因此驱动不显式调用 pinctrl_select_state() 不会阻止 probe 被调用；它最多影响引脚最终状态。A、D、C 都会让“设备或驱动”在总线上无法相遇，从而导致 probe 不被调用：驱动未加载、父总线未填充、compatible 不匹配都是常见原因。"
+    },
+    {
+      "q": "按照设备树 binding 作为 ABI 的维护规则，下列哪一项对已有 binding 的修改通常是可以接受的？",
+      "options": [
+        "保持属性名 acme,foo 不变，但把它从“高有效”改成“低有效”，并假设旧 DTS 会同步更新。",
+        "修改 compatible 字符串但不在驱动中保留旧字符串的匹配，让旧 DTB 自然失配。",
+        "删除必选属性 reg，并要求所有旧 DTS 一并删除它。",
+        "新增一个可选属性 acme,new-mode，驱动在该属性缺失时保持旧行为。"
+      ],
+      "answer": 3,
+      "explain": "正确项是 D。DT ABI 允许增量扩展 binding：新增可选属性，并在旧 DT 没写该属性时沿用旧行为；不兼容的语义修改应通过新的 compatible 区分，并让驱动同时匹配新旧。A 改变了既有属性的含义，会让旧 DTB 被错误解释；C 删除必选属性会破坏旧 DTB；B 让旧 DTB 无法匹配，等于破坏兼容性。"
+    },
+    {
+      "q": "关于设备树 overlay 的使用，下列说法最准确的是？",
+      "options": [
+        "用 label 定位的 overlay 需要基础 DTB 编译时保留符号信息（如 -@）；overlay 适合追加或启用扩展节点，但修改已 probe 设备的属性不会自动触发重新 probe，启动早期已消费的数据也不能靠它修补。",
+        "只要把 .dtbo 和 base.dtb 放在同一目录，任何 base.dtb 都能解析 &i2c0，不需要额外编译选项。",
+        "overlay 修改 /chosen/bootargs 后会立即影响已运行进程的命令行，因此可用于热更新启动参数。",
+        "overlay 只能修改既有属性，不能新增设备节点。"
+      ],
+      "answer": 0,
+      "explain": "正确项是 A。overlay 用 &label 定位时，基础 DTB 必须带符号表（编译时 -@），否则只能改用 target-path；overlay 可以新增节点、启用或禁用节点，内核的 overlay 机制会据此创建/注销设备，但已绑定驱动的设备修改属性不会自动重跑 probe，启动早期已解析的 chosen、内存等信息也不受它影响。B 错在符号信息不是自动存在的；C 错在命令行早已被消费；D 错在 overlay 可以新增节点。"
+    }
+  ]
+}

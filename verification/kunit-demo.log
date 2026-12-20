@@ -1,0 +1,26 @@
+stty: 'standard input': Inappropriate ioctl for device
+[02:11:17] Configuring KUnit Kernel ...
+[02:11:17] Building KUnit Kernel ...
+Populating config with:
+$ make ARCH=um O=.kunit-demo olddefconfig
+Building with:
+$ make all compile_commands.json scripts_gdb ARCH=um O=.kunit-demo --jobs=16
+[02:11:20] Starting KUnit Kernel (1/1)...
+[02:11:20] ============================================================
+Running tests with:
+$ .kunit-demo/linux kunit.enable=1 mem=1G console=tty kunit_shutdown=halt
+[02:11:21] ================ el-demo-ring (2 subtests) =================
+[02:11:21] [PASSED] demo_ring_fifo_wrap_test
+[02:11:21] ================ demo_ring_push_limit_test  ================
+[02:11:21] [PASSED] attempt 0 pushes into a 8-slot ring
+[02:11:21] [PASSED] attempt 1 pushes into a 8-slot ring
+[02:11:21] [PASSED] attempt 7 pushes into a 8-slot ring
+[02:11:21] [PASSED] attempt 8 pushes into a 8-slot ring
+[02:11:21] [PASSED] attempt 9 pushes into a 8-slot ring
+[02:11:21] [PASSED] attempt 17 pushes into a 8-slot ring
+[02:11:21] ============ [PASSED] demo_ring_push_limit_test ============
+[02:11:21] ================== [PASSED] el-demo-ring ===================
+[02:11:21] ============================================================
+[02:11:21] Testing complete. Ran 7 tests: passed: 7
+[02:11:21] Elapsed time: 3.546s total, 0.003s configuring, 3.374s building, 0.116s running
+

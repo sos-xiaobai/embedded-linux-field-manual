@@ -1,0 +1,308 @@
+[
+  {
+    "id": "w4-uaccess-h",
+    "title": "Linux v6.18: include/linux/uaccess.h",
+    "url": "https://github.com/torvalds/linux/blob/v6.18/include/linux/uaccess.h",
+    "scope": "copy_from_user/copy_to_user 的返回值语义、copy_struct_from_user 的可扩展结构体规则与用户指针访问接口。"
+  },
+  {
+    "id": "w4-overflow-h",
+    "title": "Linux v6.18: include/linux/overflow.h",
+    "url": "https://github.com/torvalds/linux/blob/v6.18/include/linux/overflow.h",
+    "scope": "check_add_overflow、check_mul_overflow、size_mul、array_size、struct_size 等溢出安全助手。"
+  },
+  {
+    "id": "w4-eventfd-h",
+    "title": "Linux v6.18: include/linux/eventfd.h",
+    "url": "https://github.com/torvalds/linux/blob/v6.18/include/linux/eventfd.h",
+    "scope": "eventfd_signal()、eventfd_signal_mask()、eventfd_ctx_fdget()、eventfd_ctx_put() 等内核侧 API 声明。"
+  },
+  {
+    "id": "w4-eventfd-src",
+    "title": "Linux v6.18: fs/eventfd.c",
+    "url": "https://github.com/torvalds/linux/blob/v6.18/fs/eventfd.c",
+    "scope": "eventfd 计数器、EFD_SEMAPHORE、poll 唤醒与 eventfd_signal_mask() 的具体实现。"
+  },
+  {
+    "id": "w4-poll-h",
+    "title": "Linux v6.18: include/linux/poll.h",
+    "url": "https://github.com/torvalds/linux/blob/v6.18/include/linux/poll.h",
+    "scope": "poll_wait() 的内存屏障、poll_table 结构与 poll_requested_events() 的使用约定。"
+  },
+  {
+    "id": "w4-arm64-syscall-src",
+    "title": "Linux v6.18: arch/arm64/kernel/syscall.c",
+    "url": "https://github.com/torvalds/linux/blob/v6.18/arch/arm64/kernel/syscall.c",
+    "scope": "AArch64 系统调用分发：x8 调用号、sys_call_table、compat 表与 invoke_syscall 的错误处理。"
+  },
+  {
+    "id": "w4-sysctl-kernel",
+    "title": "Documentation for /proc/sys/kernel/",
+    "url": "https://docs.kernel.org/admin-guide/sysctl/kernel.html",
+    "scope": "kernel.io_uring_disabled、io_uring_group 等 sysctl 的取值与安全语义。"
+  },
+  {
+    "id": "w4-sysfs-file-src",
+    "title": "Linux v6.18: fs/sysfs/file.c",
+    "url": "https://github.com/torvalds/linux/blob/v6.18/fs/sysfs/file.c",
+    "scope": "sysfs 属性读写入口与 sysfs_notify() 唤醒 poll 等待者的实现。"
+  },
+  {
+    "id": "w4-netlink-kernel-doc",
+    "title": "Netlink notes for kernel developers",
+    "url": "https://docs.kernel.org/core-api/netlink.html",
+    "scope": "内核 netlink 开发约定：ACK/ECHO、通知命令号、dump 一致性与属性策略校验。"
+  },
+  {
+    "id": "w4-sched-fair-src",
+    "title": "Linux v6.18: kernel/sched/fair.c",
+    "url": "https://github.com/torvalds/linux/blob/v6.18/kernel/sched/fair.c",
+    "scope": "EEVDF 实现：vruntime、avg_vruntime/lag、eligible、virtual deadline、base slice 与 vprot。"
+  },
+  {
+    "id": "w4-sched-core-src",
+    "title": "Linux v6.18: kernel/sched/core.c",
+    "url": "https://github.com/torvalds/linux/blob/v6.18/kernel/sched/core.c",
+    "scope": "调度类入口、__schedule()/context_switch() 与 nice 权重表。"
+  },
+  {
+    "id": "w4-sched-rt-src",
+    "title": "Linux v6.18: kernel/sched/rt.c",
+    "url": "https://github.com/torvalds/linux/blob/v6.18/kernel/sched/rt.c",
+    "scope": "RT 调度类、sched_rt_runtime_us/period 默认值与 RT_GROUP_SCHED 下的限流实现。"
+  },
+  {
+    "id": "w4-sched-h",
+    "title": "Linux v6.18: include/linux/sched.h",
+    "url": "https://github.com/torvalds/linux/blob/v6.18/include/linux/sched.h",
+    "scope": "task_struct、thread_info、sched_entity 等字段定义。"
+  },
+  {
+    "id": "w4-sched-debug-src",
+    "title": "Linux v6.18: kernel/sched/debug.c",
+    "url": "https://github.com/torvalds/linux/blob/v6.18/kernel/sched/debug.c",
+    "scope": "debugfs 下的 /sys/kernel/debug/sched/debug 与 base_slice_ns 等调参入口。"
+  },
+  {
+    "id": "w4-mutex-h",
+    "title": "Linux v6.18: include/linux/mutex.h",
+    "url": "https://github.com/torvalds/linux/blob/v6.18/include/linux/mutex.h",
+    "scope": "普通 mutex 与 CONFIG_PREEMPT_RT 下基于 rtmutex 的 mutex 实现差异。"
+  },
+  {
+    "id": "w4-rt-throttle-commit",
+    "title": "sched/rt: Remove default bandwidth control · torvalds/linux@5f6bd380c7bd",
+    "url": "https://github.com/torvalds/linux/commit/5f6bd380c7bdbe10f7b4e8ddcceed60ce0714c6d",
+    "scope": "v6.12 起旧的默认 RT 带宽控制被移除、RT 带宽保护改由 DL fair server 承担的提交记录。"
+  },
+  {
+    "id": "w4-man7-futex",
+    "title": "futex(2) — Linux manual page",
+    "url": "https://man7.org/linux/man-pages/man2/futex.2.html",
+    "scope": "FUTEX_LOCK_PI/FUTEX_LOCK_PI2 与用户态优先级继承锁的语义。"
+  },
+  {
+    "id": "w4-sysctl-vm",
+    "title": "Documentation for /proc/sys/vm/",
+    "url": "https://docs.kernel.org/admin-guide/sysctl/vm.html",
+    "scope": "vm.overcommit_memory、min_free_kbytes、dirty_ratio 等内存管理 sysctl 的语义。"
+  },
+  {
+    "id": "w4-mm-memory-src",
+    "title": "Linux v6.18: mm/memory.c",
+    "url": "https://github.com/torvalds/linux/blob/v6.18/mm/memory.c",
+    "scope": "缺页处理：do_anonymous_page、do_wp_page、do_fault、finish_fault、vm_insert_page 与 vmf_insert_*。"
+  },
+  {
+    "id": "w4-mm-types",
+    "title": "Linux v6.18: include/linux/mm_types.h",
+    "url": "https://github.com/torvalds/linux/blob/v6.18/include/linux/mm_types.h",
+    "scope": "vm_area_struct、mm_struct（maple tree）、vm_area_desc 等内存管理结构定义。"
+  },
+  {
+    "id": "w4-mm-h",
+    "title": "Linux v6.18: include/linux/mm.h",
+    "url": "https://github.com/torvalds/linux/blob/v6.18/include/linux/mm.h",
+    "scope": "vm_fault、vm_operations_struct、vmf_insert_* 等缺页与映射接口声明。"
+  },
+  {
+    "id": "w4-fs-h",
+    "title": "Linux v6.18: include/linux/fs.h",
+    "url": "https://github.com/torvalds/linux/blob/v6.18/include/linux/fs.h",
+    "scope": "file、file_operations（含 6.17 引入、v6.18 可用的 mmap_prepare）与 VFS 对象定义。"
+  },
+  {
+    "id": "w4-mm-oom-src",
+    "title": "Linux v6.18: mm/oom_kill.c",
+    "url": "https://github.com/torvalds/linux/blob/v6.18/mm/oom_kill.c",
+    "scope": "OOM badness 评分、oom_score_adj、oom_kill_process 与 panic_on_oom。"
+  },
+  {
+    "id": "w4-mm-filemap-src",
+    "title": "Linux v6.18: mm/filemap.c",
+    "url": "https://github.com/torvalds/linux/blob/v6.18/mm/filemap.c",
+    "scope": "page cache 读路径：filemap_read、filemap_fault、read_folio 与回读。"
+  },
+  {
+    "id": "w4-fs-locking",
+    "title": "Locking",
+    "url": "https://docs.kernel.org/filesystems/locking.html",
+    "scope": "VFS 与 vm_operations 等回调的锁、上下文与调用时机规则。"
+  },
+  {
+    "id": "w4-man7-madvise",
+    "title": "madvise(2) — Linux manual page",
+    "url": "https://man7.org/linux/man-pages/man2/madvise.2.html",
+    "scope": "MADV_DONTNEED、MADV_FREE、MADV_HUGEPAGE 等内存建议的语义。"
+  },
+  {
+    "id": "w4-man7-mallopt",
+    "title": "mallopt(3) — Linux manual page",
+    "url": "https://man7.org/linux/man-pages/man3/mallopt.3.html",
+    "scope": "M_MMAP_THRESHOLD 与 glibc 大块分配走 mmap、小块走 brk 的默认行为及动态阈值。"
+  },
+  {
+    "id": "w4-fs-namei-src",
+    "title": "Linux v6.18: fs/namei.c",
+    "url": "https://github.com/torvalds/linux/blob/v6.18/fs/namei.c",
+    "scope": "open 与路径解析：path_openat、link_path_walk、walk_component、do_open 与 openat2 解析。"
+  },
+  {
+    "id": "w4-fs-dcache-src",
+    "title": "Linux v6.18: fs/dcache.c",
+    "url": "https://github.com/torvalds/linux/blob/v6.18/fs/dcache.c",
+    "scope": "dentry 缓存、d_revalidate、d_move 与 /proc/sys/fs/dentry-state。"
+  },
+  {
+    "id": "w4-fs-open-src",
+    "title": "Linux v6.18: fs/open.c",
+    "url": "https://github.com/torvalds/linux/blob/v6.18/fs/open.c",
+    "scope": "vfs_open()/do_dentry_open() 与 file_operations->open 的调用路径。"
+  },
+  {
+    "id": "w4-fs-ext4-file",
+    "title": "Linux v6.18: fs/ext4/file.c",
+    "url": "https://github.com/torvalds/linux/blob/v6.18/fs/ext4/file.c",
+    "scope": "ext4 的 read_iter/write_iter 与 v6.18 的 ext4_file_mmap_prepare。"
+  },
+  {
+    "id": "w4-fs-ext4-fsync",
+    "title": "Linux v6.18: fs/ext4/fsync.c",
+    "url": "https://github.com/torvalds/linux/blob/v6.18/fs/ext4/fsync.c",
+    "scope": "ext4_sync_file()：数据回写、jbd2 事务提交与设备 cache flush 的 fsync 路径。"
+  },
+  {
+    "id": "w4-fs-ext4-inode",
+    "title": "Linux v6.18: fs/ext4/inode.c",
+    "url": "https://github.com/torvalds/linux/blob/v6.18/fs/ext4/inode.c",
+    "scope": "ext4 的 address_space_operations：read_folio、writepages、da_write_begin/end 与 ext4_aops。"
+  },
+  {
+    "id": "w4-ext4-admin",
+    "title": "ext4 General Information",
+    "url": "https://docs.kernel.org/admin-guide/ext4.html",
+    "scope": "ext4 挂载选项：data=ordered 默认、commit=5 默认、barrier 与 errors 行为。"
+  },
+  {
+    "id": "w4-ext4-journal",
+    "title": "3.6. Journal (jbd2)",
+    "url": "https://docs.kernel.org/filesystems/ext4/journal.html",
+    "scope": "ext4 日志（jbd2）的数据/元数据顺序与崩溃一致性。"
+  },
+  {
+    "id": "w4-path-lookup-doc",
+    "title": "Pathname lookup",
+    "url": "https://docs.kernel.org/filesystems/path-lookup.html",
+    "scope": "路径解析的 RCU-walk/REF-walk、d_revalidate、符号链接栈与解析限制。"
+  },
+  {
+    "id": "w4-mtdsuper",
+    "title": "Linux v6.18: drivers/mtd/mtdsuper.c",
+    "url": "https://github.com/torvalds/linux/blob/v6.18/drivers/mtd/mtdsuper.c",
+    "scope": "MTD 文件系统挂载：mtdN、mtd:name 与 /dev/mtdblockN 旧写法的真实含义。"
+  },
+  {
+    "id": "w4-fuse-io",
+    "title": "2. FUSE I/O Modes",
+    "url": "https://docs.kernel.org/filesystems/fuse/fuse-io.html",
+    "scope": "FUSE 的 direct-io、write-through 与 writeback-cache 三种 I/O 模式。"
+  },
+  {
+    "id": "w4-blk-mq-doc",
+    "title": "Multi-Queue Block IO Queueing Mechanism (blk-mq)",
+    "url": "https://docs.kernel.org/block/blk-mq.html",
+    "scope": "blk-mq 的软件/硬件队列、合并、调度、标签完成与完成顺序语义。"
+  },
+  {
+    "id": "w4-blk-writeback-cache",
+    "title": "Explicit volatile write back cache control",
+    "url": "https://docs.kernel.org/block/writeback_cache_control.html",
+    "scope": "REQ_PREFLUSH/REQ_FUA 与设备写缓存、fsync 的关系。"
+  },
+  {
+    "id": "w4-blk-stat",
+    "title": "Block layer statistics in /sys/block/<dev>/stat",
+    "url": "https://docs.kernel.org/block/stat.html",
+    "scope": "/sys/block/<dev>/stat 的 17 个字段与单位。"
+  },
+  {
+    "id": "w4-blk-mq-src",
+    "title": "Linux v6.18: block/blk-mq.c",
+    "url": "https://github.com/torvalds/linux/blob/v6.18/block/blk-mq.c",
+    "scope": "bio 到 request 的提交路径：blk_mq_submit_bio、blk_mq_get_new_requests 等。"
+  },
+  {
+    "id": "w4-blk-types",
+    "title": "Linux v6.18: include/linux/blk_types.h",
+    "url": "https://github.com/torvalds/linux/blob/v6.18/include/linux/blk_types.h",
+    "scope": "struct bio、bvec_iter 与 REQ_OP_*/REQ_FUA/REQ_PREFLUSH 等块层类型与标志定义。"
+  },
+  {
+    "id": "w4-mmc-queue-src",
+    "title": "Linux v6.18: drivers/mmc/core/queue.c",
+    "url": "https://github.com/torvalds/linux/blob/v6.18/drivers/mmc/core/queue.c",
+    "scope": "eMMC/SD 块设备的 blk-mq 接入：mmc_mq_ops、queue_rq 与请求完成。"
+  },
+  {
+    "id": "w4-mmc-core-src",
+    "title": "Linux v6.18: drivers/mmc/core/mmc.c",
+    "url": "https://github.com/torvalds/linux/blob/v6.18/drivers/mmc/core/mmc.c",
+    "scope": "eMMC EXT_CSD 解析与 sysfs 的 pre_eol_info、life_time 属性。"
+  },
+  {
+    "id": "w4-mtdcore-src",
+    "title": "Linux v6.18: drivers/mtd/mtdcore.c",
+    "url": "https://github.com/torvalds/linux/blob/v6.18/drivers/mtd/mtdcore.c",
+    "scope": "MTD 设备的 /proc/mtd 与 /sys/class/mtd 属性（type、size、erasesize、writesize、oobsize、ecc_strength、corrected_bits 等）。"
+  },
+  {
+    "id": "w4-ubi-abi",
+    "title": "Linux v6.18: Documentation/ABI/stable/sysfs-class-ubi",
+    "url": "https://github.com/torvalds/linux/blob/v6.18/Documentation/ABI/stable/sysfs-class-ubi",
+    "scope": "UBI 设备/卷的 sysfs 属性语义（avail_eraseblocks、bad_peb_count、max_ec 等）。"
+  },
+  {
+    "id": "w4-ubi-kconfig",
+    "title": "Linux v6.18: drivers/mtd/ubi/Kconfig",
+    "url": "https://github.com/torvalds/linux/blob/v6.18/drivers/mtd/ubi/Kconfig",
+    "scope": "UBI 磨损均衡阈值、坏块预留、fastmap、ubiblock 与 gluebi 的设计说明。"
+  },
+  {
+    "id": "w4-mtdblock-src",
+    "title": "Linux v6.18: drivers/mtd/mtdblock.c",
+    "url": "https://github.com/torvalds/linux/blob/v6.18/drivers/mtd/mtdblock.c",
+    "scope": "mtdblock 的缓存/擦写语义，以及内核对 NAND 上使用 mtdblock 的告警。"
+  },
+  {
+    "id": "w4-sysfs-block-abi",
+    "title": "Linux v6.18: Documentation/ABI/stable/sysfs-block",
+    "url": "https://github.com/torvalds/linux/blob/v6.18/Documentation/ABI/stable/sysfs-block",
+    "scope": "/sys/block/<disk>/queue/ 下 scheduler、nr_requests、logical_block_size 等属性的 ABI 说明。"
+  },
+  {
+    "id": "w4-mtd-spi-nor",
+    "title": "SPI NOR framework",
+    "url": "https://docs.kernel.org/driver-api/mtd/spi-nor.html",
+    "scope": "SPI NOR 的 SFDP 探测与 jedec,spi-nor 兼容字符串。"
+  }
+]

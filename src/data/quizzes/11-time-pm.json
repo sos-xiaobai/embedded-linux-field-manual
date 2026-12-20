@@ -1,0 +1,49 @@
+{
+  "chapter": "11-time-pm",
+  "questions": [
+    {
+      "q": "某硬中断处理函数需要在返回前等待约 50 微秒的设备建立时间，以下哪种做法最合适？",
+      "options": [
+        "调用 msleep(1)，让出 CPU 等设备稳定。",
+        "调用 fsleep(50)，让内核自动选择最合适的延时方式。",
+        "调用 usleep_range(50, 60)，精度更好。",
+        "调用 udelay(50) 忙等；硬中断上下文不能睡眠，且这个时长足够短。"
+      ],
+      "answer": 3,
+      "explain": "正确项是 D。硬中断上下文不能睡眠，只能忙等；50 微秒属于 udelay() 的适用范围。A、C 都依赖调度器唤醒；B 的 fsleep(50) 在约 10 微秒以上会选择 usleep_range()，同样会睡眠，因此不适用于硬中断。"
+    },
+    {
+      "q": "关于 hrtimer 的回调上下文与生命周期，下列说法正确的是？",
+      "options": [
+        "hrtimer 回调默认运行在 kworker 进程上下文，可以放心调用 mutex_lock() 与 msleep()。",
+        "默认回调运行在硬中断上下文，不能睡眠；慢处理应交给 workqueue 或线程化中断；hrtimer_cancel() 会等回调结束，但不会等待回调里排出的 work。",
+        "v6.18 仍要求使用 hrtimer_init() 初始化定时器，hrtimer_setup() 已被移除。",
+        "回调返回 HRTIMER_RESTART 就会立刻再次执行，不需要调用 hrtimer_forward_now() 重新安排到期时间。"
+      ],
+      "answer": 1,
+      "explain": "正确项是 B。hrtimer 默认在硬中断上下文运行，慢活应排给 workqueue；取消定时器之后还要 cancel_work_sync() 等工作结束。A 把 hrtimer 当成 workqueue；C 与 v6.18 头文件相反，当前用 hrtimer_setup()；D 错在 HRTIMER_RESTART 需要配合 hrtimer_forward_now() 重排下一次到期，否则可能立刻再次到期。"
+    },
+    {
+      "q": "驱动在 I/O 路径中调用 pm_runtime_get_sync(dev)，返回了错误码。关于此时 runtime PM 引用计数，下列说法正确的是？",
+      "options": [
+        "即使失败，usage counter 仍可能已经增加；需要 pm_runtime_put_noidle() 清理，因此更推荐 pm_runtime_resume_and_get()，它只在成功时增加计数。",
+        "返回错误说明计数没有增加，调用者无需做任何清理。",
+        "pm_runtime_get_sync() 只能在硬中断里调用，失败说明设备已经 active。",
+        "调用 pm_runtime_disable() 就能自动把计数清零，无需 put。"
+      ],
+      "answer": 0,
+      "explain": "正确项是 A。pm_runtime_get_sync() 失败时引用计数仍保持增加，直接返回会造成引用泄漏、设备再也无法 autosuspend；pm_runtime_resume_and_get() 在失败时不增加计数，因此更适合检查返回值的代码。B 与文档相反；C 混淆了调用上下文；D 的 pm_runtime_disable() 不会替你平衡 usage counter。"
+    },
+    {
+      "q": "probe 按 regulator_enable(vdd) → clk_prepare_enable(clk) → es_hw_init() 的顺序上电，其中 es_hw_init() 失败。以下哪种回滚方式正确？",
+      "options": [
+        "直接返回错误即可，devm_clk_get()/devm_regulator_get() 会自动 disable 时钟和 regulator。",
+        "先 regulator_disable(vdd)，再 clk_disable_unprepare(clk)，顺序无关紧要。",
+        "先 clk_disable_unprepare(clk)，再 regulator_disable(vdd)，然后返回错误；若随后启用 runtime PM，应先 pm_runtime_set_active() 再 pm_runtime_enable()，remove 时若设备仍 active 还要按相反顺序关电。",
+        "调用 pm_runtime_disable() 会自动回滚时钟与 regulator。"
+      ],
+      "answer": 2,
+      "explain": "正确项是 C。上电失败要按相反顺序回滚已完成的步骤：先关时钟、再关电源。devm_clk_get()/devm_regulator_get() 只托管句柄引用，不会替你 disable/enable；顺序颠倒可能让设备在时钟仍开启时失去电源；pm_runtime_disable() 只禁止状态转换，不会开关时钟或电源。"
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "chapter": "01-map",
+  "questions": [
+    {
+      "q": "关于 SoC、BSP、内核、rootfs 与工具链的职责边界，下列说法最准确的是？",
+      "options": [
+        "工具链运行在目标板上，负责把 rootfs 中的服务启动起来。",
+        "每个内核镜像只能服务一块板卡，所以板级差异必须写进 C 代码的条件编译。",
+        "BSP 是运行在内核之上的服务层，负责加载驱动模块并调用 probe。",
+        "设备树描述硬件资源，驱动通过 compatible 与资源 API 使用它们；BSP 则是把 SoC/板级差异适配到引导、内核、设备树与 rootfs 的一组工程工作。"
+      ],
+      "answer": 3,
+      "explain": "正确项是 D。BSP 不是运行时服务层，而是一组适配工作：引导配置、内核配置、DTS、板级驱动、用户态配置等都可能属于 BSP；工具链运行在开发主机上，通常不进入目标 rootfs。A 错在把工具链当成目标机上的服务；B 错在忽略设备树与多 DTB 支持同一内核；C 错在 BSP 并不“调用 probe”，probe 由内核设备模型在匹配后调用。"
+    },
+    {
+      "q": "从 STM32 裸机开发迁移到 Linux 驱动，下列哪一项最准确描述了两者的差异？",
+      "options": [
+        "在 main() 里按固定顺序初始化所有外设的做法在 Linux 中由 init/main.c 原样保留，驱动只需把代码搬进去。",
+        "中断服务程序由驱动在启动时直接写入向量表，不需要经过内核 IRQ 框架。",
+        "驱动注册 platform_driver 后由总线匹配并调用 probe()；时钟、引脚复用等资源通常要经 CCF、pinctrl 等框架获取和使能。",
+        "只要把物理地址强制转换成指针，驱动就能在任意上下文访问寄存器，不必做映射。"
+      ],
+      "answer": 2,
+      "explain": "正确项是 C。Linux 驱动是“注册后等待被调用”的组件，probe 的时机、执行上下文与资源依赖都由设备模型和声明式设备树共同决定；时钟与引脚复用通常分别由 CCF、pinctrl 等框架管理。A 错在 Linux 没有供驱动挂接的 main() 初始化序列；B 错在中断要经过 GIC、irqdomain 与通用 IRQ 层，驱动通过申请接口注册处理函数；D 错在内核启用 MMU 后外设寄存器必须通过 ioremap 等接口映射，且物理地址不能直接解引用。"
+    },
+    {
+      "q": "你登录到一块运行嵌入式 Linux 的板子，想快速确认“内核是谁、启动参数是什么、硬件描述是谁给的、PID 1 是谁”。下列哪组观测最直接？",
+      "options": [
+        "cat /proc/cmdline、cat /proc/device-tree/compatible 与 readlink /proc/1/exe（辅以 uname -a）",
+        "df -h 与 mount",
+        "dmesg | tail 与 top",
+        "uname -a 与 lsmod"
+      ],
+      "answer": 0,
+      "explain": "正确项是 A。uname -a 给出内核版本与架构；/proc/cmdline 是内核实际收到的命令行；/proc/device-tree/compatible 是根节点的 compatible 列表；readlink /proc/1/exe 指出 PID 1 的可执行文件。D 中 lsmod 只能看模块；B 看挂载与容量；C 的 dmesg 尾部与 top 是运行期状态，不能直接回答启动参数和设备树来源。"
+    },
+    {
+      "q": "一块板子上电后串口有 U-Boot 输出，说明 U-Boot 已经起来了；但某个 I2C 传感器在 sysfs 中看不到设备，probe() 也从未被调用。按本章的分层地图，下一步最合理的排查方向是？",
+      "options": [
+        "先把驱动初始化代码从 probe() 挪到内核 start_kernel() 里，确保它比中断更早执行。",
+        "先检查设备树节点与 binding：status 是否启用、compatible 是否能与驱动的 of_match_table 匹配、父总线是否被正确填充，以及驱动是否已编入内核或已加载。",
+        "用户态没有调用 ioctl()，所以寄存器还没有被映射进内核。",
+        "内核缺少 libc，所以无法访问寄存器。"
+      ],
+      "answer": 1,
+      "explain": "正确项是 B。probe 不执行属于“设备模型匹配/填充”问题，证据在 DTS、binding、of_match_table、父总线与模块加载状态中，而不是寄存器访问本身。A 错在驱动不能在 start_kernel() 中抢跑，probe 必须由匹配触发；C 错在寄存器映射由驱动在 probe 中通过 ioremap 等完成，与用户态 ioctl 无关；D 错在内核不链接用户态 libc，寄存器访问也不依赖它。"
+    }
+  ]
+}

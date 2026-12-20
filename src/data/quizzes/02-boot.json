@@ -1,0 +1,49 @@
+{
+  "chapter": "02-boot",
+  "questions": [
+    {
+      "q": "在使用 TF-A 与 U-Boot 的典型 AArch64 平台上，下列哪条启动顺序是正确的？",
+      "options": [
+        "U-Boot → Boot ROM → BL31 → Linux 内核 → init",
+        "Boot ROM → BL1 → BL2 → BL31 → U-Boot（BL33）→ Linux 内核 → init",
+        "Boot ROM → Linux 内核 → U-Boot → init",
+        "BL31 → BL1 → BL2 → U-Boot → Linux 内核 → init"
+      ],
+      "answer": 1,
+      "explain": "正确项是 B。TF-A 参考冷启动顺序为 BL1 → BL2 → BL31（可选 BL32）→ BL33（常为 U-Boot）；U-Boot 再加载内核、DTB 与 initramfs。A 把 Boot ROM 与 U-Boot 的先后颠倒；C 把内核放在 U-Boot 之前；D 把常驻 EL3 的 BL31 错放到 BL1 之前。实际平台可能裁剪其中若干段，但这四项中只有 B 符合典型流程。"
+    },
+    {
+      "q": "关于 AArch64 引导程序跳入 Linux 内核时必须满足的条件，下列哪一项最准确？",
+      "options": [
+        "x0 指向内核加载地址；MMU 开启；IRQ 使能；内核运行在 EL3。",
+        "x0 指向 initramfs；x1 指向 DTB；MMU 关闭；内核运行在安全世界。",
+        "DTB 可放在任意物理地址、大小不限；只要 x0 为 0 即可。",
+        "x0 指向 DTB 的物理地址，x1–x3 为 0；MMU 关闭，中断屏蔽，内核以非安全 EL2 或 EL1 进入。"
+      ],
+      "answer": 3,
+      "explain": "正确项是 D。arm64 启动文档要求：主 CPU 跳到 Image 第一条指令，x0 是 DTB 物理地址，x1–x3 为 0；CPU 为非安全 EL2（推荐）或 EL1，MMU 关闭、PSTATE.DAIF 全屏蔽；DTB 还需 8 字节对齐且不超过 2 MB。A 错在 MMU 开启、运行于 EL3；B 错在寄存器约定与安全世界；C 错在 DTB 有对齐、大小与位置限制，x0 也不能为 0。"
+    },
+    {
+      "q": "某板卡启动时既传入了一个包含 /init 的 initramfs，又在 bootargs 中写了 root=/dev/mmcblk0p2。按 v6.18 init/main.c 的行为，下列描述最准确的是？",
+      "options": [
+        "内核把 initramfs 解包进 rootfs；若存在可执行的 /init（或 rdinit= 指定了程序），先把它作为 PID 1 运行；否则才调用 prepare_namespace() 挂载 root=，并依次尝试 init=、/sbin/init 等。",
+        "内核总是先用 root= 挂载 eMMC 根分区，再执行 initramfs 里的 /init。",
+        "/init 总是被内核忽略，rootfs 只由 root= 决定。",
+        "必须先执行 /sbin/init，initramfs 只在挂载失败后作为救援 shell 使用。"
+      ],
+      "answer": 0,
+      "explain": "正确项是 A。kernel_init_freeable() 会等待 initramfs 解包并检查 ramdisk_execute_command（默认 /init）；若不可执行才 prepare_namespace() 挂载 root=，随后 kernel_init 按 init=、CONFIG_DEFAULT_INIT、/sbin/init、/etc/init、/bin/init、/bin/sh 回退。B 错在顺序颠倒；C 错在 /init 存在时优先级更高；D 错在 initramfs 的 /init 不是挂载失败后的兜底，而是早期用户态入口。"
+    },
+    {
+      "q": "U-Boot 能正常进入命令行，打印 Starting kernel ... 之后串口再无任何输出。下列下一步最合理的是？",
+      "options": [
+        "直接重装 rootfs，因为问题一定出在 /sbin/init。",
+        "删除 U-Boot，改为让 Boot ROM 直接引导内核。",
+        "用 earlycon 建立早期观测，并核对 Image 类型、加载地址与 DTB 是否符合 AArch64 启动约定；此时还不能把问题归到 rootfs 或 init。",
+        "说明内核不支持 AArch64，改用 32 位 ARM 内核。"
+      ],
+      "answer": 2,
+      "explain": "正确项是 C。Starting kernel ... 只证明 U-Boot 已经准备跳转；此后无输出可能来自内核最早阶段、DTB、加载地址或 earlycon/console 配置，尚未走到挂载 rootfs 与执行 init。A 把问题提前归因于 rootfs；B 去掉了有用的引导工具且不能解决根因；D 没有依据，且 Image/DTB/启动约定才是应先核对的条件。"
+    }
+  ]
+}

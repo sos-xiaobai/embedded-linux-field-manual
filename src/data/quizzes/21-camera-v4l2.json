@@ -1,0 +1,49 @@
+{
+  "chapter": "21-camera-v4l2",
+  "questions": [
+    {
+      "q": "关于 Media Controller 的 entity、pad 与 link，下列说法正确的是？",
+      "options": [
+        "entity 表示一块 DMA buffer，pad 表示寄存器，link 表示中断号。",
+        "entity 是可独立配置的媒体对象（subdev、video node 等），pad 是 sink/source 端口，link 把 source pad 连到 sink pad；可用管线要从 video node 的 sink pad 沿启用的 link 一路回溯到 Sensor 的 source pad。",
+        "media graph 完全由用户态通过 media-ctl 创建，内核驱动不参与 entity/pad/link 的注册。",
+        "link 的 flags 不影响取流，所有 link 创建后都永久启用且不可修改。"
+      ],
+      "answer": 1,
+      "explain": "正确项是 B。entity/pad/link 描述的是控制拓扑，buffer 属于 VB2 数据面。A 把概念全混了；C 错在 entity/pad/link 由驱动注册，media-ctl 只读或配置其状态；D 错在 link 有 ENABLED/IMMUTABLE 等 flags，是否启用会直接影响管线是否连通。"
+    },
+    {
+      "q": "Sensor 驱动调用 v4l2_async_register_subdev_sensor()，CSI 主机注册了 v4l2_async_notifier 并在 .complete 回调中创建 media link 与 /dev/videoX。关于这个 .complete 回调，下列理解正确的是？",
+      "options": [
+        "当 notifier 等待的所有远端 subdev 都已成功绑定后调用一次；此时才适合创建 link 并注册 video node。",
+        "每收到一帧图像都会调用一次，适合在其中把帧交给用户态。",
+        "它表示 Sensor 已经开始 streaming，因此不需要再实现 enable_streams()。",
+        "只要 CSI 驱动 probe 成功就立即调用，与 Sensor 是否注册无关。"
+      ],
+      "answer": 0,
+      "explain": "正确项是 A。async 的 complete 是“所有期望的远端 subdev 已就绪”的通知，不是每帧回调，也不保证已经开始流；流控仍由 enable_streams()/disable_streams() 完成。B 把它当成帧完成回调；C 混淆绑定与 streaming；D 忽略了对远端 subdev 的等待。"
+    },
+    {
+      "q": "关于 VB2 中 mmap 与 DMA-BUF 的所有权，下列说法正确的是？",
+      "options": [
+        "mmap 后 buffer 的物理页归用户态所有，应用可以在 REQBUFS(0) 之后继续安全访问原映射。",
+        "导入 DMA-BUF 时，VB2 会把导出方内存复制到自己的 MMAP buffer 中，因此不需要同步。",
+        "应用在 REQBUFS 后可通过 VIDIOC_EXPBUF 把 buffer 导出为 dma-buf fd；另一设备以 V4L2_MEMORY_DMABUF 导入时直接共享同一块内存而不复制，双方需用 fence/CPU access 等机制同步，最后一个引用释放后内存才能回收。",
+        "dma-buf fd 只在本进程有效，关闭后导出方必须立刻释放内存，即使还有其他设备正在使用。"
+      ],
+      "answer": 2,
+      "explain": "正确项是 C。mmap buffer 由内核分配、所有权在 VB2，应用仅获得访问权；REQBUFS(0) 后不能继续访问。DMA-BUF 通过 fd 引用共享内存，导入不复制，但需要 fence/缓存同步，内存延后到最后一个引用释放才回收。A、B、D 分别错在所有权、复制语义与 fd 引用回收。"
+    },
+    {
+      "q": "在 Linux v6.18 中，为一个新写的摄像头 Sensor 驱动实现“开始/停止流”时，下列做法最符合当前 API 约定的是？",
+      "options": [
+        "只实现 v4l2_subdev_video_ops.s_stream()，并让调用方直接调用它；enable_streams 不需要。",
+        "实现 enable_streams() 但不实现 disable_streams()，由框架自动补上。",
+        "在 video node 的 buf_queue() 回调里直接写 Sensor 的 streaming 寄存器，不需要 subdev 流控。",
+        "在 v4l2_subdev_pad_ops 中实现 enable_streams()/disable_streams()，并在 video ops 中把 .s_stream 指向 v4l2_subdev_s_stream_helper 以兼容旧调用方；调用方优先用 v4l2_subdev_enable_streams()/disable_streams()。"
+      ],
+      "answer": 3,
+      "explain": "正确项是 D。v6.18 中 s_stream 已标注为 deprecated，新驱动应以 enable_streams/disable_streams 为主，并用 v4l2_subdev_s_stream_helper 兼容旧调用方；v4l2_subdev_init_finalize() 还会检查两者必须同时实现。A 是旧式做法；C 破坏 subdev 分层；B 会在初始化检查时报错。"
+    }
+  ]
+}

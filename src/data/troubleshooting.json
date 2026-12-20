@@ -1,0 +1,62 @@
+[
+  {
+    "symptom": "驱动 probe 根本没有被调用",
+    "hint": "先核对 DT compatible 与 of_match_table、driver 是否注册成功，再看 deferred probe 与内核日志。",
+    "primary": "07-device-model",
+    "chapterIds": ["07-device-model", "04-devicetree", "18-i2c-spi-regmap"]
+  },
+  {
+    "symptom": "中断没来，或者一来就停不下来",
+    "hint": "从引脚复用、触发类型与极性、irqdomain 映射，到 handler 返回值逐层排查。",
+    "primary": "08-interrupts",
+    "chapterIds": ["08-interrupts", "04-devicetree", "17-gpio-pinctrl"]
+  },
+  {
+    "symptom": "DMA 数据偶尔错，CPU 看 buffer 却正常",
+    "hint": "先查 buffer 所有权与 cache 同步，再查 DMA mask、IOMMU 和描述符生命周期。",
+    "primary": "10-memory-dma",
+    "chapterIds": ["10-memory-dma", "09-concurrency", "08-interrupts"]
+  },
+  {
+    "symptom": "系统休眠后醒不来，或外设唤醒失效",
+    "hint": "核对 runtime PM 引用计数、唤醒源、suspend 回调顺序以及时钟/regulator 依赖。",
+    "primary": "11-time-pm",
+    "chapterIds": ["11-time-pm", "08-interrupts", "07-device-model"]
+  },
+  {
+    "symptom": "用户态 read 乱码、偶发 EFAULT 或越界",
+    "hint": "先看 copy_to/from_user 返回值与长度/偏移边界，再查并发下的 buffer 生命周期。",
+    "primary": "06-char-device",
+    "chapterIds": ["06-char-device", "12-kernel-interfaces", "09-concurrency"]
+  },
+  {
+    "symptom": "系统偶发卡顿，实时线程延迟抖动大",
+    "hint": "先测延迟分布，再用 rtla/ftrace 找不可抢占区、锁竞争、缺页与中断来源。",
+    "primary": "27-realtime",
+    "chapterIds": ["27-realtime", "25-debug-trace", "09-concurrency"]
+  },
+  {
+    "symptom": "掉电后文件系统损坏，或升级后无法启动",
+    "hint": "先明确 fsync/rename 语义与介质特性，再区分掉电一致性、磨损与 A/B/回滚设计。",
+    "primary": "15-vfs",
+    "chapterIds": ["15-vfs", "16-block-storage", "26-security-reliability"]
+  },
+  {
+    "symptom": "Wi‑Fi 扫描不到网络，或认证一直失败",
+    "hint": "按驱动/固件 → 监管域 → 认证 → DHCP 分层查；先看 dmesg、iw dev 与 wpa_supplicant 日志。",
+    "primary": "23-wifi",
+    "chapterIds": ["23-wifi", "22-networking", "24-usb"]
+  },
+  {
+    "symptom": "摄像头没有图像，或高帧率下丢帧",
+    "hint": "先核对 media graph 链接与 subdev 协商格式，再看 VB2 buffer 数量、ISP/CSI 时钟与带宽。",
+    "primary": "21-camera-v4l2",
+    "chapterIds": ["21-camera-v4l2", "18-i2c-spi-regmap", "10-memory-dma"]
+  },
+  {
+    "symptom": "板子上电后串口没有输出，卡在启动早期",
+    "hint": "先用启动阶段表判断是 ROM、U-Boot、内核还是 init；确认串口复用、earlycon 与 bootargs。",
+    "primary": "02-boot",
+    "chapterIds": ["02-boot", "03-toolchain", "04-devicetree"]
+  }
+]

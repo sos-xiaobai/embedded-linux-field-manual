@@ -1,0 +1,49 @@
+{
+  "chapter": "24-usb",
+  "questions": [
+    {
+      "q": "关于 USB 枚举与接口驱动 `probe()` 的关系，下列说法正确的是？",
+      "options": [
+        "`probe()` 在枚举之前调用，由驱动自己通过控制传输读取设备描述符并分配地址",
+        "USB core 在端点 0 上用控制传输读取设备/配置描述符、分配地址并执行 SET_CONFIGURATION，接口驱动 `probe()` 在设备配置完成后才被调用",
+        "配置描述符只包含 VID/PID 与设备类，接口与端点信息都在设备描述符里",
+        "一个设备的接口驱动在 `SET_CONFIGURATION` 之前就已经绑定并可以收发数据"
+      ],
+      "answer": 1,
+      "explain": "正确项是 B。枚举（GET_DESCRIPTOR、SET_ADDRESS、SET_CONFIGURATION 等）由 USB core 在端点 0 完成，之后才为各 interface 匹配驱动并调用 `probe()`。A 错在顺序颠倒，且地址分配属于 USB core；C 错在接口与端点描述符嵌在配置描述符集合中，由 `wTotalLength` 覆盖；D 错在接口在配置生效后才存在，驱动不能在配置前收发数据。"
+    },
+    {
+      "q": "关于 `usb_submit_urb()` 与完成回调，下列说法正确的是？",
+      "options": [
+        "完成回调可能在原子上下文执行，不能睡眠；需要重提交时通常用 `GFP_ATOMIC`，断开时可借助 `usb_kill_anchored_urbs()` 等待所有回调结束",
+        "提交成功后驱动仍可随时修改 `urb->transfer_buffer`，只要在完成回调里再检查一次",
+        "`usb_kill_urb()` 只是异步清除，返回时完成回调一定尚未执行",
+        "`usb_submit_urb()` 返回 0 表示传输已经完成，可以马上读取 `urb->status`"
+      ],
+      "answer": 0,
+      "explain": "正确项是 A。URB 提交后所有权转给 USB core/HCD，完成回调可能处于原子上下文，重提交用 `GFP_ATOMIC`；`usb_kill_anchored_urbs()` 会等待 anchor 上的回调结束。D 错在返回 0 仅表示已入队，`urb->status` 只在回调里有效；B 错在提交后到回调前驱动不能改动 URB 字段或复用缓冲；C 错在 `usb_kill_urb()` 是同步等待，而 `usb_unlink_urb()` 才是异步取消。"
+    },
+    {
+      "q": "在 host 驱动的 `disconnect()` 中，代码先 `usb_kill_anchored_urbs(&dev->rx_anchor)`，再 `usb_free_urb()`、`kfree(rx_buf)`、`kfree(dev)`；完成回调中在重提交前再次调用 `usb_anchor_urb()`。下列判断正确的是？",
+      "options": [
+        "这个顺序是错的：应先 `kfree(rx_buf)` 再 kill，以尽快释放内存",
+        "完成回调可以直接用 `GFP_KERNEL` 重新提交，因为回调运行在进程上下文",
+        "这个顺序是对的：kill 返回后不再有回调，才能释放缓冲区与私有数据；完成回调前核心已把 URB 从 anchor 解除，所以重提交前要重新 anchor",
+        "完成回调不需要检查 `urb->status`，只要无条件重提交就能保证可靠"
+      ],
+      "answer": 2,
+      "explain": "正确项是 C。`usb_kill_anchored_urbs()` 会等该 anchor 上的完成回调退出再返回，因此之后释放 `rx_buf` 与 `dev` 是安全的；URB 在完成回调前会被 unanchor，重新提交前需再次 `usb_anchor_urb()`。A 错在提前释放会让在途 DMA/回调访问已释放内存；B 错在完成回调可能在中断/软中断上下文，必须用 `GFP_ATOMIC`；D 错在不检查 `urb->status` 会在取消/断开后反复重提交，并可能掩盖协议错误。"
+    },
+    {
+      "q": "你用 configfs 创建了一个 ACM + ECM 的复合 gadget，UDC 绑定成功，host 的 `lsusb` 只看到 ACM 功能，没有 ECM 的接口。最应该优先检查什么？",
+      "options": [
+        "必须为每个 function 各绑定一个 UDC，复合设备不能共享同一个 UDC",
+        "把 usbmon 的文本格式从 `1u` 改成 `1t` 才能看到第二个接口",
+        "修改 wpa_supplicant 的 `key_mgmt` 以启用 ECM",
+        "ECM function 是否真的创建成功、是否在 `configs/c.1/` 下建立了符号链接，以及 UDC/配置是否支持所需端点；可用 `lsusb -v` 核对接口与端点"
+      ],
+      "answer": 3,
+      "explain": "正确项是 D。一个 gadget 可以包含多个 function，但每个 function 必须建好并链接进同一个 configuration，且 UDC 要能提供所需端点；`lsusb -v` 可确认 host 实际看到的 interface 与 endpoint。A 错在一个 UDC 绑定一个 gadget，而一个 gadget 可含多个 function；C 与 ECM 无关，`key_mgmt` 属于 Wi‑Fi 配置；B 错在 usbmon 文本格式不影响设备枚举与描述符。"
+    }
+  ]
+}

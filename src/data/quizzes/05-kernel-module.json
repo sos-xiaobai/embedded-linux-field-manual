@@ -1,0 +1,49 @@
+{
+  "chapter": "05-kernel-module",
+  "questions": [
+    {
+      "q": "关于内核模块的 init/exit 返回值与加载行为，下列说法正确的是？",
+      "options": [
+        "init 返回正数时，内核会把它当作错误并拒绝加载该模块",
+        "init 返回负数时，模块仍保持加载，只是不会被设备绑定",
+        "exit 返回 int，可以用非零返回值阻止 rmmod 卸载模块",
+        "init 应返回 0 或负 errno；返回正数时内核会告警，但仍继续加载"
+      ],
+      "answer": 3,
+      "explain": "正确项是 D。Linux v6.18 的 do_init_module() 在 init 返回负数时走失败路径并释放模块；返回正数时只打印“应遵循 0/-E 约定”的警告，然后仍然加载。A 错在把正数当失败；B 错在负数不会保留模块；C 错在 module_exit 的退出函数返回 void，卸载能否发生由 delete_module 的状态与引用计数检查决定，不由 exit 的返回值决定。"
+    },
+    {
+      "q": "某驱动在初始化中写了下面的代码：\n\n    demo_class = class_create(\"demo\");\n    if (!demo_class) {\n        pr_err(\"class_create failed\\n\");\n        return -ENOMEM;\n    }\n\n关于这段代码在 Linux v6.18 下的问题，判断正确的是？",
+      "options": [
+        "没有问题；class_create() 失败时返回 NULL，且只接受一个参数",
+        "class_create() 失败时返回错误指针；应先用 IS_ERR() 判断，再用 PTR_ERR() 取 errno，否则会把错误指针当成功",
+        "class_create() 的返回值是 int，根本不能赋给指针",
+        "必须写成 class_create(THIS_MODULE, \"demo\")，否则编译不过"
+      ],
+      "answer": 1,
+      "explain": "正确项是 B。v6.18 中 class_create() 只接受类名一个参数，返回 struct class *，失败时返回 ERR_PTR 形式的错误指针；用取反判断会漏掉错误，随后解引用错误指针会崩溃。A 错在失败表示；C 错在返回类型；D 是旧版 class_create(THIS_MODULE, name) 的写法，在 v6.18 已不存在。"
+    },
+    {
+      "q": "insmod hello.ko 成功、日志也正常，但 rmmod hello 报“模块正在使用”。最合理的排查判断是？",
+      "options": [
+        "hello_init() 曾返回负值，因此模块一直处于半加载状态",
+        "说明该模块在 Kconfig 中配置成了内建，必须先改 .config",
+        "模块仍被引用：例如某个进程还打开着该驱动暴露的设备节点（fops.owner 持有模块引用），或队列/定时器等仍持有引用",
+        "说明 MODULE_LICENSE 写错了，内核拒绝卸载非 GPL 模块"
+      ],
+      "answer": 2,
+      "explain": "正确项是 C。delete_module 在 try_stop_module() 中检查引用计数，有额外引用时返回忙；打开的设备文件会通过 fops_get() 持有 fops.owner 的模块引用。A 错在 init 返回负值会释放模块，不会留下可 rmmod 的半加载状态；B 错在内建模块没有 .ko 可供 insmod；D 错在许可证影响符号链接与 taint，不是卸载报“忙”的常规原因。"
+    },
+    {
+      "q": "关于 Kconfig/Kbuild 与树外模块构建，下列说法正确的是？",
+      "options": [
+        "用户可见的功能开关宜用 depends on 表达依赖；select 会强行打开被选符号，可能绕过其依赖，应谨慎使用",
+        "Kconfig 的 tristate 只有 y 和 n 两种取值",
+        "在 Makefile 中写 obj-m += hello.o，会把这个模块编译进 vmlinux",
+        "运行 make modules_prepare 之后，目标内核树的 Module.symvers 一定已经完整生成"
+      ],
+      "answer": 0,
+      "explain": "正确项是 A。C 错在 obj-m 生成的是可加载 .ko，内建需要 obj-y；B 错在 tristate 有 y/m/n 三种取值；D 错在 modules_prepare 只准备树外模块所需信息，并不生成 Module.symvers，启用 CONFIG_MODVERSIONS 时仍需完整构建。"
+    }
+  ]
+}

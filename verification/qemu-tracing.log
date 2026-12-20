@@ -1,0 +1,127 @@
+=== EL LAB READY ===
+~ # echo READY
+READY
+~ # ls /sys/kernel/debug/dynamic_debug/control
+[0;0m/sys/kernel/debug/dynamic_debug/control[m
+~ # ls /sys/kernel/tracing/available_tracers
+[0;0m/sys/kernel/tracing/available_tracers[m
+~ # insmod /tests/demo_chardev.ko
+~ # echo "module demo_chardev +p" > /sys/kernel/debug/dynamic_debug/control
+~ # grep demo_chardev /sys/kernel/debug/dynamic_debug/control | head -n 6
+demo_chardev.c:118 [demo_chardev]demo_write =p "write %zu bytes, avail=%d\n"
+demo_chardev.c:159 [demo_chardev]demo_ioctl =p "reset\n"
+demo_chardev.c:74 [demo_chardev]demo_read =p "read %zu bytes, avail=%d\n"
+~ # /tests/test_chardev >/tmp/test.log 2>&1
+~ # dmesg | tail -n 18
+demo_chardev: loading out-of-tree module taints kernel.
+demo_chardev: registered /dev/el_demo (buffer 1024 bytes)
+demo_chardev: write 5 bytes, avail=5
+demo_chardev: read 5 bytes, avail=0
+demo_chardev: reset
+demo_chardev: write 768 bytes, avail=768
+demo_chardev: read 768 bytes, avail=0
+demo_chardev: write 768 bytes, avail=768
+demo_chardev: read 768 bytes, avail=0
+demo_chardev: reset
+demo_chardev: write 1024 bytes, avail=1024
+demo_chardev: reset
+demo_chardev: write 3 bytes, avail=3
+demo_chardev: read 3 bytes, avail=0
+demo_chardev: reset
+demo_chardev: write 4 bytes, avail=4
+demo_chardev: read 4 bytes, avail=0
+demo_chardev: reset
+~ # echo "module demo_chardev -p" > /sys/kernel/debug/dynamic_debug/control
+~ # echo ===FTRACE===
+===FTRACE===
+~ # cd /sys/kernel/tracing
+/sys/kernel/tracing # echo 0 > tracing_on
+/sys/kernel/tracing # echo nop > current_tracer
+/sys/kernel/tracing # echo > trace
+/sys/kernel/tracing # cat available_filter_functions | grep -E "demo_(read|write
+|poll|ioctl)"
+demo_poll [demo_chardev]
+demo_read [demo_chardev]
+demo_ioctl [demo_chardev]
+demo_write [demo_chardev]
+/sys/kernel/tracing # echo function_graph > current_tracer
+/sys/kernel/tracing # echo "demo_read demo_write" > set_ftrace_filter
+/sys/kernel/tracing # echo 1 > tracing_on
+/sys/kernel/tracing # /tests/test_chardev >/dev/null
+/sys/kernel/tracing # echo 0 > tracing_on
+/sys/kernel/tracing # cat trace | head -n 45
+# tracer: function_graph
+#
+# CPU  DURATION                  FUNCTION CALLS
+# |     |   |                     |   |   |   |
+ 0) # 1342.112 us |  demo_write [demo_chardev]();
+ 0) + 23.152 us   |  demo_read [demo_chardev]();
+ 0)   3.632 us    |  demo_write [demo_chardev]();
+ 0)   2.640 us    |  demo_read [demo_chardev]();
+ 0)   2.688 us    |  demo_write [demo_chardev]();
+ 0)   2.608 us    |  demo_read [demo_chardev]();
+ 0)   2.080 us    |  demo_read [demo_chardev]();
+ 0)   2.800 us    |  demo_write [demo_chardev]();
+ 0)   1.984 us    |  demo_write [demo_chardev]();
+ 0)   2.016 us    |  demo_write [demo_chardev]();
+ 0)   3.232 us    |  demo_read [demo_chardev]();
+ ------------------------------------------
+ 0)   test_ch-58   =>   test_ch-59  
+ ------------------------------------------
+
+ 0)               |  demo_read [demo_chardev]() {
+ ------------------------------------------
+ 0)   test_ch-59   =>   test_ch-58  
+ ------------------------------------------
+
+ 0) ! 131.968 us  |  demo_write [demo_chardev]();
+ ------------------------------------------
+ 0)   test_ch-58   =>   test_ch-59  
+ ------------------------------------------
+
+ 0) @ 203090.0 us |  } /* demo_read [demo_chardev] */
+/sys/kernel/tracing # echo nop > current_tracer
+/sys/kernel/tracing # echo > set_ftrace_filter
+/sys/kernel/tracing # echo ===KPROBE===
+===KPROBE===
+/sys/kernel/tracing # echo > trace
+/sys/kernel/tracing # echo > kprobe_events
+/sys/kernel/tracing # echo "p:el_demo_read demo_read" >> kprobe_events
+/sys/kernel/tracing # echo "r:el_demo_ret demo_read \$retval" >> kprobe_events
+/sys/kernel/tracing # cat kprobe_events
+p:kprobes/el_demo_read demo_read
+r10:kprobes/el_demo_ret demo_read arg1=$retval
+/sys/kernel/tracing # echo 1 > events/kprobes/enable
+/sys/kernel/tracing # echo 1 > tracing_on
+/sys/kernel/tracing # /tests/test_chardev >/dev/null
+/sys/kernel/tracing # echo 0 > tracing_on
+/sys/kernel/tracing # echo 0 > events/kprobes/enable
+/sys/kernel/tracing # cat trace | tail -n 24
+# tracer: nop
+#
+# entries-in-buffer/entries-written: 12/12   #P:1
+#
+#                                _-----=> irqs-off/BH-disabled
+#                               / _----=> need-resched
+#                              | / _---=> hardirq/softirq
+#                              || / _--=> preempt-depth
+#                              ||| / _-=> migrate-disable
+#                              |||| /     delay
+#           TASK-PID     CPU#  |||||  TIMESTAMP  FUNCTION
+#              | |         |   |||||     |         |
+    test_chardev-63      [000] d....     8.659029: el_demo_read: (demo_read+0x0/0x320 [demo_chardev])
+    test_chardev-63      [000] dN...     8.659790: el_demo_ret: (vfs_read+0xac/0x310 <- demo_read) arg1=0x5
+    test_chardev-63      [000] d....     8.660183: el_demo_read: (demo_read+0x0/0x320 [demo_chardev])
+    test_chardev-63      [000] d....     8.660190: el_demo_ret: (vfs_read+0xac/0x310 <- demo_read) arg1=0x300
+    test_chardev-63      [000] d....     8.660204: el_demo_read: (demo_read+0x0/0x320 [demo_chardev])
+    test_chardev-63      [000] d....     8.660209: el_demo_ret: (vfs_read+0xac/0x310 <- demo_read) arg1=0x300
+    test_chardev-63      [000] d....     8.660232: el_demo_read: (demo_read+0x0/0x320 [demo_chardev])
+    test_chardev-63      [000] d....     8.660237: el_demo_ret: (vfs_read+0xac/0x310 <- demo_read) arg1=0xfffffffffffffff5
+    test_chardev-63      [000] d....     8.660284: el_demo_read: (demo_read+0x0/0x320 [demo_chardev])
+    test_chardev-63      [000] d....     8.660289: el_demo_ret: (vfs_read+0xac/0x310 <- demo_read) arg1=0x3
+    test_chardev-64      [000] d....     8.661013: el_demo_read: (demo_read+0x0/0x320 [demo_chardev])
+    test_chardev-64      [000] d....     8.862258: el_demo_ret: (vfs_read+0xac/0x310 <- demo_read) arg1=0x4
+/sys/kernel/tracing # echo > kprobe_events
+/sys/kernel/tracing # rmmod demo_chardev
+/sys/kernel/tracing # poweroff -f
+reboot: Power down

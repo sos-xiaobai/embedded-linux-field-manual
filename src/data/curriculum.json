@@ -1,0 +1,807 @@
+{
+  "meta": {
+    "title": "嵌入式 Linux 全景手册",
+    "englishTitle": "EMBEDDED LINUX FIELD MANUAL",
+    "edition": "2026.12",
+    "kernelBaseline": "Linux 6.18 LTS",
+    "kernelReleased": "2025-11-30",
+    "verifiedAt": "2026-12-20",
+    "description": "为有 STM32 裸机经验、计算机背景的 Linux 驱动工程师准备的系统学习手册：6 个阶段、30 章，从启动链与设备树，到驱动核心、系统机制、外设子系统、可靠性与架构。",
+    "authorNote": "以主线内核文档、规范与源码为依据；关键结论可回溯来源，代码区分已验证与硬件相关示例。"
+  },
+  "stages": [
+    {
+      "id": "foundation",
+      "order": 1,
+      "code": "S1",
+      "eyebrow": "ORIENTATION",
+      "name": "基础与坐标",
+      "shortName": "基础",
+      "summary": "先把整机、启动、构建、设备树四条坐标轴立起来：一个镜像从哪里来，板级差异写在哪里，代码运行在哪一层。",
+      "outcome": "能画出启动链与镜像组成，能读懂一份 DTS，能独立完成交叉编译并用日志定位启动阶段。",
+      "color": "#b84a2b"
+    },
+    {
+      "id": "core",
+      "order": 2,
+      "code": "S2",
+      "eyebrow": "KERNEL & DRIVERS",
+      "name": "内核与驱动基座",
+      "shortName": "驱动基座",
+      "summary": "模块、字符设备、设备模型、中断、并发、内存与电源——所有驱动的共同底座，也是排障与面试的主战场。",
+      "outcome": "能写出结构正确的字符设备与 platform 驱动，说清 probe、中断上下半部、锁选择、DMA 所有权与电源生命周期。",
+      "color": "#1f5d4c"
+    },
+    {
+      "id": "system",
+      "order": 3,
+      "code": "S3",
+      "eyebrow": "SYSTEM CORE",
+      "name": "系统核心机制",
+      "shortName": "系统核心",
+      "summary": "跳出单个驱动，理解系统调用、调度、虚拟内存、文件系统与块层，建立排查系统级问题的能力。",
+      "outcome": "能追踪一次系统调用、缺页、文件读写和块 I/O 的完整路径，并用正确工具观测系统行为。",
+      "color": "#345a8a"
+    },
+    {
+      "id": "subsystems",
+      "order": 4,
+      "code": "S4",
+      "eyebrow": "SUBSYSTEMS",
+      "name": "驱动子系统",
+      "shortName": "子系统",
+      "summary": "沿真实外设展开：GPIO、I2C/SPI、输入与传感器、音频显示、摄像头、网络、Wi‑Fi 与 USB。每章先抓数据/控制路径，再读框架接口。",
+      "outcome": "能按子系统惯用模型接入外设，读懂 in-tree 驱动，知道出问题时该在哪一层放观测点。",
+      "color": "#6a4b8a"
+    },
+    {
+      "id": "reliability",
+      "order": 5,
+      "code": "S5",
+      "eyebrow": "RELIABILITY",
+      "name": "可靠性与性能",
+      "shortName": "可靠性",
+      "summary": "让系统可观测、可证明、可交付：调试与追踪、安全、实时性、测试工程与持续集成。",
+      "outcome": "能设计分层调试方案，读懂常见内核告警，用 KUnit/kselftest 与追踪工具验证改动，并给出安全与实时性边界。",
+      "color": "#8a5a2b"
+    },
+    {
+      "id": "architecture",
+      "order": 6,
+      "code": "S6",
+      "eyebrow": "ARCHITECTURE",
+      "name": "架构与产品化",
+      "shortName": "架构",
+      "summary": "把驱动放回产品：内核里的设计模式、架构取舍、新板 bring‑up 手册与综合交付案例。",
+      "outcome": "能解释常见框架背后的设计模式，按可证伪流程完成 bring‑up，并从可测试、可运维、可升级角度评审驱动架构。",
+      "color": "#6b3b3b"
+    }
+  ],
+  "chapters": [
+    {
+      "id": "01-map",
+      "order": 1,
+      "stage": "foundation",
+      "title": "先看整机：嵌入式 Linux 是怎样跑起来的",
+      "shortTitle": "整机地图",
+      "subtitle": "一张从复位向量到应用进程的地图，以及裸机经验如何迁移",
+      "lead": "不急着写驱动。先把“谁在什么时候、以什么身份、操作哪一层”看清楚，后面每一章才有挂靠的位置。",
+      "difficulty": 1,
+      "minutes": 25,
+      "prereqs": [],
+      "tags": ["全景", "启动", "分层", "知识迁移"],
+      "keyQuestion": "一块跑 Linux 的板子，从上电到应用运行，中间到底有哪些角色？",
+      "objectives": [
+        "画出 Boot ROM → 引导加载程序 → 内核 → init → 应用的分层与启动链",
+        "区分 SoC、BSP、内核、rootfs、工具链与引导程序的职责边界",
+        "把裸机里的中断、时钟、内存、外设访问映射到 Linux 的抽象",
+        "知道驱动工程师最常打交道的源码目录与文档入口"
+      ]
+    },
+    {
+      "id": "02-boot",
+      "order": 2,
+      "stage": "foundation",
+      "title": "启动链：从上电复位到第一个用户进程",
+      "shortTitle": "启动链",
+      "subtitle": "Boot ROM、SPL、U-Boot、内核、initramfs 与 rootfs 的接力",
+      "lead": "启动失败最难的地方不是命令多，而是不知道失败发生在谁手里。先建立阶段模型，再学会利用每一段留下的证据。",
+      "difficulty": 2,
+      "minutes": 35,
+      "prereqs": ["01-map"],
+      "tags": ["启动", "U-Boot", "TF-A", "initramfs", "设备树"],
+      "keyQuestion": "从上电到 `/sbin/init` 之间，控制权经过了几次转交？",
+      "objectives": [
+        "说明 AArch64 启动各阶段与 Trusted Firmware-A 的位置",
+        "读懂 U-Boot 的初始化、驱动模型、环境与启动命令",
+        "解释内核入口、启动参数、设备树、initramfs 与 rootfs 的关系",
+        "用启动日志与 earlycon 定位故障属于哪个阶段"
+      ]
+    },
+    {
+      "id": "03-toolchain",
+      "order": 3,
+      "stage": "foundation",
+      "title": "工具链与构建：从源码到可启动镜像",
+      "shortTitle": "工具链与构建",
+      "subtitle": "交叉编译、ELF/ABI、sysroot、Buildroot、Yocto 与可复现构建",
+      "lead": "“编译通过了”不等于“在板子上能跑”。交叉编译的每一个不匹配，最后都会以某种难以理解的运行期症状出现。",
+      "difficulty": 2,
+      "minutes": 35,
+      "prereqs": ["01-map"],
+      "tags": ["工具链", "交叉编译", "Buildroot", "Yocto", "ABI"],
+      "keyQuestion": "为什么在 x86 上编译出的程序，不能直接放进 ARM 开发板？",
+      "objectives": [
+        "解释交叉编译器、target triple、sysroot、libc 与 ABI 的关系",
+        "用 readelf、objdump、nm 检查目标文件、段与动态依赖",
+        "区分 Buildroot 与 Yocto 的工作流和适用场景",
+        "说清内核、模块、DTB、rootfs 如何汇合为可启动镜像"
+      ]
+    },
+    {
+      "id": "04-devicetree",
+      "order": 4,
+      "stage": "foundation",
+      "title": "设备树：把板级差异移出内核",
+      "shortTitle": "设备树",
+      "subtitle": "DTS 语法、binding、phandle、pinctrl 与 overlay 的工程用法",
+      "lead": "设备树不是“配置文件”。它是内核与固件之间的一份硬件 ABI，也是驱动能否被正确匹配和获取资源的第一道关口。",
+      "difficulty": 2,
+      "minutes": 35,
+      "prereqs": ["01-map"],
+      "tags": ["设备树", "DT", "binding", "pinctrl", "overlay"],
+      "keyQuestion": "同一个内核，如何知道这块板子上有哪些设备、接在哪个引脚、用哪个中断？",
+      "objectives": [
+        "读懂并编写基本 DTS 节点：reg、interrupts、clocks、gpio、phandle",
+        "解释 DT 与 platform driver 的匹配过程，以及 binding 作为 ABI 的约束",
+        "理解 pinctrl、clock、regulator 在 DT 中的常见表达",
+        "使用 dtc 编译/反编译 DTB，定位常见 DT 错误"
+      ]
+    },
+    {
+      "id": "05-kernel-module",
+      "order": 5,
+      "stage": "core",
+      "title": "内核源码与模块：第一次进入内核空间",
+      "shortTitle": "源码与模块",
+      "subtitle": "源码地图、Kbuild/Kconfig、模块生命周期、日志与错误处理",
+      "lead": "内核不是“更大的单片机程序”。模块没有 `main()`，生命周期由内核决定，错误处理还要对并发和资源所有权负责。",
+      "difficulty": 2,
+      "minutes": 35,
+      "prereqs": ["02-boot", "03-toolchain", "04-devicetree"],
+      "tags": ["内核模块", "Kbuild", "Kconfig", "日志", "错误处理"],
+      "keyQuestion": "一个 `.ko` 如何进入内核、被调用、再安全退出？",
+      "objectives": [
+        "熟悉 init/、kernel/、mm/、fs/、drivers/、include/ 的职责",
+        "写出可编译的树外模块与 Makefile，解释模块元数据与符号导出",
+        "区分 pr_*、printk、dev_* 与 dynamic debug 的使用场景",
+        "正确使用 IS_ERR/PTR_ERR/ERR_PTR 与 goto 错误回滚"
+      ]
+    },
+    {
+      "id": "06-char-device",
+      "order": 6,
+      "stage": "core",
+      "title": "字符设备：把 read/write/ioctl 接进 VFS",
+      "shortTitle": "字符设备",
+      "subtitle": "cdev、file_operations、miscdevice、copy_to_user 与阻塞/非阻塞语义",
+      "lead": "驱动接口不是“能读写就行”。返回值、错误码、用户指针、并发与阻塞语义，都是用户态能看见的 ABI。",
+      "difficulty": 3,
+      "minutes": 40,
+      "prereqs": ["05-kernel-module"],
+      "tags": ["字符设备", "file_operations", "ioctl", "poll", "copy_to_user"],
+      "keyQuestion": "用户态的一次 `read()`，是怎样一步步走到你的驱动函数里的？",
+      "objectives": [
+        "解释文件描述符 → struct file → file_operations 回调的调用路径",
+        "实现 misc 设备，正确校验用户参数与返回值",
+        "设计 ioctl 命令，理解 _IOR/_IOW、ABI 稳定与兼容性",
+        "用 read/write、poll、llseek 描述设备语义，避免典型并发错误"
+      ]
+    },
+    {
+      "id": "07-device-model",
+      "order": 7,
+      "stage": "core",
+      "title": "设备模型：bus、device、driver 与 platform",
+      "shortTitle": "设备模型",
+      "subtitle": "为什么 Linux 驱动不是 main() 里初始化外设，而是等待被匹配",
+      "lead": "裸机里你在 `main()` 里初始化一切；Linux 里，驱动只是“宣布我能处理什么”，真正的调用时机由设备模型决定。",
+      "difficulty": 3,
+      "minutes": 40,
+      "prereqs": ["04-devicetree", "05-kernel-module"],
+      "tags": ["设备模型", "platform", "probe", "sysfs", "devres"],
+      "keyQuestion": "设备树里的一个节点，如何变成一次驱动 `probe()` 调用？",
+      "objectives": [
+        "画出 kobject/sysfs、device、bus、driver、class 的关系",
+        "说明 platform bus 匹配流程、probe 时机、失败与延迟探测",
+        "用 platform_driver + DT compatible 实现可加载驱动",
+        "正确使用 devm_*、dev_err_probe 与删除路径"
+      ]
+    },
+    {
+      "id": "08-interrupts",
+      "order": 8,
+      "stage": "core",
+      "title": "中断：从 SoC 引脚到驱动程序",
+      "shortTitle": "中断子系统",
+      "subtitle": "GIC、irqdomain、generic IRQ、threaded IRQ 与 tasklet/workqueue 的分工",
+      "lead": "中断处理的第一原则不是“快”，而是“别破坏内核的上下文规则”。上半部与下半部的边界，是驱动正确性的分水岭。",
+      "difficulty": 3,
+      "minutes": 40,
+      "prereqs": ["04-devicetree", "07-device-model"],
+      "tags": ["中断", "GIC", "irqdomain", "threaded IRQ", "上下半部"],
+      "keyQuestion": "外设拉高了一根 IRQ 线，内核怎么知道该调用哪个驱动的哪个函数？",
+      "objectives": [
+        "解释异常向量、GIC、irqdomain 与 Linux IRQ 号的映射",
+        "区分硬中断、threaded handler、softirq、workqueue 的约束与选择",
+        "正确使用 request_threaded_irq、devm_* 中断接口与 IRQF_* 标志",
+        "排查中断不来、反复触发、中断风暴与原子上下文睡眠"
+      ]
+    },
+    {
+      "id": "09-concurrency",
+      "order": 9,
+      "stage": "core",
+      "title": "并发与同步：锁不是装饰，是正确性证明的一部分",
+      "shortTitle": "并发与同步",
+      "subtitle": "内核执行上下文、竞态、原子操作、spinlock/mutex/RCU 与 lockdep",
+      "lead": "裸机的竞态大多只来自中断；进入 Linux，你还要面对抢占、多核、软中断与工作队列。先问“谁可能同时碰它”，再问“能不能睡”。",
+      "difficulty": 3,
+      "minutes": 45,
+      "prereqs": ["08-interrupts"],
+      "tags": ["并发", "锁", "RCU", "内存屏障", "lockdep"],
+      "keyQuestion": "这段数据到底可能被哪些执行上下文同时访问？",
+      "objectives": [
+        "列出进程、软中断、硬中断、工作队列与多 CPU 下的共享状态风险",
+        "依据能否睡眠、持锁时长、读者规模选择 spinlock/mutex/RCU/seqlock",
+        "解释 acquire/release 语义与内存屏障，避免依赖 volatile 的直觉写法",
+        "用 lockdep、KCSAN 与代码审查发现锁顺序与数据竞争"
+      ]
+    },
+    {
+      "id": "10-memory-dma",
+      "order": 10,
+      "stage": "core",
+      "title": "内核内存与 DMA：虚拟地址背后的真实世界",
+      "shortTitle": "内存与 DMA",
+      "subtitle": "物理页、buddy、slab、vmalloc、ioremap、DMA API 与 cache 一致性",
+      "lead": "CPU 看到的是虚拟地址，外设看到的是总线地址。DMA 驱动的绝大多数“偶发错误”，都出在把这几类地址混为一谈。",
+      "difficulty": 3,
+      "minutes": 45,
+      "prereqs": ["09-concurrency"],
+      "tags": ["内存", "slab", "DMA", "cache", "ioremap", "CMA"],
+      "keyQuestion": "`kmalloc()` 返回的指针为什么有时能给 DMA 用，有时不能？",
+      "objectives": [
+        "区分内核虚拟地址、直接映射区、vmalloc、ioremap 与用户虚拟地址",
+        "选择 kmalloc/kzalloc/kvmalloc/vmalloc/alloc_pages 及配对释放函数",
+        "使用 dma_alloc_coherent 与 dma_map_single，并解释 buffer 所有权",
+        "说明 cache 一致性、IOMMU、CMA、DMA mask 与 DMA 调试要点"
+      ]
+    },
+    {
+      "id": "11-time-pm",
+      "order": 11,
+      "stage": "core",
+      "title": "时间、时钟与电源：让设备在该醒时醒、该睡时睡",
+      "shortTitle": "时间与电源",
+      "subtitle": "clocksource/clockevent、hrtimer、延时、clk/regulator、runtime PM 与 suspend",
+      "lead": "一个能工作的驱动，和一个能进量产的低功耗驱动，差距往往在时钟、电源域与休眠唤醒这些“看不见的依赖”上。",
+      "difficulty": 3,
+      "minutes": 40,
+      "prereqs": ["07-device-model"],
+      "tags": ["时间", "hrtimer", "clk", "regulator", "runtime PM", "suspend"],
+      "keyQuestion": "设备驱动什么时候该使用 `msleep`、`usleep_range`、`mdelay` 还是 hrtimer？",
+      "objectives": [
+        "区分 wall time、monotonic time、jiffies 与 hrtimer，选对延时 API",
+        "解释 clocksource、clockevent、tick 与 timer wheel 的分工",
+        "使用 CCF、regulator、runtime PM 管理设备时钟与电源",
+        "了解系统 suspend/resume 的驱动回调顺序与常见失败点"
+      ]
+    },
+    {
+      "id": "12-kernel-interfaces",
+      "order": 12,
+      "stage": "system",
+      "title": "用户态与内核态：系统调用接口的完整边界",
+      "shortTitle": "内核接口",
+      "subtitle": "syscall、ioctl、mmap、epoll、eventfd、netlink、sysfs/procfs/debugfs",
+      "lead": "内核与用户态之间只隔着一条很窄的边界。好的接口设计，是让稳定性、可观测性和性能各就各位。",
+      "difficulty": 3,
+      "minutes": 40,
+      "prereqs": ["06-char-device", "08-interrupts"],
+      "tags": ["syscall", "ABI", "ioctl", "mmap", "epoll", "netlink"],
+      "keyQuestion": "一个驱动应该暴露字符设备、sysfs、ioctl、netlink，还是它们各自适合什么？",
+      "objectives": [
+        "追踪 syscall 从 libc 封装到 VFS/驱动的路径，理解 errno 语义",
+        "在驱动中安全处理用户指针、整型溢出与 32/64 位兼容",
+        "比较 read/write、mmap、ioctl、netlink、sysfs 的适用边界",
+        "用 epoll 设计事件驱动接口，理解水平/边缘触发与唤醒"
+      ]
+    },
+    {
+      "id": "13-scheduler",
+      "order": 13,
+      "stage": "system",
+      "title": "进程、线程与调度：谁在什么时候占用 CPU",
+      "shortTitle": "进程与调度",
+      "subtitle": "task_struct、EEVDF、实时调度、CPU 亲和性、cgroup 与优先级反转",
+      "lead": "系统“卡”往往不是一个函数慢，而是调度策略、优先级和锁共同造成的等待。先把 CPU 时间当成资源来分配。",
+      "difficulty": 2,
+      "minutes": 35,
+      "prereqs": ["05-kernel-module"],
+      "tags": ["调度", "EEVDF", "实时调度", "亲和性", "cgroup"],
+      "keyQuestion": "为什么一个只占 1% CPU 的线程，也可能让实时任务超时？",
+      "objectives": [
+        "描述进程/线程的内核表示、上下文切换与调度时机",
+        "解释 EEVDF 的基本直觉、nice、虚拟截止时间与实时调度类",
+        "使用 taskset、chrt、nice、ps 与 /proc 观测并影响调度",
+        "说明优先级反转、优先级继承与 cgroup CPU 控制的工程影响"
+      ]
+    },
+    {
+      "id": "14-vm",
+      "order": 14,
+      "stage": "system",
+      "title": "虚拟内存与页缓存：一次缺页背后发生了什么",
+      "shortTitle": "虚拟内存",
+      "subtitle": "VMA、页表、缺页异常、COW、mmap、page cache 与内存回收",
+      "lead": "`malloc()` 成功不代表物理页已经存在；`read()` 成功不代表数据刚从磁盘回来。虚拟内存让“延迟”和“共享”成为系统设计的核心。",
+      "difficulty": 3,
+      "minutes": 40,
+      "prereqs": ["10-memory-dma", "13-scheduler"],
+      "tags": ["虚拟内存", "页表", "缺页", "page cache", "mmap", "OOM"],
+      "keyQuestion": "`malloc(1GB)` 之后，物理内存到底在什么时候才被分配？",
+      "objectives": [
+        "画出用户虚拟地址到物理页的转换与页表层级",
+        "解释匿名页、文件映射、COW、demand paging 与 page fault 的处理",
+        "追踪 read() 经过 page cache 的数据路径及直接 I/O 的差异",
+        "说明内存压力、kswapd、OOM killer 与 mmap 驱动的映射语义"
+      ]
+    },
+    {
+      "id": "15-vfs",
+      "order": 15,
+      "stage": "system",
+      "title": "VFS 与文件系统：一切皆文件的边界在哪里",
+      "shortTitle": "VFS 与文件系统",
+      "subtitle": "VFS 对象、路径解析、page cache、ext4、squashfs、overlayfs、UBIFS 与 FUSE",
+      "lead": "“一切皆文件”是接口的统一，不是实现的统一。理解 VFS 的抽象，才能在 ext4、只读 squashfs、overlay 与闪存文件系统之间做出正确选择。",
+      "difficulty": 3,
+      "minutes": 40,
+      "prereqs": ["14-vm"],
+      "tags": ["VFS", "ext4", "squashfs", "overlayfs", "UBIFS", "FUSE"],
+      "keyQuestion": "`open()` 一个路径时，dentry、inode 与具体文件系统各自做了什么？",
+      "objectives": [
+        "区分 superblock、inode、dentry、file 与 mount 的职责",
+        "追踪 open/read/write 在 VFS 与具体文件系统之间的路径",
+        "依据介质、可靠性与可写性选择 ext4、squashfs、overlayfs、UBIFS/JFFS2",
+        "解释掉电一致性、fsync、日志与只读 rootfs 的设计取舍"
+      ]
+    },
+    {
+      "id": "16-block-storage",
+      "order": 16,
+      "stage": "system",
+      "title": "块层、闪存与启动介质：数据怎样落到持久存储",
+      "shortTitle": "块层与存储",
+      "subtitle": "bio/request、blk-mq、MMC/SD、MTD/UBI、eMMC/NAND 与启动介质选择",
+      "lead": "文件系统不是直接写 Flash。块层把请求排队、合并与调度；在 raw NAND 上，还有一层 MTD/UBI 负责坏块与磨损。",
+      "difficulty": 3,
+      "minutes": 35,
+      "prereqs": ["15-vfs"],
+      "tags": ["块层", "blk-mq", "MMC", "MTD", "UBI", "存储"],
+      "keyQuestion": "一次 `write()` 的数据，经过哪些层才真正落到 eMMC 或 NAND 上？",
+      "objectives": [
+        "追踪块设备读写从文件系统到驱动的层次，以及合并/调度位置",
+        "区分块设备与 MTD/字符设备，理解 UBI 的磨损均衡与坏块管理",
+        "比较 SD/eMMC、raw NAND、NOR、SPI NOR 与 NVMe 的系统取舍",
+        "排查存储性能、寿命、掉电一致性与分区布局问题"
+      ]
+    },
+    {
+      "id": "17-gpio-pinctrl",
+      "order": 17,
+      "stage": "subsystems",
+      "title": "GPIO 与 pinctrl：从寄存器位到 descriptor",
+      "shortTitle": "GPIO 与 pinctrl",
+      "subtitle": "引脚复用、电气配置、descriptor API、中断与 gpio-sim",
+      "lead": "裸机点灯只写一个寄存器；在 Linux 里，你得先确认引脚复用给了谁、电气属性是否合理、控制器是否已注册、消费者是否正确申请。",
+      "difficulty": 2,
+      "minutes": 35,
+      "prereqs": ["04-devicetree", "07-device-model"],
+      "tags": ["GPIO", "pinctrl", "pinmux", "gpio-sim", "irqchip"],
+      "keyQuestion": "设备树写着 `gpios = <&gpio0 12 GPIO_ACTIVE_LOW>`，驱动拿到的到底是什么？",
+      "objectives": [
+        "区分 pinmux/pinconf 与 GPIO 功能，读懂 pinctrl 状态切换",
+        "使用 descriptor API、devm_gpiod_get、gpiod_to_irq 与可睡眠 GPIO",
+        "解释 GPIO 控制器驱动、irqchip 与 gpiolib 的关系",
+        "用 gpio-sim 在无硬件条件下验证方向、电平与中断语义"
+      ]
+    },
+    {
+      "id": "18-i2c-spi-regmap",
+      "order": 18,
+      "stage": "subsystems",
+      "title": "I2C、SPI 与 regmap：总线驱动如何复用外设驱动",
+      "shortTitle": "I2C / SPI / regmap",
+      "subtitle": "控制器 driver、client driver、消息传输、regmap 与设备树 binding",
+      "lead": "I2C 和 SPI 是嵌入式驱动最常写的总线。分清“控制器驱动”和“外设驱动”，再把寄存器访问交给 regmap，代码会立刻清爽一半。",
+      "difficulty": 3,
+      "minutes": 45,
+      "prereqs": ["04-devicetree", "07-device-model", "09-concurrency"],
+      "tags": ["I2C", "SPI", "regmap", "控制器", "client driver"],
+      "keyQuestion": "一个 I2C 传感器驱动，为什么不应该自己去操作 SoC 的 I2C 控制器寄存器？",
+      "objectives": [
+        "区分 I2C controller 与 client、SPI controller 与 peripheral 的驱动分工",
+        "解释 i2c_transfer、spi_message/spi_transfer 的用法与错误处理",
+        "使用 regmap 统一寄存器访问，理解缓存与总线透明性",
+        "写出可移植的 I2C 传感器驱动骨架与 binding，说明锁与并发边界"
+      ]
+    },
+    {
+      "id": "19-input-iio",
+      "order": 19,
+      "stage": "subsystems",
+      "title": "输入、传感器与热管理：input、IIO、hwmon、thermal",
+      "shortTitle": "input / IIO / 热管理",
+      "subtitle": "从按键/触摸到 ADC/温湿度，再到热区与冷却策略",
+      "lead": "同样是“传感器”，上报按键、采样 ADC、监控温度和触发风扇，面对的是四个不同的内核子系统与用户态约定。",
+      "difficulty": 2,
+      "minutes": 35,
+      "prereqs": ["08-interrupts", "18-i2c-spi-regmap"],
+      "tags": ["input", "IIO", "hwmon", "thermal", "传感器"],
+      "keyQuestion": "一颗温度传感器，应该接到 hwmon、thermal 还是 IIO？",
+      "objectives": [
+        "对比 input/IIO/hwmon/thermal 的职责与用户态接口",
+        "用 input 子系统上报按键事件，处理去抖与输入同步",
+        "用 IIO 描述采样通道、scale/offset 与触发缓冲",
+        "理解 thermal zone/trip/cooling device 与 hwmon 的协作"
+      ]
+    },
+    {
+      "id": "20-audio-display",
+      "order": 20,
+      "stage": "subsystems",
+      "title": "音频与显示：ASoC/ALSA 与 DRM/KMS 的管线",
+      "shortTitle": "音频与显示",
+      "subtitle": "从 I2S/Codec 到声卡，从 framebuffer 到 KMS plane/crtc/connector",
+      "lead": "音频与显示都是多组件流水线，问题往往不在某一个驱动，而在时钟、格式、链路与组件绑定是否一致。",
+      "difficulty": 3,
+      "minutes": 45,
+      "prereqs": ["11-time-pm", "18-i2c-spi-regmap"],
+      "tags": ["ASoC", "ALSA", "DRM", "KMS", "framebuffer", "显示"],
+      "keyQuestion": "从应用 `write()` PCM 数据到扬声器发声，要经过哪些组件与时钟？",
+      "objectives": [
+        "画出 ASoC 的 Machine/Platform/Codec 与 DAI/DAPM 关系，读懂 simple-card",
+        "理解 ALSA PCM、period、buffer 与 XRUN，会排查无声与爆音",
+        "区分 fbdev 与 DRM/KMS，区分 plane/crtc/encoder/connector",
+        "了解 DRM 基本结构、atomic 提交与设备树显示链"
+      ]
+    },
+    {
+      "id": "21-camera-v4l2",
+      "order": 21,
+      "stage": "subsystems",
+      "title": "摄像头与多媒体：V4L2、Media Controller 与 DMA-BUF",
+      "shortTitle": "摄像头与 V4L2",
+      "subtitle": "Sensor 驱动、CSI、ISP、video node 与零拷贝缓冲的协作",
+      "lead": "摄像头是嵌入式里链路最长的子系统之一。调不通时，先确认 media graph 是否连对，再确认格式/尺寸/帧率是否协商一致，最后才看帧数据。",
+      "difficulty": 3,
+      "minutes": 40,
+      "prereqs": ["09-concurrency", "18-i2c-spi-regmap"],
+      "tags": ["V4L2", "media controller", "subdev", "vb2", "DMA-BUF"],
+      "keyQuestion": "`/dev/video0` 的一帧图像，从传感器到用户态 buffer 要经过哪些实体？",
+      "objectives": [
+        "描述摄像头 pipeline：sensor → CSI/ISP → DMA → video node",
+        "理解 V4L2 subdev、media entity/link/pad 与 async 绑定",
+        "解释 VB2 队列、mmap 与 DMA-BUF 导出/导入的所有权",
+        "用 media-ctl、v4l2-ctl 观测链路并定位无图像问题"
+      ]
+    },
+    {
+      "id": "22-networking",
+      "order": 22,
+      "stage": "subsystems",
+      "title": "网络设备与 Linux 网络栈：包如何穿过内核",
+      "shortTitle": "网络设备与协议栈",
+      "subtitle": "sk_buff、netdev、NAPI、PHY/phylib、DSA 与常用卸载",
+      "lead": "网卡驱动不是“收发包函数”。它要接入 sk_buff 所有权、NAPI 调度、PHY 链路与内核协议栈；任何一处所有权不清，都会变成丢包或内存错误。",
+      "difficulty": 3,
+      "minutes": 45,
+      "prereqs": ["08-interrupts", "10-memory-dma", "12-kernel-interfaces"],
+      "tags": ["netdev", "NAPI", "sk_buff", "phylib", "DSA", "网络"],
+      "keyQuestion": "一个以太网帧从 socket 发出、从网口收到，分别走了哪条路径？",
+      "objectives": [
+        "追踪发送与接收：socket → qdisc → ndo_start_xmit；RX → NAPI poll → netif_receive_skb",
+        "理解 sk_buff 所有权、NAPI 预算与中断缓解，避免常见收包问题",
+        "解释 MDIO/PHY、phylib、ethtool 与 DSA switch 的分层",
+        "用 ip/ethtool/tcpdump 与 /proc/net 观测并排查链路与吞吐问题"
+      ]
+    },
+    {
+      "id": "23-wifi",
+      "order": 23,
+      "stage": "subsystems",
+      "title": "Wi‑Fi 子系统：从 802.11 帧到 cfg80211/mac80211",
+      "shortTitle": "Wi‑Fi 子系统",
+      "subtitle": "协议栈分工、扫描/认证/关联、SDIO/PCIe 总线、固件与 hwsim",
+      "lead": "Wi‑Fi 是一个“协议 + 固件 + 总线 + 内核框架 + 用户态守护进程”共同工作的系统。先把每层负责什么拆开，再谈驱动。",
+      "difficulty": 3,
+      "minutes": 45,
+      "prereqs": ["22-networking"],
+      "tags": ["Wi‑Fi", "802.11", "cfg80211", "mac80211", "hwsim", "固件"],
+      "keyQuestion": "`wpa_supplicant` 发出的一次连接请求，如何变成 WiFi 芯片上的帧？",
+      "objectives": [
+        "描述 802.11 的 BSS、SSID/BSSID、信道、扫描、认证与关联概念",
+        "区分 driver、mac80211、cfg80211、nl80211 与 wpa_supplicant 的职责",
+        "说明 FullMAC 与 SoftMAC 的差异，以及固件加载与 SDIO/PCIe 数据路径",
+        "用 mac80211_hwsim 与 iw/wpa_supplicant 做无硬件联调"
+      ]
+    },
+    {
+      "id": "24-usb",
+      "order": 24,
+      "stage": "subsystems",
+      "title": "USB 子系统：主机、设备与 Gadget 的两副面孔",
+      "shortTitle": "USB",
+      "subtitle": "描述符/枚举、urb、host 驱动、gadget/UDC 与复合设备",
+      "lead": "同样是 USB 控制器，主板角色和外设角色在内核里是两套完全不同的框架。先分清你是主机（host）还是设备（gadget），再选 API。",
+      "difficulty": 3,
+      "minutes": 40,
+      "prereqs": ["10-memory-dma", "08-interrupts"],
+      "tags": ["USB", "urb", "host", "gadget", "UDC", "configfs"],
+      "keyQuestion": "插上 U 盘后，内核如何识别它、匹配驱动，并开始批量传输？",
+      "objectives": [
+        "描述枚举流程与配置/接口/端点描述符的作用",
+        "区分 host controller、USB core、interface driver 与 urb 数据路径",
+        "区分 UDC、gadget driver、function 与 configfs，解释复合设备",
+        "用 lsusb/usbmon/dmesg 与 gadget 示例定位枚举和传输问题"
+      ]
+    },
+    {
+      "id": "25-debug-trace",
+      "order": 25,
+      "stage": "reliability",
+      "title": "调试与追踪：从一行 printk 到 eBPF",
+      "shortTitle": "调试与追踪",
+      "subtitle": "printk/dynamic debug、ftrace、tracepoints、perf、eBPF、kgdb 与 oops 解码",
+      "lead": "能复现只是开始。真正有效的调试，是能用最少的改动把“不可见”的状态变成可证伪的证据，并且知道每种工具的观测代价。",
+      "difficulty": 3,
+      "minutes": 50,
+      "prereqs": ["05-kernel-module", "08-interrupts", "09-concurrency"],
+      "tags": ["调试", "ftrace", "perf", "eBPF", "kgdb", "oops"],
+      "keyQuestion": "当内核打印出一段 oops，或者驱动时序不对，你应该按什么顺序缩小范围？",
+      "objectives": [
+        "建立分层调试策略：日志 → 动态调试 → ftrace → perf → eBPF → 调试器",
+        "读懂 oops/panic 调用栈，配置 pstore/ramoops 保留现场",
+        "用 ftrace function_graph 与 tracepoint 分析驱动时序",
+        "了解 kprobe/eBPF 的适用场景、权限与安全限制"
+      ]
+    },
+    {
+      "id": "26-security-reliability",
+      "order": 26,
+      "stage": "reliability",
+      "title": "可靠性与安全：让设备在异常、掉电与攻击面前站得住",
+      "shortTitle": "可靠性与安全",
+      "subtitle": "KASAN/KFENCE/lockdep、LSM、capability、Secure Boot、CVE 与 A/B 更新",
+      "lead": "安全不是最后加的一层壳。启动链信任、内核攻击面、用户态权限、升级与回滚，每一个都要在架构阶段决定。",
+      "difficulty": 3,
+      "minutes": 45,
+      "prereqs": ["25-debug-trace", "15-vfs"],
+      "tags": ["安全", "可靠性", "LSM", "Secure Boot", "OTA", "KASAN"],
+      "keyQuestion": "一台联网设备，从 Boot ROM 到应用进程，信任链在哪几个位置可能断掉？",
+      "objectives": [
+        "区分内核缺陷检测工具与生产环境约束，读懂 KASAN/lockdep 报告",
+        "描述启动链信任、Secure Boot、签名模块与 rootfs 完整性校验",
+        "用 capability/LSM/seccomp 收缩用户态与守护进程攻击面",
+        "设计掉电安全、看门狗、panic 恢复、A/B OTA 与回滚的基本方案"
+      ]
+    },
+    {
+      "id": "27-realtime",
+      "order": 27,
+      "stage": "reliability",
+      "title": "实时 Linux：确定性从何而来",
+      "shortTitle": "实时 Linux",
+      "subtitle": "PREEMPT_RT、延迟来源、优先级继承、CPU 隔离与 cyclictest",
+      "lead": "实时不是“平均更快”，而是“最坏情况有上界”。理解这个区别，才能把优化力气花在延迟来源，而不是盲目调优先级。",
+      "difficulty": 3,
+      "minutes": 40,
+      "prereqs": ["09-concurrency", "11-time-pm", "13-scheduler"],
+      "tags": ["PREEMPT_RT", "实时", "cyclictest", "rtla", "延迟"],
+      "keyQuestion": "PREEMPT_RT 合入主线后，“实时”到底改变了什么、又没有改变什么？",
+      "objectives": [
+        "区分吞吐优先与延迟优先，理解 RT 的“有界延迟”而非“绝对快”",
+        "解释 PREEMPT_RT 的关键改动、主线合入版本与配置开关",
+        "使用 rtla/cyclictest 测量延迟并定位中断、锁、缺页等来源",
+        "设计实时线程、优先级、CPU 隔离与优先级继承方案"
+      ]
+    },
+    {
+      "id": "28-testing",
+      "order": 28,
+      "stage": "reliability",
+      "title": "测试与工程化：把“能跑”变成“可证明地不坏”",
+      "shortTitle": "测试与工程化",
+      "subtitle": "KUnit、kselftest、故障注入、静态分析、CI 与硬件在环",
+      "lead": "驱动最难测的不是正常路径，而是错误路径、并发交错和真实硬件时序。测试策略要跟着失效模式走。",
+      "difficulty": 2,
+      "minutes": 40,
+      "prereqs": ["25-debug-trace"],
+      "tags": ["测试", "KUnit", "kselftest", "fault injection", "CI", "HIL"],
+      "keyQuestion": "一个只能“上板子点一下灯”的驱动，怎样建立可重复、可回退的测试？",
+      "objectives": [
+        "为驱动设计分层测试：纯逻辑 KUnit、接口 kselftest、板级 HIL",
+        "使用 fault injection 与 KASAN/KCOV 验证错误路径与覆盖率",
+        "在提交前运行 checkpatch/sparse/coccinelle 与编译矩阵",
+        "设计保留版本、配置、日志与复现步骤的 CI 流水线"
+      ]
+    },
+    {
+      "id": "29-design-patterns",
+      "order": 29,
+      "stage": "architecture",
+      "title": "设计模式与内核架构：Linux 怎样组织复杂驱动",
+      "shortTitle": "设计模式与架构",
+      "subtitle": "ops 表、分层、bus/device/driver、notifier、component、MFD、状态机与错误处理",
+      "lead": "模式不是套模板，而是对变化方向的回答：什么会变，什么应该稳定；谁拥有资源，谁只负责转发。",
+      "difficulty": 3,
+      "minutes": 45,
+      "prereqs": ["07-device-model", "18-i2c-spi-regmap", "21-camera-v4l2"],
+      "tags": ["设计模式", "架构", "ops", "notifier", "component", "MFD"],
+      "keyQuestion": "为什么内核里到处是 `struct xxx_ops`？它在隔离什么变化？",
+      "objectives": [
+        "识别内核中反复出现的 OO-in-C、策略/机制分离、分层与依赖倒置",
+        "解释 bus/device/driver、ops 表、notifier、component、MFD 的动机与代价",
+        "用状态机与执行上下文划分重构一个“大而全”的驱动",
+        "在可测试性、可移植性、并发与故障恢复之间做架构取舍"
+      ]
+    },
+    {
+      "id": "30-bringup-product",
+      "order": 30,
+      "stage": "architecture",
+      "title": "从 Bring‑up 到量产：综合案例与交付清单",
+      "shortTitle": "Bring‑up 与量产",
+      "subtitle": "一块新板子的 72 小时；一个联网设备的驱动、电源、升级与观测闭环",
+      "lead": "最后一章不再引入新 API，而是把前面 29 章放进同一个工程现场：先让系统活下来，再让设备稳下来，最后让产品可交付。",
+      "difficulty": 3,
+      "minutes": 45,
+      "prereqs": ["02-boot", "07-device-model", "11-time-pm", "26-security-reliability", "28-testing"],
+      "tags": ["bring-up", "产品化", "综合案例", "交付清单", "架构"],
+      "keyQuestion": "拿到一块只有原理图的新板，怎样按可证伪的顺序把它带进量产？",
+      "objectives": [
+        "按“电源 → 时钟 → 复位 → 启动介质 → 控制台 → 总线 → 外设 → 用户态”组织 bring‑up",
+        "在原理图、设备树、内核配置与日志之间建立可证伪的排查假设",
+        "以一个带传感器、显示、网络与 OTA 的 Linux 设备为例做架构拆分",
+        "形成设计评审、测试、诊断、发布与回滚的交付清单"
+      ]
+    }
+  ],
+  "labs": [
+    {
+      "id": "lab-01-qemu",
+      "order": 1,
+      "title": "搭一套 QEMU AArch64 实验台",
+      "shortTitle": "QEMU 实验台",
+      "subtitle": "从 Buildroot 构建最小 rootfs，经串口登录，再交叉编译第一个程序",
+      "minutes": 55,
+      "difficulty": 1,
+      "prereqs": ["01-map", "02-boot", "03-toolchain"],
+      "outcome": "能在本机启动 ARM64 Linux、通过串口登录、把交叉编译出的程序放到目标机运行，并保存完整复现记录。",
+      "tags": ["QEMU", "Buildroot", "串口", "交叉编译"]
+    },
+    {
+      "id": "lab-02-module",
+      "order": 2,
+      "title": "第一个模块：编译、加载与错误路径",
+      "shortTitle": "第一个内核模块",
+      "subtitle": "在实验台里 insmod/rmmod，用参数、日志与错误注入观察生命周期",
+      "minutes": 40,
+      "difficulty": 2,
+      "prereqs": ["05-kernel-module"],
+      "outcome": "能针对目标内核交叉编译树外模块，解释加载失败原因，并验证 init/exit 的成对资源释放。",
+      "tags": ["内核模块", "Kbuild", "dmesg", "错误注入"]
+    },
+    {
+      "id": "lab-03-chardev",
+      "order": 3,
+      "title": "字符设备：从 read/write 到 poll 与 ioctl",
+      "shortTitle": "字符设备实验",
+      "subtitle": "写一个带环形缓冲的 misc 设备，用用户态程序验证阻塞、非阻塞与 ioctl",
+      "minutes": 60,
+      "difficulty": 2,
+      "prereqs": ["06-char-device", "09-concurrency", "12-kernel-interfaces"],
+      "outcome": "能实现并测试带阻塞读、非阻塞写、poll 与 ioctl 的小型字符设备，覆盖回绕、错误码与唤醒语义；可选启用 strace 对照系统调用。",
+      "tags": ["字符设备", "miscdevice", "poll", "ioctl", "用户态测试"]
+    },
+    {
+      "id": "lab-04-devicetree",
+      "order": 4,
+      "title": "让驱动被设备树发现：platform + 定制 DTB",
+      "shortTitle": "设备树与 platform",
+      "subtitle": "在 QEMU 的 DTB 中加入节点，让 platform driver 完成 probe 并从 DT 取属性",
+      "minutes": 55,
+      "difficulty": 2,
+      "prereqs": ["04-devicetree", "07-device-model"],
+      "outcome": "能解释 compatible 匹配、probe 时机与 devres 释放，并用 sysfs/日志证明驱动拿到的是 DT 里的属性。",
+      "tags": ["设备树", "定制 DTB", "platform", "probe", "sysfs"]
+    },
+    {
+      "id": "lab-05-tracing",
+      "order": 5,
+      "title": "让内核开口说话：dynamic debug、ftrace 与 kprobe",
+      "shortTitle": "追踪实验",
+      "subtitle": "不重编内核，打开模块调试点、读出 function_graph 调用链，再用 kprobe 事件观察函数入口",
+      "minutes": 45,
+      "difficulty": 2,
+      "prereqs": ["25-debug-trace"],
+      "outcome": "能在不重新编译内核的情况下打开/关闭调试点，读出 function_graph 调用链，并用 kprobe 事件观察函数入口与返回值。",
+      "tags": ["ftrace", "dynamic debug", "kprobe", "tracefs", "可观测性"]
+    },
+    {
+      "id": "lab-06-kunit",
+      "order": 6,
+      "title": "给驱动写第一组 KUnit 测试",
+      "shortTitle": "KUnit 测试",
+      "subtitle": "把纯逻辑从硬件访问中分离出来，为边界条件与错误路径写可重复的单元测试",
+      "minutes": 40,
+      "difficulty": 2,
+      "prereqs": ["28-testing"],
+      "outcome": "能写出带参数化用例和失败断言的 KUnit 测试，用 kunit_tool 跑通并读懂 TAP 输出。",
+      "tags": ["KUnit", "单元测试", "kunit_tool", "TAP"]
+    }
+  ],
+  "pages": [
+    {
+      "id": "roadmap",
+      "title": "学习路线",
+      "shortTitle": "学习路线",
+      "subtitle": "把 30 章排成一条可执行的路，而不是一张越长越焦虑的清单",
+      "minutes": 12
+    },
+    {
+      "id": "reference",
+      "title": "工程速查与术语",
+      "shortTitle": "工程速查",
+      "subtitle": "启动、调试、驱动开发与面试复习时，可以随手翻的页",
+      "minutes": 15
+    }
+  ],
+  "routes": [
+    {
+      "id": "driver-core",
+      "name": "驱动工程师主线",
+      "eyebrow": "RECOMMENDED",
+      "for": "正在做或准备转做 Linux 驱动开发，需要尽快建立完整驱动栈认知",
+      "weeks": "12–16 周",
+      "hoursPerWeek": "6–8 小时",
+      "order": ["01-map", "02-boot", "03-toolchain", "04-devicetree", "05-kernel-module", "06-char-device", "07-device-model", "08-interrupts", "09-concurrency", "10-memory-dma", "11-time-pm", "18-i2c-spi-regmap", "17-gpio-pinctrl", "19-input-iio", "25-debug-trace", "29-design-patterns", "30-bringup-product"],
+      "optional": ["12-kernel-interfaces", "13-scheduler", "14-vm", "15-vfs", "20-audio-display", "21-camera-v4l2", "22-networking", "23-wifi", "24-usb", "26-security-reliability", "27-realtime", "28-testing"],
+      "outcome": "能独立完成传感器/控制类外设驱动、定位 probe/中断/并发/电源问题，并讲清驱动架构。"
+    },
+    {
+      "id": "system-core",
+      "name": "系统平台主线",
+      "eyebrow": "FULL STACK",
+      "for": "需要负责 BSP、系统集成、性能与稳定性的平台工程师",
+      "weeks": "18–24 周",
+      "hoursPerWeek": "7–10 小时",
+      "order": ["01-map", "02-boot", "03-toolchain", "04-devicetree", "05-kernel-module", "07-device-model", "08-interrupts", "09-concurrency", "10-memory-dma", "11-time-pm", "12-kernel-interfaces", "13-scheduler", "14-vm", "15-vfs", "16-block-storage", "22-networking", "25-debug-trace", "26-security-reliability", "27-realtime", "28-testing", "30-bringup-product"],
+      "optional": ["06-char-device", "17-gpio-pinctrl", "18-i2c-spi-regmap", "19-input-iio", "20-audio-display", "21-camera-v4l2", "23-wifi", "24-usb", "29-design-patterns"],
+      "outcome": "能从启动、存储、内存、网络、安全与升级几个维度解释并改进一块产品的系统方案。"
+    },
+    {
+      "id": "realtime-wireless",
+      "name": "实时 / 连接专项",
+      "eyebrow": "SPECIALIZE",
+      "for": "已有驱动基础，准备深入实时性、网络或 Wi‑Fi 方向",
+      "weeks": "8–12 周（在主线之后）",
+      "hoursPerWeek": "5–7 小时",
+      "order": ["22-networking", "23-wifi", "24-usb", "25-debug-trace", "26-security-reliability", "27-realtime", "28-testing", "29-design-patterns"],
+      "optional": ["09-concurrency", "10-memory-dma", "11-time-pm", "13-scheduler"],
+      "outcome": "能把协议/子系统框架拆到驱动接口，并用延迟测量、抓包与测试工具验证结论。"
+    }
+  ]
+}

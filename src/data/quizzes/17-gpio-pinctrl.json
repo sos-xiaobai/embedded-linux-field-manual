@@ -1,0 +1,49 @@
+{
+  "chapter": "17-gpio-pinctrl",
+  "questions": [
+    {
+      "q": "关于 pinctrl 与 gpiolib 的分工，下列说法正确的是？",
+      "options": [
+        "pinmux 选择引脚连接到哪个内部功能，pinconf 配置偏置、驱动强度等电气属性；gpiolib 负责 GPIO 的申请、方向、逻辑值与中断映射。",
+        "pinctrl 负责 GPIO 电平读写与所有权，gpiolib 负责引脚复用。",
+        "只要设备树里某个节点用 gpios 引用了引脚，pinmux 就一定已经由框架自动配好，无需检查 pinctrl。",
+        "GPIO_ACTIVE_LOW 会同时把中断触发类型从下降沿改成上升沿。"
+      ],
+      "answer": 0,
+      "explain": "正确项是 A。pinmux/pinconf 属于 pinctrl，GPIO 的所有权、方向、逻辑值与 IRQ 映射属于 gpiolib。B 把两者对调了；C 错在引脚复用取决于 pinctrl state 与具体 SoC，GPIO 引用本身不保证 pinmux 正确；D 错在 active-low 只折算逻辑值，触发边沿仍由硬件与中断配置决定。"
+    },
+    {
+      "q": "某驱动在 probe 中执行：led = devm_gpiod_get_optional(dev, \"led\", GPIOD_OUT_LOW)；button = devm_gpiod_get(dev, \"button\", GPIOD_IN)；随后 button 的 DTS 是 button-gpios = <&gpio0 12 GPIO_ACTIVE_LOW>。下列判断正确的是？",
+      "options": [
+        "DTS 没有 led-gpios 时，devm_gpiod_get_optional() 返回 ERR_PTR(-ENOENT)，所以 IS_ERR(led) 为真。",
+        "devm_gpiod_get_optional() 在属性缺失时也返回 ERR_PTR，只是错误码固定为 -EPROBE_DEFER。",
+        "GPIOD_IN 会覆盖 GPIO_ACTIVE_LOW，因此按键按下时读到的仍是物理低电平 0。",
+        "DTS 没有 led-gpios 时 led 为 NULL；button 失败时返回 ERR_PTR，调用方应检查 IS_ERR；按键把引脚拉低时 gpiod_get_value() 读到逻辑 1。"
+      ],
+      "answer": 3,
+      "explain": "正确项是 D。optional 版本在资源缺失时返回 NULL，真正的错误才返回 ERR_PTR；required 版本取不到则返回 ERR_PTR，必须检查。active-low 由 gpiolib 折算，物理低对应逻辑 1，所以 A、C、B 均错。"
+    },
+    {
+      "q": "一颗按键接在 I2C GPIO 扩展器上。驱动用线程化中断处理按键，在 thread_fn 中调用 gpiod_get_value()，内核出现 gpiolib 的 WARN。最合适的修复是？",
+      "options": [
+        "把整个 thread_fn 改成硬中断 top half，并在 top half 中调用 gpiod_get_value_cansleep()。",
+        "在驱动里把 gpio_chip 的 can_sleep 改成 false，继续使用 gpiod_get_value()。",
+        "在线程化 handler 中改用 gpiod_get_value_cansleep()，并确认控制器已设置 can_sleep = true，同时用睡眠安全的锁保护慢速总线访问。",
+        "改用 gpiod_get_raw_value()，因为它不检查 can_sleep。"
+      ],
+      "answer": 2,
+      "explain": "正确项是 C。can_sleep 控制器必须用 *_cansleep 变体，且只能在可睡眠上下文调用；线程化 handler 正是合适位置。A 错在硬中断不能睡眠；B 是错误地伪造控制器属性，会让 I2C 访问在原子上下文发生；D 错在 raw 变体同样有 cansleep 约束，不解决上下文问题。"
+    },
+    {
+      "q": "用 gpio-sim 模拟按键时，创建 bank0、设置 num_lines=8、给 line0 命名并写入 live=1 后，想让已经用线程化中断申请 line0 的消费者收到一次下降沿。下列做法正确的是？",
+      "options": [
+        "向 sim_gpio0/value 写入 0，value 是可写的电平驱动接口。",
+        "向 sim_gpio0/pull 写入 pull-down，让仿真输入线从高变低；写之前确保消费者已把该线设为输入并申请了中断。",
+        "直接删除 gpio-sim.0/bank0/line0 目录即可触发中断。",
+        "修改 /sys/kernel/config/gpio-sim/gpio-sim.0/bank0/num_lines 为 16 后重新读取 value。"
+      ],
+      "answer": 1,
+      "explain": "正确项是 B。gpio-sim 的 pull 属性可写，写 pull-up/pull-down 会改变仿真输入电平并按已配置的触发类型置起 pending 中断；value 在 v6.18 中只读，写入会返回 -EPERM。C 在 live 状态下修改配置会被拒绝，也不会产生边沿；D 在 live 后修改 num_lines 同样不允许。"
+    }
+  ]
+}

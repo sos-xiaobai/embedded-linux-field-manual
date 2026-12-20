@@ -1,0 +1,176 @@
+[
+  {
+    "id": "w1-stable-api",
+    "title": "The Linux Kernel Driver Interface",
+    "url": "https://docs.kernel.org/process/stable-api-nonsense.html",
+    "scope": "说明内核内部 API 不承诺稳定、用户态 ABI 必须稳定的设计取舍；支撑“升级内核需重编驱动，用户态 ABI 是契约”的论断。"
+  },
+  {
+    "id": "w1-tfa-firmware-design",
+    "title": "Firmware Design — Trusted Firmware-A 2.15.0 documentation",
+    "url": "https://tf-a.docs.trustedfirmware.org/en/latest/design/firmware-design.html",
+    "scope": "TF-A 冷启动顺序（BL1、BL2、BL31、BL32、BL33）、PSCI 运行时服务与各阶段交接；也说明 RESET_TO_BL2 等平台差异。",
+    "publisher": "Trusted Firmware-A",
+    "kind": "project-doc",
+    "tier": 1
+  },
+  {
+    "id": "w1-tfa-image-terminology",
+    "title": "Image Terminology — Trusted Firmware-A 2.15.0 documentation",
+    "url": "https://tf-a.docs.trustedfirmware.org/en/latest/getting_started/image-terminology.html",
+    "scope": "FIP 与 AP_BL1、AP_BL2、AP_BL31、AP_BL32、AP_BL33 等镜像的定义与职责。",
+    "publisher": "Trusted Firmware-A",
+    "kind": "project-doc",
+    "tier": 1
+  },
+  {
+    "id": "w1-kernel-init-main",
+    "title": "Linux v6.18 init/main.c",
+    "url": "https://github.com/torvalds/linux/blob/v6.18/init/main.c",
+    "scope": "kernel_init 的 /init、init=、/sbin/init 回退顺序，以及 initramfs 与 prepare_namespace 的交接逻辑。"
+  },
+  {
+    "id": "w1-kernel-ramfs-initramfs",
+    "title": "Ramfs, rootfs and initramfs",
+    "url": "https://docs.kernel.org/filesystems/ramfs-rootfs-initramfs.html",
+    "scope": "initramfs 的 cpio 归档如何解包到 rootfs、/init 的角色，以及 initramfs 与旧式 initrd 的区别。"
+  },
+  {
+    "id": "w1-kernel-params",
+    "title": "The kernel’s command-line parameters",
+    "url": "https://docs.kernel.org/admin-guide/kernel-parameters.html",
+    "scope": "console=、earlycon=、keep_bootcon、init=、rdinit= 等启动参数的语义与格式。"
+  },
+  {
+    "id": "w1-uboot-bootflow",
+    "title": "bootflow command — Das U-Boot documentation",
+    "url": "https://docs.u-boot.org/en/latest/usage/cmd/bootflow.html",
+    "scope": "bootstd 的 bootflow scan/list/select/boot 命令、bootdev 与 bootmeth 的用法。"
+  },
+  {
+    "id": "w1-uboot-booti",
+    "title": "booti command — Das U-Boot documentation",
+    "url": "https://docs.u-boot.org/en/latest/usage/cmd/booti.html",
+    "scope": "booti 的语法（addr、initrd[:size]、fdt）以及压缩 Image 所需的 kernel_comp_addr_r、kernel_comp_size 等环境变量。"
+  },
+  {
+    "id": "w1-uboot-env",
+    "title": "Environment Variables — Das U-Boot documentation",
+    "url": "https://docs.u-boot.org/en/latest/usage/environment.html",
+    "scope": "U-Boot 环境变量机制与 bootargs 等变量的含义；支撑启动参数如何由引导程序传给内核。"
+  },
+  {
+    "id": "w1-fit-spec",
+    "title": "Flattened Image Tree Specification",
+    "url": "https://fitspec.osfw.foundation/",
+    "scope": "FIT 镜像格式：images、configurations、load/entry 地址编码、hash 等节点与属性。",
+    "publisher": "Flattened Image Tree project",
+    "kind": "specification",
+    "tier": 1
+  },
+  {
+    "id": "w1-systemd-bootup",
+    "title": "bootup — systemd manual page",
+    "url": "https://www.freedesktop.org/software/systemd/man/latest/bootup.html",
+    "scope": "systemd 作为 init 时的 target 单元结构、依赖关系与并行启动模型。"
+  },
+  {
+    "id": "w1-gcc-directory-options",
+    "title": "Directory Options — Using the GNU Compiler Collection (GCC)",
+    "url": "https://gcc.gnu.org/onlinedocs/gcc/Directory-Options.html",
+    "scope": "--sysroot 与 -isysroot 的语义：把 sysroot 作为头文件和库的逻辑根目录。"
+  },
+  {
+    "id": "w1-gcc-aarch64-options",
+    "title": "AArch64 Options — Using the GNU Compiler Collection (GCC)",
+    "url": "https://gcc.gnu.org/onlinedocs/gcc/AArch64-Options.html",
+    "scope": "AArch64 的 -march、-mcpu、-mabi（ILP32/LP64 不链接兼容）、大小端等选项。"
+  },
+  {
+    "id": "w1-gcc-configure",
+    "title": "Installing GCC: Configuration",
+    "url": "https://gcc.gnu.org/install/configure.html",
+    "scope": "构建 GCC 时的 host/build/target 三元组与 --with-sysroot 等配置选项，支撑交叉工具链与 target triple 的说明。"
+  },
+  {
+    "id": "w1-ld-so-man",
+    "title": "ld.so(8) — Linux manual page",
+    "url": "https://man7.org/linux/man-pages/man8/ld.so.8.html",
+    "scope": "动态链接器、DT_RPATH/DT_RUNPATH、LD_LIBRARY_PATH 与共享库搜索顺序。"
+  },
+  {
+    "id": "w1-kbuild-reproducible",
+    "title": "Reproducible builds — The Linux Kernel documentation",
+    "url": "https://docs.kernel.org/kbuild/reproducible-builds.html",
+    "scope": "内核可复现构建：KBUILD_BUILD_TIMESTAMP/USER/HOST、SOURCE_DATE_EPOCH、prefix-map、模块签名与 git 状态等不确定性来源。"
+  },
+  {
+    "id": "w1-yocto-reproducible",
+    "title": "Reproducible Builds — Yocto Project Documentation",
+    "url": "https://docs.yoctoproject.org/test-manual/reproducible-builds.html",
+    "scope": "Yocto 对可复现构建的定义、实现手段（DEBUG_PREFIX_MAP、PACKAGECONFIG、recipe sysroot 等）与验证方式。"
+  },
+  {
+    "id": "w1-buildroot-reproducible",
+    "title": "Buildroot Config.in — BR2_REPRODUCIBLE",
+    "url": "https://github.com/buildroot/buildroot/blob/master/Config.in",
+    "scope": "Buildroot 的实验性可复现开关 BR2_REPRODUCIBLE 及其“同一输出目录”限制。",
+    "publisher": "Buildroot",
+    "kind": "source-code",
+    "tier": 1
+  },
+  {
+    "id": "w1-kbuild-dtbs",
+    "title": "Linux v6.18 scripts/Makefile.dtbs",
+    "url": "https://github.com/torvalds/linux/blob/v6.18/scripts/Makefile.dtbs",
+    "scope": "内核 DTB 构建规则：DTS 先经 HOSTCC -E 预处理再由 dtc 编译；作为 overlay 基底的 DTB 加 -@；dtbs_check 调用 dt-validate。"
+  },
+  {
+    "id": "w1-dt-usage-model",
+    "title": "Linux and the Devicetree",
+    "url": "https://docs.kernel.org/devicetree/usage-model.html",
+    "scope": "DT 的三大用途（平台识别、运行时配置、设备填充）、compatible 列表顺序与 binding 的约定。"
+  },
+  {
+    "id": "w1-dt-overlay-notes",
+    "title": "Devicetree Overlay Notes",
+    "url": "https://docs.kernel.org/devicetree/overlay-notes.html",
+    "scope": "内核 overlay 的工作方式、按 label 或路径定位、base 需用 -@ 编译，以及 overlay 生命周期与指针约束。"
+  },
+  {
+    "id": "w1-dt-writing-schema",
+    "title": "Writing Devicetree Bindings in json-schema",
+    "url": "https://docs.kernel.org/devicetree/bindings/writing-schema.html",
+    "scope": "DT binding 的 json-schema 写法，以及 dt_binding_check、dtbs_check、DT_SCHEMA_FILES 的用法。"
+  },
+  {
+    "id": "w1-dt-abi",
+    "title": "Devicetree (DT) ABI",
+    "url": "https://docs.kernel.org/devicetree/bindings/ABI.html",
+    "scope": "DT binding 的 ABI 规则：可增量扩展、不可改变既有属性含义；不兼容变更需新 compatible 并默认兼容旧行为。"
+  },
+  {
+    "id": "w1-dtc-man",
+    "title": "dtc(1) — device-tree-compiler — Debian Manpages",
+    "url": "https://manpages.debian.org/bookworm/device-tree-compiler/dtc.1.en.html",
+    "scope": "dtc 的输入/输出格式（-I/-O）、输出文件（-o）与排序（-s）等选项。"
+  },
+  {
+    "id": "w1-fdtoverlay-man",
+    "title": "fdtoverlay(1) — device-tree-compiler — Debian Manpages",
+    "url": "https://manpages.debian.org/bookworm/device-tree-compiler/fdtoverlay.1.en.html",
+    "scope": "fdtoverlay 把若干 overlay 应用到 base blob 的命令行接口。"
+  },
+  {
+    "id": "w1-platform-match",
+    "title": "Linux v6.18 drivers/base/platform.c",
+    "url": "https://github.com/torvalds/linux/blob/v6.18/drivers/base/platform.c",
+    "scope": "platform_match 的匹配顺序：driver_override、OF、ACPI、id_table，最后回退到驱动名。"
+  },
+  {
+    "id": "w1-of-platform",
+    "title": "Linux v6.18 drivers/of/platform.c",
+    "url": "https://github.com/torvalds/linux/blob/v6.18/drivers/of/platform.c",
+    "scope": "从 DT 填充 platform device：of_device_is_available 检查、simple-bus 等默认总线匹配表。"
+  }
+]

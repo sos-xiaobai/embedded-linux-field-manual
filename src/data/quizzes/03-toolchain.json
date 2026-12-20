@@ -1,0 +1,49 @@
+{
+  "chapter": "03-toolchain",
+  "questions": [
+    {
+      "q": "在 x86_64 开发机上执行刚交叉编译出的 AArch64 动态可执行文件 hello，得到 Exec format error。最直接的解释是？",
+      "options": [
+        "hello 缺少 glibc 动态库，把 x86 的 libc 安装上就能运行。",
+        "ELF 头中的架构或字长与当前内核不匹配，内核拒绝执行；这不是库路径或权限问题。",
+        "hello 没有执行权限，chmod +x 之后就能在 x86 上运行。",
+        "hello 的 PT_INTERP 路径太长，内核无法解析。"
+      ],
+      "answer": 1,
+      "explain": "正确项是 B。AArch64 ELF 的 e_machine 与 x86_64 内核不匹配，内核在执行前就会拒绝，典型提示是 Exec format error；用 file 或 readelf -h 可确认 Machine/Class。A 错在架构不匹配时补 x86 库也无济于事；C 错在权限错误通常是 Permission denied，而非 Exec format error；D 错在解释器路径长度不是此错误的原因，路径不存在常见的是 No such file or directory。"
+    },
+    {
+      "q": "你把一个用 aarch64-linux-gnu-gcc 编译的动态程序拷到目标板；ls -l 能看到该文件且有执行权限，运行却报 No such file or directory。最可能的原因是？",
+      "options": [
+        "目标 rootfs 缺少该 ELF 的 PT_INTERP 指定的动态加载器（如 /lib/ld-linux-aarch64.so.1），execve 返回 ENOENT；可用 readelf -l 查解释器，再补齐匹配的 libc 或改用静态链接。",
+        "文件大小超过 rootfs 的 inode 限制，内核认为文件不存在。",
+        "程序没有链接 libpthread，所以内核找不到线程库。",
+        "rootfs 是只读的，内核无法为程序创建页表。"
+      ],
+      "answer": 0,
+      "explain": "正确项是 A。execve 需要先找到 ELF 的 PT_INTERP 指定解释器；若解释器路径不存在（例如目标 rootfs 是 musl 或没有 /lib/ld-linux-aarch64.so.1），返回的是 ENOENT，Shell 就显示 No such file or directory，容易误以为程序没拷进去。readelf -l 可直接看到 Requesting program interpreter。B、C、D 都不会产生“文件存在但 execve 报 ENOENT”这一典型现象；缺共享库通常由 ld.so 报 cannot open shared object file。"
+    },
+    {
+      "q": "以下哪种需求最适合选择 Yocto/OpenEmbedded 而不是 Buildroot？",
+      "options": [
+        "只有一块板卡、极简 rootfs，希望元数据尽量少、构建几分钟完成、不需要在设备上安装软件包。",
+        "只有一个人维护，快速试一个单一配置的 QEMU 镜像，之后很少改配置。",
+        "只维护一份固定 rootfs，升级全部通过整镜像 OTA，不需要向应用团队分发 SDK。",
+        "多条产品线共享 layer 与 recipe，需要与镜像配套的 SDK、package feed、可复现构建，以及长期维护与合规记录。"
+      ],
+      "answer": 3,
+      "explain": "正确项是 D。Yocto/OpenEmbedded 以 layer、recipe 与 BitBake 元数据组织构建，支持 SDK 导出、目标包源/包管理、可复现构建与较完善的合规与维护机制，适合多产品线、长周期团队。A、B、C 强调的都是元数据少、构建直接、以整镜像为主，这些正是 Buildroot 的典型优势；用 Yocto 做这些会增加不必要的学习与构建成本。"
+    },
+    {
+      "q": "readelf -l 显示某 AArch64 程序的解释器是 /lib/ld-linux-aarch64.so.1；readelf -d 显示 NEEDED 有 libfoo.so.1，但没有 RPATH/RUNPATH。目标板上 libfoo.so.1 位于 /opt/acme/lib，且没有设置 LD_LIBRARY_PATH。程序启动时报找不到 libfoo.so.1。下列解释与修法正确的是？",
+      "options": [
+        "NEEDED 的库会被链接器静态打包进 ELF，所以问题一定是库版本不对。",
+        "只要把 libfoo.so.1 改名为 libfoo.so，加载器就会自动找到它。",
+        "没有 RPATH/RUNPATH 时，ld.so 不会默认搜索 /opt/acme/lib；可设 LD_LIBRARY_PATH=/opt/acme/lib，或在链接时加 -Wl,-rpath,/opt/acme/lib，或把库安装到默认搜索目录并更新缓存。",
+        "应该用开发机上的 ldd 直接查出根因；readelf -d 看不到 NEEDED 信息。"
+      ],
+      "answer": 2,
+      "explain": "正确项是 C。ld.so 的搜索顺序是 DT_RPATH（无 DT_RUNPATH 时）、LD_LIBRARY_PATH、DT_RUNPATH、/etc/ld.so.cache，再到默认目录；/opt/acme/lib 不在其中，所以需要显式设置搜索路径或把库放到默认位置。A 错在 NEEDED 只记录依赖，静态打包需要 -static；B 错在 SONAME 与实际文件名要匹配，改名不会增加搜索目录；D 错在 readelf -d 恰好能看到 NEEDED，交叉环境下 ldd 可能执行目标加载器或读错路径，不能作为首选依据。"
+    }
+  ]
+}

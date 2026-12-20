@@ -1,0 +1,28 @@
+{
+  "name": "embedded-linux-field-manual",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "嵌入式 Linux 全景手册 — 面向 STM32 裸机背景驱动工程师的系统学习站点",
+  "scripts": {
+    "build": "node tools/build.mjs",
+    "build:strict": "node tools/build.mjs --strict",
+    "check": "node tools/build.mjs --check",
+    "verify-sources": "node tools/verify-sources.mjs",
+    "serve": "node tools/serve.mjs",
+    "test": "node tests/interaction.mjs && node tests/quiz-e2e.mjs",
+    "audit": "node tools/audit-content.mjs",
+    "test:ui": "node tests/interaction.mjs",
+    "test:quiz": "node tests/quiz-e2e.mjs",
+    "test:visual": "node tests/visual-final.mjs",
+    "rebalance-quizzes": "node tools/rebalance-quizzes.mjs"
+  },
+  "devDependencies": {
+    "highlight.js": "^11.11.1",
+    "markdown-it": "^14.1.0",
+    "markdown-it-anchor": "^9.2.0",
+    "markdown-it-container": "^4.0.0",
+    "playwright-core": "^1.66.1",
+    "yaml": "^2.8.1"
+  }
+}

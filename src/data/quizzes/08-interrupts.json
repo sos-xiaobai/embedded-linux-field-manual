@@ -1,0 +1,49 @@
+{
+  "chapter": "08-interrupts",
+  "questions": [
+    {
+      "q": "关于线程化中断（threaded IRQ），下列说法正确的是？",
+      "options": [
+        "thread_fn 与主 handler 一样运行在硬中断上下文，因此同样不能睡眠。",
+        "只要设置 IRQF_SHARED，内核就会为每个共享者自动创建线程，无需关心 handler 的返回值。",
+        "主 handler 在硬中断上下文确认设备并返回 IRQ_WAKE_THREAD，thread_fn 在进程上下文中运行，可以睡眠。",
+        "IRQF_ONESHOT 表示主 handler 结束后立即解除中断线屏蔽，线程在完全开放的中断下运行。"
+      ],
+      "answer": 2,
+      "explain": "正确项是 C。线程化中断把确认设备、清中断留在硬中断上下文，把可睡眠的处理放进内核线程。A 错在 thread_fn 是进程上下文；B 错在共享中断不会自动创建线程，主 handler 必须返回 IRQ_WAKE_THREAD 才会唤醒线程；D 与 IRQF_ONESHOT 的语义相反，它让中断线在线程完成前保持屏蔽。"
+    },
+    {
+      "q": "某驱动在 probe 中以 devm_request_threaded_irq(dev, irq, NULL, my_thread, 0, dev_name(dev), priv) 注册中断，返回 -EINVAL，dmesg 出现“Threaded irq requested with handler=NULL and !ONESHOT”。最合适的修复是？",
+      "options": [
+        "把 flags 改为 IRQF_SHARED，其他参数不变。",
+        "在 flags 中加入 IRQF_ONESHOT，或提供一个会清中断并返回 IRQ_WAKE_THREAD 的主 handler。",
+        "把 thread_fn 改成 workqueue 的回调函数，并继续让 handler 为 NULL。",
+        "改用 request_irq()，并把 thread_fn 设为 NULL。"
+      ],
+      "answer": 1,
+      "explain": "正确项是 B。默认主处理只返回 IRQ_WAKE_THREAD，不会清中断源；对 handler=NULL 的请求，内核要求 IRQF_ONESHOT 保持屏蔽直到线程完成，否则以 -EINVAL 拒绝。A 只影响共享，不能绕过该检查；C 不解决中断线与 handler 的注册关系；D 会变成一个没有线程、也没有实际处理逻辑的普通请求。"
+    },
+    {
+      "q": "两个设备共享同一条 IRQ 线。设备甲 的硬中断处理函数没有读取自身状态寄存器，就直接返回 IRQ_HANDLED。最可能导致什么？",
+      "options": [
+        "B 的中断可能被 设备甲的 handler 吞掉或误计数，A 也可能破坏共享中断的流控；A 应先判断是否自己的中断，不是则返回 IRQ_NONE。",
+        "内核会自动把这条线拆成两条虚拟中断，设备乙不受影响。",
+        "共享中断不允许返回 IRQ_HANDLED，设备甲必须一律返回 IRQ_NONE。",
+        "只要设备甲设置了 IRQF_ONESHOT，就不需要判断中断来源。"
+      ],
+      "answer": 0,
+      "explain": "正确项是 A。共享线上的每个 action 都会依次执行，主 handler 必须根据设备状态判断来源，不是自己的中断应返回 IRQ_NONE。B 错在共享中断不会自动拆分；C 错在确认是自己的中断时应返回 IRQ_HANDLED 或 IRQ_WAKE_THREAD；D 错在 IRQF_ONESHOT 只改变屏蔽时机，不负责识别中断来源。"
+    },
+    {
+      "q": "设备树写了 interrupts = <12 IRQ_TYPE_EDGE_FALLING>，platform_get_irq() 成功返回 virq，devm_request_threaded_irq() 也成功，但 /proc/interrupts 中该 virq 的计数始终为 0。以下哪项做法最不合适？",
+      "options": [
+        "检查 interrupt-parent 是否指向上游真正能收到该引脚的控制器，以及该 GPIO 控制器是否支持中断。",
+        "检查引脚复用、GPIO 方向与触发极性，并确认设备已上电、时钟已使能、内部中断使能位已打开。",
+        "对照数据手册检查设备状态寄存器与中断输出配置，确认硬件是否真的会拉线。",
+        "修改代码，在中断到来前把整个处理逻辑搬到 softirq 中，这样即使中断线没接通也能执行。"
+      ],
+      "answer": 3,
+      "explain": "正确项是 D。计数为 0 说明中断没有到达 CPU（或到达了但没有计入该 virq），应从设备树、pinmux 与触发配置、时钟电源和设备内部使能逐层排查；把处理搬到 softirq 不会凭空产生中断，也不能消除配置错误。A、B、C 都是针对“没有中断”的正确观测方向。"
+    }
+  ]
+}

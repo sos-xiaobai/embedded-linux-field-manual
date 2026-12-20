@@ -1,0 +1,49 @@
+{
+  "chapter": "22-networking",
+  "questions": [
+    {
+      "q": "NAPI poll 函数在本次调用中返回的工作量恰好等于 budget，并且驱动确认仍有包待处理。此时驱动应当怎么做？",
+      "options": [
+        "立即调用 napi_complete_done() 并重新打开中断，让下一次中断再收",
+        "不调用 napi_complete_done()，返回 budget（或返回 budget - 1），让 NAPI 继续被轮询",
+        "返回 0，让 net_rx_action() 认为没有工作并重新排队",
+        "在 poll 中调用 msleep() 等待更多包到达后再继续处理"
+      ],
+      "answer": 1,
+      "explain": "正确项是 B。返回 budget 表示预算耗尽、仍有工作，NAPI 会继续轮询而无需新的中断；文档也允许返回 budget - 1 来表达“已做完但刚好用满预算”。A 错在预算用满时提前释放 NAPI 并开中断，会打断批量处理并可能丢失“还有包”的事实；C 错在返回 0 会让核心认为工作结束；D 错在 poll 可能位于软中断上下文，不能睡眠。"
+    },
+    {
+      "q": "阅读下面的发送路径片段：\n\n    dma = dma_map_single(dma_dev, skb->data, skb->len, DMA_TO_DEVICE);\n    if (dma_mapping_error(dma_dev, dma)) {\n        ndev->stats.tx_dropped++;\n        dev_kfree_skb_any(skb);\n        return NETDEV_TX_OK;\n    }\n\n关于这段代码的返回值和所有权，下列判断正确的是？",
+      "options": [
+        "返回 NETDEV_TX_OK 表示帧已成功发送到线缆，因此这里不应该释放 skb",
+        "映射失败时应返回 NETDEV_TX_BUSY 并保留 skb，协议栈会自动重试同一块 DMA 映射",
+        "返回 NETDEV_TX_OK 后协议栈仍会检查并释放 skb，驱动只要计数即可",
+        "返回 NETDEV_TX_OK 表示驱动已经接管 skb；映射失败时由驱动释放并计数、返回 OK 是合法的，而返回 NETDEV_TX_BUSY 时则绝不能释放 skb"
+      ],
+      "answer": 3,
+      "explain": "正确项是 D。NETDEV_TX_OK 的语义是“驱动接管了 skb 的释放责任”，并不保证已上线；映射失败属于丢包路径，驱动可以释放 skb、增加 tx_dropped 后返回 OK。A 错在把 OK 当成发送成功；B 错在返回 BUSY 表示驱动没有接管，skb 归协议栈，重试也不代表驱动可以保留它；C 错在返回 OK 后协议栈不再释放 skb。"
+    },
+    {
+      "q": "关于 sk_buff 的复制语义，下列说法正确的是？",
+      "options": [
+        "skb_clone() 会把数据缓冲区完整复制一份，因此修改 clone 的载荷不会影响原 skb",
+        "skb_copy() 只复制元数据，不复制数据缓冲区",
+        "pskb_copy() 复制线性区（通常是各层首部）并共享 page frags，适合需要修改首部而又不想复制大块载荷的场景",
+        "skb_cloned() 检查的是 skb->users 是否大于 1，因此只要 skb 被共享就返回真"
+      ],
+      "answer": 2,
+      "explain": "正确项是 C。pskb_copy() 复制线性区、共享 frags，适合“改首部、不拷载荷”。A 错在 skb_clone() 只复制 sk_buff 元数据并共享数据（增加 dataref）；B 错在 skb_copy() 是连数据带 frags 的完整复制；D 错在 skb->users 是 sk_buff 结构本身的引用计数，而 skb_cloned() 判断的是数据区是否被克隆（dataref），二者不是一回事。"
+    },
+    {
+      "q": "某嵌入式板卡在 1000M 下偶发丢包，大包时更明显；`ip -s -s link` 显示 rx_crc_errors 持续增长，把速率降到 100M 后恢复正常。最应该优先排查哪一项？",
+      "options": [
+        "检查 MAC 与 PHY 之间的 RGMII 时钟延迟配置（phy-mode、tx/rx delay）、PHY strap 与 PCB 信号完整性",
+        "增大 txqueuelen 并检查 qdisc 的 drops 计数",
+        "增大 NAPI 的 weight，让 poll 一次多收一些包",
+        "关闭 GRO 与校验和卸载，让软件逐包处理"
+      ],
+      "answer": 0,
+      "explain": "正确项是 A。CRC/FCS 错误随速率升高而增加、降速后恢复，是 RGMII 建立/保持时间不足或信号完整性的典型线索，应先核对 phy-mode、PHY 的 tx/rx delay 与走线。C 错在 NAPI weight 影响收包批量与 CPU 调度，不会修复 CRC 错误；B 错在 qdisc 发生在发送侧，解释不了 RX CRC 增长；D 错在关闭卸载会改变软件处理路径，不能修复物理层采样错误。"
+    }
+  ]
+}

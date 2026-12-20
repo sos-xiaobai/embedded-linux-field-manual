@@ -1,0 +1,49 @@
+{
+  "chapter": "28-testing",
+  "questions": [
+    {
+      "q": "下列测试目标与工具层次的对应，最合理的是？",
+      "options": [
+        "验证升级掉电回滚 → KUnit；验证换算逻辑 → HIL；验证 ioctl ABI → LTP",
+        "所有测试都应放在 KUnit 里，因为它运行最快",
+        "验证传感器原始值到温度的换算与非法状态迁移 → KUnit；验证新增 ioctl 的用户态 ABI → kselftest；验证升级写一半掉电后能否回滚 → HIL",
+        "kselftest 专门用来测硬件电源时序，KUnit 专门用来测系统调用"
+      ],
+      "answer": 2,
+      "explain": "正确项是 C。纯逻辑/状态机适合在核内用 KUnit 快速、可重复地测；用户态接口契约适合 kselftest；掉电、上下电与硬件时序只能在 HIL 上验证。A 把层次对调；B 忽略了 KUnit 无法验证真实硬件、电源与总线时序；D 把 KUnit 与 kselftest 的定位说反了。"
+    },
+    {
+      "q": "关于下面这行 KUnit 测试代码及其参数化写法，下列说法正确的是？`KUNIT_EXPECT_EQ(test, 1250, demo_sensor_scale(0xffff));` 与 `KUNIT_CASE_PARAM(demo_scale_test, scale_gen_params)`",
+      "options": [
+        "`KUNIT_EXPECT_EQ` 的第一个参数是实际值，因此这行断言把 1250 当成实际值、把函数返回值当成期望值",
+        "`KUNIT_EXPECT_EQ` 失败会立即终止用例，因此它和 `KUNIT_ASSERT_*` 的语义一样",
+        "参数化用例中 `test->param_value` 是字符串形式的测试名，与输入数值无关",
+        "`KUNIT_EXPECT_EQ` 失败后当前用例继续执行；`KUNIT_CASE_PARAM` 会为参数生成器给出的每个参数各运行一次用例，测试函数从 `test->param_value` 取当前参数"
+      ],
+      "answer": 3,
+      "explain": "正确项是 D。`KUNIT_EXPECT_EQ(test, expected, actual)` 的前两个参数顺序是“期望值、实际值”，所以代码里 1250 是 expected、函数返回值是 actual；`EXPECT` 失败后继续跑完用例，而 `ASSERT` 会终止；`KUNIT_CASE_PARAM` 配合 `KUNIT_ARRAY_PARAM` 生成的参数生成器，会为每个参数创建一次运行，`test->param_value` 指向当前参数元素。A 把参数顺序说反；C 把参数值与描述混淆；B 把 EXPECT 与 ASSERT 混为一谈。"
+    },
+    {
+      "q": "用 failslab 做错误路径测试时，下列做法最有助于“可复现地覆盖指定进程的分配失败”的是？",
+      "options": [
+        "让测试程序给自己标记 `/proc/self/make-it-fail`，用 `task-filter` 限定只影响该任务，再配合 `probability=100`、`interval`/`times` 或 `fail-nth` 系统性地遍历失败点，并用 KASAN/lockdep 检查清理路径",
+        "把 `probability` 设为很小的随机值，跑一次系统就认为错误路径已经覆盖",
+        "直接用 `fail_function` 注入任意函数；未标记 `ALLOW_ERROR_INJECTION()` 的函数也可以随意注入",
+        "故障注入不需要检查资源回收，只要函数返回非零就说明错误路径正确"
+      ],
+      "answer": 0,
+      "explain": "正确项是 A。`task-filter` 只让标记了 make-it-fail 的任务进入注入范围；`probability=100` 配合 `interval`/`times` 或 `fail-nth` 可以把失败点系统化，再用 KASAN/lockdep 检查释放顺序与状态恢复。B 的随机低概率难以复现、覆盖也不可控；C 错在 `fail_function` 只能注入 `ALLOW_ERROR_INJECTION()` 标记过的函数；D 错在返回错误码只是开始，资源泄漏、UAF 与状态未复位同样是错误路径失败。"
+    },
+    {
+      "q": "关于测试报告与 CI，下列说法正确的是？",
+      "options": [
+        "只要 KUnit 全绿，就可以认为驱动已经通过上板验证",
+        "CI 必须记录源码 commit、最终配置、工具链版本与失败日志；在开启 KASAN/lockdep 的 debug 内核上测得的延迟/性能数字不能直接当作量产结论",
+        "flaky 用例只要重跑三次能过就可以直接忽略，不必记录",
+        "覆盖率 100% 就能证明没有 bug，因此无需再跑故障注入或 HIL"
+      ],
+      "answer": 1,
+      "explain": "正确项是 B。可复现性来自固定版本、配置、工具链与完整日志；debug 内核的插桩会改变时序与性能，延迟结论要在最终产品配置上重测。A 错在 KUnit 不覆盖真实硬件、寄存器、DMA 与电源时序；D 错在覆盖率只说明被执行过，不代表断言正确或竞态/时序无问题；C 错在 flaky 可能是真实硬件或并发缺陷的信号，应隔离、记录并定位。"
+    }
+  ]
+}

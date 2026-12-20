@@ -1,0 +1,122 @@
+[
+  {
+    "id": "w3-irq-header",
+    "title": "Linux v6.18 include/linux/interrupt.h",
+    "url": "https://github.com/torvalds/linux/blob/v6.18/include/linux/interrupt.h",
+    "scope": "v6.18 的 IRQF_* 标志、request_threaded_irq()/devm_request_threaded_irq() 声明，以及 tasklet 已弃用、建议改用线程化中断的注释。"
+  },
+  {
+    "id": "w3-irq-manage",
+    "title": "Linux v6.18 kernel/irq/manage.c",
+    "url": "https://github.com/torvalds/linux/blob/v6.18/kernel/irq/manage.c",
+    "scope": "request_threaded_irq() 的实现与注释：handler=NULL 的默认主处理、IRQF_ONESHOT 检查、共享中断标志一致性与 IRQ 线程创建。"
+  },
+  {
+    "id": "w3-gic-v3",
+    "title": "Linux v6.18 drivers/irqchip/irq-gic-v3.c",
+    "url": "https://github.com/torvalds/linux/blob/v6.18/drivers/irqchip/irq-gic-v3.c",
+    "scope": "GICv3 驱动如何匹配 arm,gic-v3、建立 irq_domain、设置 handle_arch_irq 并用 generic_handle_domain_irq() 分发 hwirq。"
+  },
+  {
+    "id": "w3-spinlock-h",
+    "title": "Linux v6.18 include/linux/spinlock.h",
+    "url": "https://github.com/torvalds/linux/blob/v6.18/include/linux/spinlock.h",
+    "scope": "spin_lock/_irq/_irqsave/_bh 等接口的 v6.18 声明，用于核对加锁变体与中断状态保存方式。"
+  },
+  {
+    "id": "w3-memory-barriers",
+    "title": "Linux kernel memory barriers",
+    "url": "https://docs.kernel.org/core-api/wrappers/memory-barriers.html",
+    "scope": "ACQUIRE/RELEASE 语义、smp_store_release()/smp_load_acquire()、READ_ONCE()/WRITE_ONCE() 与 CPU/编译器屏障的官方说明。"
+  },
+  {
+    "id": "w3-seqlock",
+    "title": "Sequence counters and sequential locks",
+    "url": "https://docs.kernel.org/locking/seqlock.html",
+    "scope": "seqcount_t/seqlock_t 的读侧重试与写侧约束；解释为何不适合保护指针、写侧不可被读侧打断。"
+  },
+  {
+    "id": "w3-circular-buffers",
+    "title": "Circular Buffers",
+    "url": "https://docs.kernel.org/core-api/circular-buffers.html",
+    "scope": "生产者/消费者环形缓冲的内存屏障与索引发布顺序，用于说明无锁 SPSC 的边界。"
+  },
+  {
+    "id": "w3-atomic-bitops",
+    "title": "Atomic bitops",
+    "url": "https://docs.kernel.org/core-api/wrappers/atomic_bitops.html",
+    "scope": "位操作的顺序规则：无返回值 RMW 不保证顺序，带返回值 RMW 与条件 RMW 全序；test_and_set_bit_lock()/clear_bit_unlock() 的 acquire/release 语义。"
+  },
+  {
+    "id": "w3-refcount-vs-atomic",
+    "title": "refcount_t API compared to atomic_t",
+    "url": "https://docs.kernel.org/core-api/refcount-vs-atomic.html",
+    "scope": "refcount_t 面向引用计数的饱和/从零增加保护，以及与 atomic_t 通用计数用途的区别。"
+  },
+  {
+    "id": "w3-rcu-whatis",
+    "title": "What is RCU? -- Read, Copy, Update",
+    "url": "https://docs.kernel.org/RCU/whatisRCU.html",
+    "scope": "RCU 的五个核心 API、宽限期与延迟回收的更新序列，以及读侧临界区的限制。"
+  },
+  {
+    "id": "w3-dma-mapping-h",
+    "title": "Linux v6.18 include/linux/dma-mapping.h",
+    "url": "https://github.com/torvalds/linux/blob/v6.18/include/linux/dma-mapping.h",
+    "scope": "dma_alloc_coherent()/dma_map_single()/dma_unmap_single()/dma_sync_single_for_*()、dma_mapping_error() 与 DMA_ATTR_* 的 v6.18 声明。"
+  },
+  {
+    "id": "w3-memory-allocation",
+    "title": "Memory Allocation Guide",
+    "url": "https://docs.kernel.org/core-api/memory-allocation.html",
+    "scope": "kmalloc/kmem_cache_alloc/vmalloc/kvmalloc/alloc_pages 的选择，GFP_KERNEL、GFP_ATOMIC、GFP_NOWAIT 等标志与可睡眠上下文。"
+  },
+  {
+    "id": "w3-physical-memory",
+    "title": "Physical Memory",
+    "url": "https://docs.kernel.org/mm/physical_memory.html",
+    "scope": "node/zone/page frame、每 CPU 页集与 buddy 分配器的关系，以及 page allocator 的两级策略。"
+  },
+  {
+    "id": "w3-dma-contiguous",
+    "title": "Linux v6.18 kernel/dma/contiguous.c",
+    "url": "https://github.com/torvalds/linux/blob/v6.18/kernel/dma/contiguous.c",
+    "scope": "DMA contiguous 分配与 CMA 的关系：可迁移页区域、cma= 参数与为大块连续 DMA 缓冲服务的动机。"
+  },
+  {
+    "id": "w3-cma-debugfs",
+    "title": "CMA Debugfs Interface",
+    "url": "https://docs.kernel.org/admin-guide/mm/cma_debugfs.html",
+    "scope": "通过 debugfs 的 cma/<name>/ 查看 CMA 区域、bitmap 与分配统计，用于排查连续 DMA 内存不足。"
+  },
+  {
+    "id": "w3-hrtimer-h",
+    "title": "Linux v6.18 include/linux/hrtimer.h",
+    "url": "https://github.com/torvalds/linux/blob/v6.18/include/linux/hrtimer.h",
+    "scope": "v6.18 的 hrtimer_setup()、hrtimer_start()、hrtimer_forward_now()、hrtimer_cancel() 声明与 HRTIMER_MODE_* 标志。"
+  },
+  {
+    "id": "w3-pm-runtime-h",
+    "title": "Linux v6.18 include/linux/pm_runtime.h",
+    "url": "https://github.com/torvalds/linux/blob/v6.18/include/linux/pm_runtime.h",
+    "scope": "pm_runtime_get_sync() 失败仍保留计数、pm_runtime_resume_and_get()、devm_pm_runtime_enable() 与 DEFINE_RUNTIME_DEV_PM_OPS() 的 v6.18 语义。"
+  },
+  {
+    "id": "w3-clk-h",
+    "title": "Linux v6.18 include/linux/clk.h",
+    "url": "https://github.com/torvalds/linux/blob/v6.18/include/linux/clk.h",
+    "scope": "devm_clk_get()/devm_clk_get_enabled()、clk_prepare_enable()/clk_disable_unprepare() 的注释与 v6.18 声明。"
+  },
+  {
+    "id": "w3-reg-consumer-h",
+    "title": "Linux v6.18 include/linux/regulator/consumer.h",
+    "url": "https://github.com/torvalds/linux/blob/v6.18/include/linux/regulator/consumer.h",
+    "scope": "regulator consumer API 与 devm_regulator_get()/devm_regulator_get_enable() 的 v6.18 声明。"
+  },
+  {
+    "id": "w3-pm-h",
+    "title": "Linux v6.18 include/linux/pm.h",
+    "url": "https://github.com/torvalds/linux/blob/v6.18/include/linux/pm.h",
+    "scope": "SYSTEM_SLEEP_PM_OPS/RUNTIME_PM_OPS 宏与 dev_pm_ops 的 v6.18 定义，核对系统休眠与 runtime PM 回调命名。"
+  }
+]

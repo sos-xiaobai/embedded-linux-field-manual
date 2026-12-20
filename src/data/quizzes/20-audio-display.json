@@ -1,0 +1,49 @@
+{
+  "chapter": "20-audio-display",
+  "questions": [
+    {
+      "q": "关于 ASoC 中 Machine、Platform 与 Codec 的分工，下列说法正确的是？",
+      "options": [
+        "Machine 驱动直接控制 I2S 控制器寄存器与 DMA，Platform 只负责解析设备树。",
+        "simple-audio-card 是一个 Codec 驱动，因此不需要单独的 DAI link。",
+        "Codec 驱动负责创建声卡 card 与 DAI link，Platform 只实现音量控件。",
+        "Platform 提供 CPU DAI 与 DMA/PCM 能力，Codec 提供音频芯片的 DAI、控件与 DAPM，Machine 用 DAI link 把二者按板级格式、时钟与路由连起来。"
+      ],
+      "answer": 3,
+      "explain": "正确项是 D。这是 ASoC 的三层分工：Platform=SoC 侧 DAI+DMA，Codec=音频芯片，Machine=板级连接与路由。A 把 Machine 与 Platform 对调；C 把 card/DAI link 的主体说成 Codec；B 错在 simple-audio-card 是通用 Machine 驱动，内部仍会构造 DAI link。"
+    },
+    {
+      "q": "设备树中 simple-audio-card 的 bitclock-master 与 frame-master phandle 都指向 CPU 子节点，machine 驱动的 dai_fmt 使用 SND_SOC_DAIFMT_CBC_CFC。下列判断正确的是？",
+      "options": [
+        "这表示 CPU 是 bit/frame 时钟提供者、Codec 是 consumer；若硬件实际由 Codec 做 master，应把 phandle 指向 codec 子节点并改用 CBP_CFP。",
+        "这表示 Codec 提供 bit/frame 时钟，CPU 是 consumer；若硬件实际是 CPU 做 master，就必须改成 CBP_CFP。",
+        "bitclock-master/frame-master 只影响音量控件，与 DAI 格式无关。",
+        "CBC_CFC 表示 Codec 是 bit clock 提供者、frame clock 消费者，与 phandle 无关。"
+      ],
+      "answer": 0,
+      "explain": "正确项是 A。CBC_CFC 是 codec bit/frame consumer，也就是 CPU 提供时钟，master phandle 指向 CPU 子节点正好对应。B 把 consumer/provider 说反；C 错在 master 属性直接参与 DAI 格式与时钟方向；D 对 CBC_CFC 的解释错误，bit 与 frame 不能一供一消地混搭。"
+    },
+    {
+      "q": "关于 ALSA PCM 的 XRUN，下列说法正确的是？",
+      "options": [
+        "XRUN 只会在录音（capture）时发生，播放不会。",
+        "发生 XRUN 时驱动应直接向数据寄存器写 0，PCM 核心会自动恢复，不需要用户态参与。",
+        "播放时 buffer 被读空（underrun）或录音时 buffer 被写满（overrun）都属于 XRUN；PCM 核心会进入 SNDRV_PCM_STATE_XRUN 并向应用返回 -EPIPE。",
+        "只要把 period 设成 1 帧，XRUN 就永远不会发生。"
+      ],
+      "answer": 2,
+      "explain": "正确项是 C。XRUN 同时覆盖播放 underrun 与录音 overrun，核心把状态置为 XRUN、唤醒等待者，应用通常收到 -EPIPE。A 漏掉播放侧；B 把硬件复位与 PCM 状态机混为一谈；D 错在极小 period 只会让中断更密、调度压力更大，不能消除 XRUN。"
+    },
+    {
+      "q": "关于 DRM/KMS 与 fbdev，下列说法正确的是？",
+      "options": [
+        "DRM 提供 fbdev 仿真，说明新 SoC 显示驱动仍应以 fb_info/fb_ops 为主，DRM 只是可选替代。",
+        "connector 负责物理输出、EDID 与连接状态，CRTC 负责模式/时序与扫描，plane 引用 framebuffer；fbdev 的“单 framebuffer + 固定模式”模型难以表达多平面与原子提交，新驱动应优先 DRM/KMS。",
+        "fbdev 原生支持 atomic 提交、多 plane overlay 与热插拔通知。",
+        "bridge 与 panel 只是用户态库的概念，内核显示驱动不需要它们。"
+      ],
+      "answer": 1,
+      "explain": "正确项是 B。这是 DRM/KMS 对象模型和 fbdev 局限的核心差别。A 错在 fbdev 仿真是兼容层，不是新驱动的设计方向；C 错在 fbdev 模型基本是单 framebuffer+固定模式；D 错在 bridge/panel 是内核驱动框架，负责接口转换、面板时序与背光。"
+    }
+  ]
+}

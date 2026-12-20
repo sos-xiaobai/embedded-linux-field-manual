@@ -1,0 +1,49 @@
+{
+  "chapter": "15-vfs",
+  "questions": [
+    {
+      "q": "关于 VFS 的 superblock、inode、dentry、file 与 mount，下列表述正确的是？",
+      "options": [
+        "硬链接使多个 dentry 指向同一个 inode；每次 open() 产生新的 struct file，而 dup()/fork 继承的 fd 共享同一个 struct file；",
+        "dentry 是保存在磁盘上的目录项，每个目录项对应一个 inode；",
+        "struct file 就是 inode 在内存中的表示，因此同一文件的两次 open() 共享文件偏移；",
+        "每个挂载点一定对应一个独立的 superblock，同一文件系统不能出现在多个挂载点。"
+      ],
+      "answer": 0,
+      "explain": "正确项是 A。inode 表示文件对象，dentry 是“名字→inode”的内存缓存，硬链接会让多个 dentry 指向同一 inode；每次 open() 新建 struct file，dup/fork 共享同一 file 与文件偏移。B 错在 dentry 不在磁盘上，且硬链接使 inode 与 dentry 非一一对应；C 错在 file 是打开文件描述，不是 inode；D 错在同一 superblock 可以被多次挂载（bind mount 等），挂载点数量不等于 superblock 数量。"
+    },
+    {
+      "q": "关于路径解析与 dentry 缓存，下列说法正确的是？",
+      "options": [
+        "lookup_fast() 在 dcache 中没找到名字时直接返回 ENOENT，不会再调用具体文件系统的 lookup；",
+        "符号链接的嵌套层数没有上限，因为内核使用链表而不是栈来跟踪；",
+        "启用 openat2() 的 RESOLVE_BENEATH 后，路径中所有符号链接都会被禁止跟随；",
+        "路径解析先走 RCU-walk，遇到需要睡眠或重验证的情形会退回 REF-walk；网络/FUSE 等文件系统可以通过 d_revalidate() 让缓存的 dentry 失效，此时需要重新 lookup；"
+      ],
+      "answer": 3,
+      "explain": "正确项是 D。路径解析优先在 dcache 中快速查找（RCU-walk），失败或需要重验证时退回 REF-walk 或调用 i_op->lookup；d_revalidate() 用于网络/FUSE 等文件系统确认缓存有效性。A 错在 lookup_fast 未命中后会走 lookup_slow 调用文件系统的 lookup；C 错在 RESOLVE_BENEATH 限制的是“不能通过 .. 或绝对符号链接逃出 dirfd”，并非禁止所有符号链接（禁止所有符号链接要用 RESOLVE_NO_SYMLINKS）；B 错在路径解析有 MAXSYMLINKS（40）等上限来防止自引用循环。"
+    },
+    {
+      "q": "某产品使用 raw NAND（MTD 分区）存放 rootfs 与数据，并希望 rootfs 只读、可恢复出厂。下列介质与文件系统组合中可行的是？",
+      "options": [
+        "在 `/dev/mtd4` 上直接 mkfs.ext4 并挂载；",
+        "在 eMMC 上使用 UBIFS，并设置 UBI 卷；",
+        "通过 UBI 提供卷，启用 `MTD_UBI_BLOCK` 得到只读的 ubiblock 设备承载 squashfs（作为 overlay lower），可写数据放在 UBIFS 卷或另一个可写层；",
+        "在 NVMe 命名空间上使用 JFFS2 并交给 MTD 核心管理。"
+      ],
+      "answer": 2,
+      "explain": "正确项是 C。squashfs 是只读块文件系统，UBI 的只读块设备（ubiblock，需 CONFIG_MTD_UBI_BLOCK）可以把它承载在 raw NAND 上，适合作为 overlay 的只读 lower。A 错在 ext4 面向块设备，raw NAND 的 MTD 设备需要 UBI/FTL 等抽象，不能直接 mkfs.ext4；B 错在 UBIFS/UBI 依赖 MTD，不是 eMMC 这类块设备；D 错在 JFFS2 直接面向 MTD，NVMe 是块设备，二者不匹配。"
+    },
+    {
+      "q": "关于 fsync、overlayfs 与 FUSE 的一致性语义，下列叙述正确的是？",
+      "options": [
+        "`write()` 成功返回就表示数据已经写入非易失介质，因此 `fsync()` 只对性能有影响；",
+        "ext4 的 `fsync()` 通常要回写文件数据、等待相关日志事务提交，并可能发起设备 cache flush；overlayfs 的持久性最终由 upper 所在文件系统保证，只读 squashfs 不存在写一致性；",
+        "写完临时文件、`rename()` 到目标路径后，即使不 `fsync()` 目录，目录项也一定已经持久化；",
+        "FUSE 的 write-through 模式下，写只进入 page cache，直到 `fsync()` 才发给守护进程；"
+      ],
+      "answer": 1,
+      "explain": "正确项是 B。ext4 的 `ext4_sync_file()` 负责回写数据、提交日志事务并可能 flush 设备缓存；overlay 本身不提供日志，`fsync`/rename 的持久性由 upper 文件系统承担；squashfs 只读，无写路径。A 错在 `write()` 只写到 page cache；C 错在 rename 的目录项需要目录的 `fsync()` 才能保证持久化（常见流程是 fsync 临时文件 → rename → fsync 目录）；D 错在 FUSE write-through 会立即把每次写发给守护进程，缓存写回是 writeback-cache 模式的行为。"
+    }
+  ]
+}

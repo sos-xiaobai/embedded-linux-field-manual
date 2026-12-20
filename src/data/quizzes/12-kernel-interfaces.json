@@ -1,0 +1,49 @@
+{
+  "chapter": "12-kernel-interfaces",
+  "questions": [
+    {
+      "q": "驱动在 unlocked_ioctl() 中把结果结构体拷回用户态。关于 copy_to_user() 的返回值与错误处理，下列写法正确的是？",
+      "options": [
+        "if (copy_to_user(uarg, &out, sizeof(out)) < 0) return -EFAULT;",
+        "调用 copy_to_user() 后直接 return 0，因为失败时内核会设置 errno；",
+        "if (copy_to_user(uarg, &out, sizeof(out))) return -EFAULT;",
+        "if (copy_to_user(uarg, &out, sizeof(out)) == sizeof(out)) return -EFAULT;"
+      ],
+      "answer": 2,
+      "explain": "正确项是 C。copy_to_user() 返回尚未拷贝的字节数，成功时为 0，失败时是正数，因此直接判断非 0 才能覆盖部分拷贝失败。A 错在把返回值当 -1 风格的错误码，失败时永远不小于 0；B 错在 errno 由 libc 包装设置，内核驱动不会替调用者设置；D 只在整个拷贝都失败时才判错，部分拷贝失败仍会向用户返回不完整数据。"
+    },
+    {
+      "q": "某 64 位 ARM 设备同时要支持 32 位用户态程序，且驱动的 ioctl 共用一组包含 __u64 字段、全部以结构体指针为参数的命令。下列做法最稳妥的是？",
+      "options": [
+        "结构体中用 unsigned long 保存用户地址，这样在两种位宽下都“自然”；",
+        "结构体用固定宽度类型与显式对齐，所有命令都只是兼容结构体指针时把 .compat_ioctl 设为 compat_ptr_ioctl，并用 32 位程序实际测试；",
+        "统一在 compat_ioctl 中对所有命令的 arg 调用 compat_ptr()，再转调 unlocked_ioctl，这样标量参数也一起兼容；",
+        "只要内核打开了 CONFIG_COMPAT，结构体布局差异会由内核自动转换，驱动无需处理。"
+      ],
+      "answer": 1,
+      "explain": "正确项是 B。固定宽度类型、显式对齐和 __u64 承载地址能让 32/64 位布局一致；当所有命令都是指向兼容结构体的指针时，compat_ptr_ioctl 是正确的统一入口，但仍需 32 位程序验证。A 错在 unsigned long 位宽随 ABI 变化；C 错在 compat_ptr() 只适用于指针参数，对按整数解释的 arg 使用会改变其含义；D 错在 compat 层不会自动翻译自定义结构体，驱动必须正确实现 compat_ioctl。"
+    },
+    {
+      "q": "用户态用 epoll 边缘触发（EPOLLET）监听驱动 fd，观察到事件只上报一次，但之后数据仍不断产生。最可能的原因与正确处理是？",
+      "options": [
+        "epoll 边缘触发要求每次收到通知后循环 read() 直到返回 EAGAIN，并在驱动里用正确的 poll_wait/唤醒顺序；只读一次会让后续数据失去触发沿；",
+        "驱动没有调用 wake_up_interruptible()；只能在 poll 里忙等；",
+        "边缘触发只能用 EPOLLONESHOT，否则内核不会再检测状态；",
+        "应在用户态改用轮询，因为 EPOLLET 与字符设备根本不兼容。"
+      ],
+      "answer": 0,
+      "explain": "正确项是 A。EPOLLET 只在状态变化（或唤醒）时报告，消费者必须把数据排空到 EAGAIN 才能等待下一次边沿；驱动侧则应保证先 poll_wait 再检查状态，并在状态更新后唤醒等待队列。B 若确实没唤醒会导致完全不报告，但“先报一次后不再报”更典型是没排空；C 的 EPOLLONESHOT 是防止多线程同时处理，并非 ET 的必要条件；D 错在字符设备完全可以用 ET，只是必须遵守排空规则。"
+    },
+    {
+      "q": "某 IMU 驱动要支持：单进程以 100 Hz 读取样本、查询最新温度、向多个进程异步发布带时间戳的异常事件。下列接口组合最合理的是？",
+      "options": [
+        "所有功能都做成 ioctl：样本放结构体数组，温度放一个只读命令，异常事件用阻塞 ioctl 等；",
+        "样本和状态都通过 eventfd 传递，eventfd 计数值按位编码温度和异常码。",
+        "全部放进 sysfs：用 cat 轮询样本频率、用二进制属性存异常事件，并用文件名区分事件类型；",
+        "样本用字符设备 read()（大缓冲可加 mmap 环形缓冲），最新温度用 sysfs 属性，结构化异常事件用 generic netlink 多播；"
+      ],
+      "answer": 3,
+      "explain": "正确项是 D。样本是流式数据，适合 read() 或 mmap 环形缓冲；最新温度是单值状态，适合 sysfs（并可配合 sysfs_notify() 唤醒 poll）；带时间戳、多订阅者的结构化事件适合 generic netlink 的多播与 TLV 属性。A 把流数据与事件都塞进 ioctl，拷贝多且难以支持多消费者和异步通知；C 错在 sysfs 是一值一文件的属性接口，不是事件队列；B 错在 eventfd 只是一个计数器/门铃，不携带负载，不能编码任意结构化语义。"
+    }
+  ]
+}

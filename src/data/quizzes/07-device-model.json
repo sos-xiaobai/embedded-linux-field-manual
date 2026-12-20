@@ -1,0 +1,49 @@
+{
+  "chapter": "07-device-model",
+  "questions": [
+    {
+      "q": "关于 Linux v6.18 中 platform 总线的匹配顺序，下列说法正确的是？",
+      "options": [
+        "总是先做 OF `of_match_table` 匹配，`driver_override` 只在最后作为名字匹配的补充",
+        "`platform_device_id` 表在 OF 匹配之前检查",
+        "`compatible` 必须与 `platform_driver.driver.name` 完全相同才能匹配",
+        "`driver_override` 设置后，只按 `driver.name` 与 override 比较，OF、ACPI 与 id_table 都不会再参与该设备的匹配"
+      ],
+      "answer": 3,
+      "explain": "正确项是 D。v6.18 的 platform_match() 先检查 pdev->driver_override，若设置则只做驱动名比较；之后才是 OF、ACPI、id_table 与名字回退。A 把 override 的顺序说反；C 混淆了 compatible 与 driver.name 两套命名空间；B 错在 id_table 排在 OF/ACPI 之后。"
+    },
+    {
+      "q": "某 platform 驱动的 probe() 因为时钟供应商驱动尚未加载而返回 -EPROBE_DEFER。关于内核的处理，下列说法正确的是？",
+      "options": [
+        "设备会进入 deferred probe 列表，稍后由新驱动/设备注册或初始化完成后的机制触发重试；dev_err_probe() 会记录原因而不是把日志刷成错误",
+        "这是永久失败，内核会立即注销该驱动，必须重启系统",
+        "内核会立刻无条件重启 probe()，不需要任何触发条件",
+        "-EPROBE_DEFER 只对 USB 设备有效，platform 设备应改返回 -ENODEV"
+      ],
+      "answer": 0,
+      "explain": "正确项是 A。probe 返回 -EPROBE_DEFER 表示依赖尚未就绪，设备被加入 deferred 列表，后续触发时重试；dev_err_probe() 会保存延迟原因，供 /sys/kernel/debug/devices_deferred 查看。B 错在把它当永久失败；C 错在重试需要触发与调度，不是忙等；D 错在 platform 是最常见的 deferred probe 场景之一，返回 -ENODEV 反而放弃重试。"
+    },
+    {
+      "q": "关于 v6.18 中 platform 驱动的 devm_* 资源，下列说法正确的是？",
+      "options": [
+        "devm_kzalloc() 分配的内存在 probe 返回后立即释放，所以不能保存到 drvdata",
+        "devm_* 资源在 probe 失败或 remove 返回后按获取的逆序释放；remove 中仍可使用它们，但不能再手动释放同一对象",
+        "使用 devm_* 后，所有分配失败都可以不检查，框架会自动重试",
+        "devm_* 资源必须由驱动在 remove() 中逐个显式释放，否则会泄漏"
+      ],
+      "answer": 1,
+      "explain": "正确项是 B。devres 在 probe 失败或 remove 之后由 devres_release_all() 逆序释放；remove 执行时资源仍然有效，但手动释放会与 devres 重复释放。A 错在释放时机；C 错在 devm 只管理释放，不替你检查返回 NULL/错误指针；D 错在 devm 的意义正是自动释放。"
+    },
+    {
+      "q": "加载 demo_platform.ko 后，dmesg 出现 “probe with driver acme-demo failed with error -22”，且设备目录下没有 driver 链接。最合理的判断是？",
+      "options": [
+        "驱动没有注册成功，应该重新 insmod",
+        "设备和驱动没有匹配，应该修改 compatible",
+        "匹配成功但 probe() 返回了 -EINVAL；核心已走 probe 失败清理路径，应结合 dev_err_probe 的日志检查参数、寄存器资源或私有属性",
+        "是 remove() 返回了 -EINVAL，因为 remove 的返回值被核心拒绝"
+      ],
+      "answer": 2,
+      "explain": "正确项是 C。日志 “probe with driver ... failed with error ...” 是匹配成功、进入 probe 后返回负 errno 的标志；-EINVAL 常来自属性缺失、资源不合法或显式校验失败，probe 失败时 devres 会被释放，设备不会建立 driver 链接。A 错在驱动已参与 probe；B 错在匹配失败不会有这句 probe 失败日志；D 错在 platform_driver.remove 在 v6.18 返回 void，不存在可被拒绝的返回值。"
+    }
+  ]
+}

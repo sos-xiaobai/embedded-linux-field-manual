@@ -1,0 +1,49 @@
+{
+  "chapter": "25-debug-trace",
+  "questions": [
+    {
+      "q": "关于 `pr_debug()` / `dev_dbg()` 与 dynamic debug，下列说法正确的是？",
+      "options": [
+        "不管内核怎么配置，它们都会以 KERN_DEBUG 级别无条件输出到控制台",
+        "dynamic debug 也能动态打开 `pr_info()` 的调用点",
+        "往 control 文件写 `+p` 会让编译器把该调用点永久内联进 vmlinux",
+        "开启 CONFIG_DYNAMIC_DEBUG 后，可运行时按文件、函数、模块等条件开关这些调用点，不必重新编译内核"
+      ],
+      "answer": 3,
+      "explain": "正确项是 D。dynamic debug 的目录收录的是 `pr_debug()`、`dev_dbg()`、`print_hex_dump_debug()` 等调试调用点，可通过 `file`、`func`、`module`、`line`、`format` 等条件在运行时启停（`+p`/`-p`），不需要重编译。A 错在默认情况下这些宏会被编译掉或依赖 DEBUG 定义；B 错在 `pr_info()` 不是 dynamic debug 的目录对象；C 错在 `+p` 只是运行时标志，不改变编译产物。"
+    },
+    {
+      "q": "用 `function_graph` 追踪 `demo_probe()`，发现它耗时约 200 ms，但它内部的子函数都很短，期间也没有明显的长循环。最合理的下一步判断是？",
+      "options": [
+        "`function_graph` 的 duration 是入口到返回的墙钟差，可能包含被抢占或被中断打断的时间，应结合 irqsoff/preemptoff 或调度事件确认",
+        "立刻认定是 `demo_probe()` 自己空转了 200 ms，直接优化它的 C 代码",
+        "`function_graph` 记录的是 CPU 时钟周期，说明 CPU 频率被降到了很低",
+        "只要把 `tracing_on` 再写一次 1，耗时就会变成真实值"
+      ],
+      "answer": 0,
+      "explain": "正确项是 A。函数图的时间差是入口与返回之间的墙钟差，期间任务被抢占、被中断处理占用，甚至控制台打印，都可能被算进去；因此需要看同一窗口的关中断/关抢占区间或调度事件。B 把相关区间直接归因于函数自身，证据不足；C 错在时间戳不是“CPU 时钟周期”，且耗时长短不能推出降频；D 错在重复写 `tracing_on` 不会改变计时语义。"
+    },
+    {
+      "q": "设备发生 oops，串口日志中有 `RIP: ... demo_probe+0x1c/0x80`，但启动时未加 `nokaslr`。你手上有同一源码、同一配置和编译器产出的 `vmlinux`。下列做法最可靠的是？",
+      "options": [
+        "直接用 `addr2line -e vmlinux` 解析日志里的 RIP 绝对地址；KASLR 不影响",
+        "因为启用了 KASLR，任何符号化都只能靠猜，必须重新编译内核后再等下一次崩溃",
+        "用 `scripts/faddr2line vmlinux demo_probe+0x1c/0x80`，或对完整日志运行 `scripts/decode_stacktrace.sh vmlinux`",
+        "用用户态 `gdb ./demo-app` 加载日志里的地址即可定位内核行号"
+      ],
+      "answer": 2,
+      "explain": "正确项是 C。`faddr2line` 接受 `函数+偏移/大小`，不依赖运行时的绝对地址；`decode_stacktrace.sh` 会结合日志与 vmlinux 做符号化。A 错在 KASLR 会让运行时地址与 vmlinux 的链接地址产生偏移，直接对绝对地址用 addr2line 可能错位；B 错在“函数+偏移”不依赖绝对地址，通常无需重编；D 错在内核地址必须用内核的 vmlinux/调试信息和内核符号化工具，用户态可执行文件没有对应符号。"
+    },
+    {
+      "q": "要在掉电或看门狗复位后保留上一次启动的 panic 日志，下列方案与判断正确的是？",
+      "options": [
+        "只要把 pstore 文件系统挂到 `/sys/fs/pstore`，即使没有配置任何后端也能看到上次的 panic 日志",
+        "配置 ramoops 预留一块不被内核和 bootloader 覆盖、复位后内容仍保留的 RAM，并开启 CONFIG_PSTORE_RAM；用一次可控 panic 验证它确实能保存",
+        "ramoops 的内容由内核写回磁盘，所以完全掉电后也一定还能读到",
+        "只要串口波特率够高，dmesg 就会自动把上次崩溃的日志保存在内存里"
+      ],
+      "answer": 1,
+      "explain": "正确项是 B。ramoops 是把日志写进一块预留的持久 RAM，需要正确配置 `compatible = \"ramoops\"`、`reg` 等资源以及 `CONFIG_PSTORE_RAM`，并且要确认这块内存未被复用、在目标复位方式下内容可保留，最好通过一次可牺牲的 panic 实测。A 错在没有后端就没有持久记录；C 错在 ramoops 不是写磁盘，完全掉电是否保留取决于硬件与供电；D 错在 dmesg 是本次启动的环形缓冲区，不会跨复位保存。"
+    }
+  ]
+}

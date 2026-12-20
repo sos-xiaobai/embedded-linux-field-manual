@@ -1,0 +1,158 @@
+[
+  {
+    "id": "w2-linux-module-h",
+    "title": "include/linux/module.h — Linux v6.18",
+    "url": "https://github.com/torvalds/linux/blob/v6.18/include/linux/module.h",
+    "scope": "module_init/module_exit 宏、MODULE_* 元数据、THIS_MODULE 与 try_module_get/module_put 的声明。"
+  },
+  {
+    "id": "w2-linux-module-main-c",
+    "title": "kernel/module/main.c — Linux v6.18",
+    "url": "https://github.com/torvalds/linux/blob/v6.18/kernel/module/main.c",
+    "scope": "模块加载与卸载实现：do_init_module、delete_module、try_stop_module 及模块状态与引用计数。"
+  },
+  {
+    "id": "w2-linux-err-h",
+    "title": "include/linux/err.h — Linux v6.18",
+    "url": "https://github.com/torvalds/linux/blob/v6.18/include/linux/err.h",
+    "scope": "IS_ERR/PTR_ERR/ERR_PTR/ERR_CAST/IS_ERR_OR_NULL/PTR_ERR_OR_ZERO 与 MAX_ERRNO 的定义。"
+  },
+  {
+    "id": "w2-linux-printk-h",
+    "title": "include/linux/printk.h — Linux v6.18",
+    "url": "https://github.com/torvalds/linux/blob/v6.18/include/linux/printk.h",
+    "scope": "pr_* 日志宏、pr_fmt 的默认值与 printk 日志级别接口。"
+  },
+  {
+    "id": "w2-linux-dev-printk-h",
+    "title": "include/linux/dev_printk.h — Linux v6.18",
+    "url": "https://github.com/torvalds/linux/blob/v6.18/include/linux/dev_printk.h",
+    "scope": "dev_err/dev_warn/dev_info/dev_dbg 等设备日志宏，以及 dev_err_probe/dev_warn_probe 的声明。"
+  },
+  {
+    "id": "w2-linux-device-class-h",
+    "title": "include/linux/device/class.h — Linux v6.18",
+    "url": "https://github.com/torvalds/linux/blob/v6.18/include/linux/device/class.h",
+    "scope": "class_create(const char *name)、class_destroy 与 class 注册接口的 v6.18 声明。"
+  },
+  {
+    "id": "w2-linux-fs-h",
+    "title": "include/linux/fs.h — Linux v6.18",
+    "url": "https://github.com/torvalds/linux/blob/v6.18/include/linux/fs.h#L2268",
+    "scope": "file_operations 回调签名、fops_get/fops_put 的模块引用与 compat_ptr_ioctl 声明。"
+  },
+  {
+    "id": "w2-linux-miscdevice-h",
+    "title": "include/linux/miscdevice.h — Linux v6.18",
+    "url": "https://github.com/torvalds/linux/blob/v6.18/include/linux/miscdevice.h",
+    "scope": "struct miscdevice 的字段、MISC_DYNAMIC_MINOR 与 misc_register/misc_deregister 接口。"
+  },
+  {
+    "id": "w2-linux-misc-c",
+    "title": "drivers/char/misc.c — Linux v6.18",
+    "url": "https://github.com/torvalds/linux/blob/v6.18/drivers/char/misc.c",
+    "scope": "misc_open 按 minor 分发并替换 fops、fops_get 引用，以及 misc_register 创建设备与 devnode 权限。"
+  },
+  {
+    "id": "w2-linux-read-write-c",
+    "title": "fs/read_write.c — Linux v6.18",
+    "url": "https://github.com/torvalds/linux/blob/v6.18/fs/read_write.c",
+    "scope": "vfs_read/vfs_write 对 .read/.write 与 .read_iter/.write_iter 的选择、noop_llseek 与 vfs_llseek 行为。"
+  },
+  {
+    "id": "w2-linux-char-dev-c",
+    "title": "fs/char_dev.c — Linux v6.18",
+    "url": "https://github.com/torvalds/linux/blob/v6.18/fs/char_dev.c",
+    "scope": "chrdev_open 的 cdev 查找、cdev owner 引用与 fops 安装；cdev_add 的注册语义。"
+  },
+  {
+    "id": "w2-linux-uaccess-h",
+    "title": "include/linux/uaccess.h — Linux v6.18",
+    "url": "https://github.com/torvalds/linux/blob/v6.18/include/linux/uaccess.h#L205",
+    "scope": "copy_to_user/copy_from_user 的返回值、access_ok 检查和 copy_from_user 失败时对目标缓冲区的清零。"
+  },
+  {
+    "id": "w2-linux-ioctl-uapi-h",
+    "title": "include/uapi/asm-generic/ioctl.h — Linux v6.18",
+    "url": "https://github.com/torvalds/linux/blob/v6.18/include/uapi/asm-generic/ioctl.h",
+    "scope": "ioctl 命令的 2+14+8+8 位布局与 _IO/_IOR/_IOW/_IOWR、_IOC_SIZE 等编解码宏。"
+  },
+  {
+    "id": "w2-linux-open-c",
+    "title": "fs/open.c — Linux v6.18",
+    "url": "https://github.com/torvalds/linux/blob/v6.18/fs/open.c#L961",
+    "scope": "do_dentry_open 对 FMODE_LSEEK/FMODE_CAN_READ/FMODE_CAN_WRITE 的设置，以及 fops 无 llseek 时清除 FMODE_LSEEK 的行为。"
+  },
+  {
+    "id": "w2-linux-poll-h",
+    "title": "include/linux/poll.h — Linux v6.18",
+    "url": "https://github.com/torvalds/linux/blob/v6.18/include/linux/poll.h#L42",
+    "scope": "poll_wait、poll_table 与 vfs_poll 的默认行为，以及 EPOLLIN/EPOLLOUT 等就绪位。"
+  },
+  {
+    "id": "w2-linux-dd-c",
+    "title": "drivers/base/dd.c — Linux v6.18",
+    "url": "https://github.com/torvalds/linux/blob/v6.18/drivers/base/dd.c",
+    "scope": "device_attach/driver_attach、really_probe、probe 失败时的 devres 清理与 deferred probe 的实现。"
+  },
+  {
+    "id": "w2-linux-platform-c",
+    "title": "drivers/base/platform.c — Linux v6.18",
+    "url": "https://github.com/torvalds/linux/blob/v6.18/drivers/base/platform.c#L1335",
+    "scope": "platform_match 的匹配顺序、platform_probe/platform_remove、driver_override 属性与 platform_bus_type。"
+  },
+  {
+    "id": "w2-linux-platform-device-h",
+    "title": "include/linux/platform_device.h — Linux v6.18",
+    "url": "https://github.com/torvalds/linux/blob/v6.18/include/linux/platform_device.h",
+    "scope": "platform_driver 的 probe/remove 签名、module_platform_driver 宏与 platform 资源辅助函数。"
+  },
+  {
+    "id": "w2-linux-device-driver-h",
+    "title": "include/linux/device/driver.h — Linux v6.18",
+    "url": "https://github.com/torvalds/linux/blob/v6.18/include/linux/device/driver.h",
+    "scope": "device_driver 的 of_match_table、probe_type、probe/remove 签名与驱动注册接口。"
+  },
+  {
+    "id": "w2-linux-mod-devicetable-h",
+    "title": "include/linux/mod_devicetable.h — Linux v6.18",
+    "url": "https://github.com/torvalds/linux/blob/v6.18/include/linux/mod_devicetable.h",
+    "scope": "of_device_id 的 compatible/data 字段与 platform_device_id 结构。"
+  },
+  {
+    "id": "w2-linux-devres-c",
+    "title": "drivers/base/devres.c — Linux v6.18",
+    "url": "https://github.com/torvalds/linux/blob/v6.18/drivers/base/devres.c",
+    "scope": "devres 链表、devres_release_all 与 release_nodes 的逆序释放实现。"
+  },
+  {
+    "id": "w2-linux-core-c",
+    "title": "drivers/base/core.c — Linux v6.18",
+    "url": "https://github.com/torvalds/linux/blob/v6.18/drivers/base/core.c",
+    "scope": "dev_err_probe/dev_warn_probe 对 -EPROBE_DEFER 记录原因、对 -ENOMEM 静默以及对其他错误打印的实现。"
+  },
+  {
+    "id": "w2-linux-of-platform-c",
+    "title": "drivers/of/platform.c — Linux v6.18",
+    "url": "https://github.com/torvalds/linux/blob/v6.18/drivers/of/platform.c#L444",
+    "scope": "of_platform_populate、of_device_alloc 从 DT 节点建立 platform_device，以及默认 populate 的 arch_initcall_sync 时机。"
+  },
+  {
+    "id": "w2-linux-driver-model-bus",
+    "title": "Bus Types — The Linux Kernel documentation",
+    "url": "https://docs.kernel.org/driver-api/driver-model/bus.html",
+    "scope": "bus_type 的 match/probe/remove 回调，以及设备与驱动列表、sysfs 呈现的说明。"
+  },
+  {
+    "id": "w2-linux-driver-model-device",
+    "title": "The Basic Device Structure — The Linux Kernel documentation",
+    "url": "https://docs.kernel.org/driver-api/driver-model/device.html",
+    "scope": "struct device 的基本字段、属性、引用计数与生命周期说明。"
+  },
+  {
+    "id": "w2-linux-driver-model-driver",
+    "title": "Device Drivers — The Linux Kernel documentation",
+    "url": "https://docs.kernel.org/driver-api/driver-model/driver.html",
+    "scope": "device_driver 的注册、probe/remove、sysfs 属性与驱动生命周期说明。"
+  }
+]

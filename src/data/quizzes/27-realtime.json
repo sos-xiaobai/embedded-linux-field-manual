@@ -1,0 +1,49 @@
+{
+  "chapter": "27-realtime",
+  "questions": [
+    {
+      "q": "关于 PREEMPT_RT 在主线内核中的状态，下列说法正确的是？",
+      "options": [
+        "自 6.12 合入主线后，6.18 的默认抢占模型就是 PREEMPT_RT，无需额外配置",
+        "只要在启动参数里写 preempt=full，就能把任意配置的内核变成 PREEMPT_RT",
+        "6.12 合入主线，但 6.18 中仍需显式选择 CONFIG_PREEMPT_RT；它依赖 EXPERT 与 ARCH_SUPPORTS_RT 等条件，并非默认启用",
+        "启用 PREEMPT_RT 后，入口代码、调度器与所有底层中断处理也都可被任意抢占"
+      ],
+      "answer": 2,
+      "explain": "正确项是 C。6.12 合入了 realtime preemption 的最后部分，但 6.18 的 Kconfig 中 `CONFIG_PREEMPT_RT` 仍是依赖 `EXPERT`、`ARCH_SUPPORTS_RT` 的可选配置，默认抢占模型仍是 `PREEMPT_NONE`。A 错在把“合入主线”当成“默认启用”；B 错在 `preempt=` 只在 PREEMPT_DYNAMIC 下选择 none/voluntary/full/lazy，不能把普通内核变成 RT；D 错在入口、调度器、底层中断处理与 raw spinlock 临界区仍不可抢占。"
+    },
+    {
+      "q": "用 `rtla timerlat` 测得 IRQ latency 很低，但 Thread latency 的尾部很高。下一步最应该优先排查什么？",
+      "options": [
+        "排查调度、线程优先级、锁竞争/优先级反转、抢占与线程被谁挡住，以及 CPU 亲和性",
+        "只排查关中断区间和硬中断 handler，因为 Thread 延迟只由 IRQ 延迟决定",
+        "把硬件定时器频率调高即可，软件调度不影响 Thread latency",
+        "只要把测量周期改大，Thread latency 就一定会下降"
+      ],
+      "answer": 0,
+      "explain": "正确项是 A。timerlat 把延迟拆成 IRQ 侧（定时器中断进入 handler 的延迟）与 Thread 侧（线程真正被唤醒运行的延迟）。IRQ 低而 Thread 高，说明中断已经及时到达，问题更可能在唤醒后的调度、锁、优先级、抢占或 CPU 竞争，应结合 trace、调度事件与优先级布局排查。B 与“IRQ 低”的事实矛盾；C、D 把测量参数或硬件频率当成根因，不能解决调度侧阻塞。"
+    },
+    {
+      "q": "关于优先级继承（PI）与 rtmutex，下列说法正确的是？",
+      "options": [
+        "只要启用了 PREEMPT_RT，所有用户态 pthread mutex 都自动具备 PI 语义",
+        "PI 能自动消除所有中断和硬件造成的延迟，因此不需要再做 CPU 隔离与延迟测量",
+        "rtmutex 是公平锁，并且会自动检测、避免死锁，所以不需要 lockdep",
+        "PI 让持有锁的低优先级任务临时继承等待者的优先级；但它只对实现了 PI 的锁生效，且不能消除长持锁或非 PI 资源造成的阻塞"
+      ],
+      "answer": 3,
+      "explain": "正确项是 D。PI 的机制是让锁 owner 继承等待者的优先级，从而缩短无界优先级反转；它依赖锁本身支持 PI（用户态 pthread mutex 需要 PTHREAD_PRIO_INHERIT，内核多数 RT 锁基于 rtmutex）。A 错在默认不启用 PI；B 错在 PI 管不到硬件/固件或非 PI 资源；C 错在 rtmutex 不是公平锁，也不负责消除死锁，lockdep 与设计审查仍需保留。"
+    },
+    {
+      "q": "关于 CPU 隔离与 RT throttling，下列说法正确的是？",
+      "options": [
+        "只要启动时加 `isolcpus=2-3`，CPU 2-3 就不会再收到任何中断或内核工作",
+        "`isolcpus`/`nohz_full` 需要配合 IRQ 亲和性、工作队列与 RCU 等设置才有意义；6.18 中不应把 `sched_rt_runtime_us=-1` 当作通用的“取消 RT 限流”步骤，RT 任务失控仍可能饿死其他内核活动",
+        "6.18 中 `sched_rt_runtime_us` 仍无条件限制所有 FIFO/RR 任务，其默认值是 950000/1000000",
+        "`nohz_full` 会把所有 CPU（包括 boot CPU）都变成无时钟状态，因此不需要 housekeeping 核"
+      ],
+      "answer": 1,
+      "explain": "正确项是 B。隔离参数只是起点：IRQ 仍可能因亲和性设置落到隔离核，全局工作队列也可能默认跑在所有 CPU 上，nohz_full 也需要 housekeeping 核并有配置/平台前提。6.18 中 FIFO/RR 的默认运行时限流位于 CONFIG_RT_GROUP_SCHED 的条件编译之内；6.12 的提交 5f6bd380c7bd 移除了未开启该配置时的默认 RT 带宽控制，把保护改由 deadline 类的 fair server 承担。因此不能把 sched_rt_runtime_us=-1 当作通用的“取消 RT 限流”步骤，也不应让 RT 线程死循环。A 错在“不会收到任何中断”；C 错在默认 runtime/period 是 950000/1000000，而且限制并非对所有配置无条件生效；D 错在 nohz_full 会避开 boot CPU 并需要 housekeeping。"
+    }
+  ]
+}

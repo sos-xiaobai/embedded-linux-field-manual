@@ -1,0 +1,49 @@
+{
+  "chapter": "29-design-patterns",
+  "questions": [
+    {
+      "q": "关于内核驱动中的“状态容器 + ops 表”，下列说法正确的是？",
+      "options": [
+        "ops 表应放在全局变量里随实例状态一起修改，这样所有设备共享同一份状态最省内存",
+        "`container_of()` 可以作用于结构体里“指向成员的指针”，无论该成员是嵌入的还是单独分配的",
+        "只要用了 ops 表，就不需要关心锁与实例生命周期",
+        "每个设备实例应在 probe 时分配自己的状态容器，回调通过实例指针或 `container_of()` 找到它；ops 表通常存放芯片/实现相关的函数指针"
+      ],
+      "answer": 3,
+      "explain": "正确项是 D。内核常见做法是 probe 时为每个实例分配状态容器，通过参数、drvdata 或 `container_of()` 从嵌入的回调成员找回容器；ops 表通常按实现/芯片类型静态定义、只读。A 把每实例状态与全局共享混在一起，会破坏多实例与并发安全；B 错在 `container_of()` 需要嵌入成员本身（通过固定偏移），不能是单独分配的指针；C 错在 ops 表只解决实现替换，不解决锁与生命周期。"
+    },
+    {
+      "q": "关于 notifier 链的语义，下列说法正确的是？",
+      "options": [
+        "高 `priority` 的回调先执行；回调返回带 `NOTIFY_STOP_MASK` 的值会停止后续调用；链本身不提供事务回滚，调用者要自行处理失败语义",
+        "回调返回 `NOTIFY_BAD` 时，框架会自动回滚前面所有回调已经执行的操作",
+        "blocking 链的回调运行在中断上下文，因此可以睡眠；atomic 链的回调在进程上下文，不能睡眠",
+        "可以在 notifier 回调内部安全地注销自己所在的链"
+      ],
+      "answer": 0,
+      "explain": "正确项是 A。`notifier_chain_register()` 按 priority 从高到低插入，调用时遇到 `NOTIFY_STOP_MASK` 就停止；链只是广播，前面已执行的回调不会自动撤销，需要调用者使用 robust 接口或自行设计回滚。B 错在链本身不回滚；C 把 blocking 与 atomic 的上下文说反了：atomic 链在中断/原子上下文不能睡眠，blocking 链在进程上下文可睡眠；D 错在 notifier 文档明确不允许在调用链内注销节点。"
+    },
+    {
+      "q": "下列设备关系与组织方式的对应，最合理的是？",
+      "options": [
+        "一颗 PMIC → component；SoC 显示管线 → MFD；二者可以随意互换",
+        "一颗 PMIC 芯片同时提供 regulator、RTC、GPIO、电源键等功能 → MFD 拆成子设备；SoC 上多个独立显示组件需要全部就绪后共同工作 → component 聚合",
+        "两个简单父子 platform device → 必须写一个 component master",
+        "只有一个功能的传感器 → 必须拆 MFD，否则无法注册 IIO"
+      ],
+      "answer": 1,
+      "explain": "正确项是 B。MFD 面向一颗多功能芯片拆给多个子系统驱动，component 面向多个独立设备聚合为一个逻辑设备（如 DRM 显示子系统）。A 把两者用途对调；D 错在单功能传感器根本不需要 MFD；C 错在简单父子关系用 platform device、devm 与 device link 即可，component 是为“全部组件就绪再绑定”的聚合场景准备的。"
+    },
+    {
+      "q": "在一个用 delayed work 做周期采样的驱动里，下列哪种做法最能避免 remove 之后的 use-after-free？",
+      "options": [
+        "在 remove 里先 `kfree(sensor)`，然后依赖 devm 自动取消 work",
+        "只要 work 回调里检查 `sensor != NULL` 就够了，因为释放后指针会变成 NULL",
+        "先把状态置为停止，阻止继续排队；用 `cancel_delayed_work_sync()` 等已经运行的工作结束；再注销 IRQ、notifier 等外部入口；最后释放实例与资源",
+        "把 work 的取消放到模块卸载之后，由用户态负责确保没有并发"
+      ],
+      "answer": 2,
+      "explain": "正确项是 C。典型安全顺序是：先切断新工作来源（状态、IRQ、notifier），再同步等待已有 work 结束，最后释放内存与设备资源；只靠 devm 不会自动处理一个已经排队的 work 对实例的访问。A 与 D 都存在释放后仍可运行的回调窗口；B 错在释放后的指针值不会自动置 NULL，检查也挡不住并发 UAF。"
+    }
+  ]
+}

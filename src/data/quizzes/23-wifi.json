@@ -1,0 +1,49 @@
+{
+  "chapter": "23-wifi",
+  "questions": [
+    {
+      "q": "关于 WPA2-Personal 与 WPA3-Personal 的连接流程，下列说法正确的是？",
+      "options": [
+        "WPA2-Personal 在 802.11 认证阶段校验 PSK，口令错误会在 Open System 认证时失败",
+        "WPA3-Personal 不再需要 4-way handshake，SAE 会直接安装所有单播与组播密钥",
+        "WPA2-Personal 通常先用 Open System 认证并关联，再在 4-way handshake 中验证 PSK；WPA3-Personal 用 SAE 在认证阶段验证口令，之后仍有 4-way handshake",
+        "4-way handshake 发生在 association 之前，因此扫描后先做四次握手再关联"
+      ],
+      "answer": 2,
+      "explain": "正确项是 C。WPA2-Personal 的 802.11 认证通常是 Open System，口令正确与否要到 4-way handshake 的 MIC/密钥确认阶段才暴露；WPA3-Personal 用 SAE 在认证阶段完成口令验证并派生 PMK，但之后仍需 4-way handshake 安装 PTK/GTK。A 错在 Open System 不校验 PSK；B 错在 SAE 之后仍有四次握手；D 错在顺序是扫描 → 认证 → 关联 → 四次握手 → 数据。"
+    },
+    {
+      "q": "关于 FullMAC 与 SoftMAC，下列说法正确的是？",
+      "options": [
+        "FullMAC 意味着 WPA 四次握手一定由固件完成，用户态不再需要 wpa_supplicant",
+        "FullMAC 驱动注册 ieee80211_ops，由 mac80211 实现 802.11 MLME",
+        "SoftMAC 驱动直接实现 cfg80211_ops 的 scan/connect，完全绕过 mac80211",
+        "FullMAC 驱动通常直接向 cfg80211 注册 wiphy 并实现 cfg80211_ops，由固件完成扫描、认证、关联等 MLME；mac80211_hwsim 则是 mac80211 驱动"
+      ],
+      "answer": 3,
+      "explain": "正确项是 D。FullMAC 的 MLME 在固件中，驱动直接对接 cfg80211 的 wiphy/cfg80211_ops；SoftMAC 驱动注册 ieee80211_ops 并通过 mac80211 工作，mac80211_hwsim 就属于这一类。B 把两种形态说反了；C 错在 SoftMAC 仍经过 mac80211；A 错在密钥协商是否由固件代劳取决于驱动/固件，不能仅凭 FullMAC 断定，wpa_supplicant 通常仍参与。"
+    },
+    {
+      "q": "阅读 hostapd 配置片段：\n\n    wpa=2\n    wpa_key_mgmt=SAE\n    ieee80211w=2\n\n该配置最准确的描述是？",
+      "options": [
+        "WPA3-Personal-only 风格：使用 RSN（wpa=2）、SAE 认证，并要求 PMF（ieee80211w=2）",
+        "WPA-Enterprise：使用 802.1X/EAP 与 RADIUS，不需要 PSK 或 SAE",
+        "WEP 加密加 802.11w 管理帧保护",
+        "WPA2-Personal（WPA-PSK）加可选的管理帧保护"
+      ],
+      "answer": 0,
+      "explain": "正确项是 A。hostapd.conf 的注释说明 WPA3 也使用 RSN，因此 wpa=2；WPA3-Personal 使用 wpa_key_mgmt=SAE；ieee80211w=2 表示管理帧保护（PMF）强制，组合起来即 WPA3-Personal-only 的典型配置。D 错在 WPA-PSK 与 SAE 不同、ieee80211w=2 是强制而非可选；B 错在 WPA-Enterprise 用 WPA-EAP；C 错在 wpa=2 与 SAE 都不属于 WEP。"
+    },
+    {
+      "q": "某 5 GHz AP 用 hostapd 启动失败；同一设备在 2.4 GHz 正常。`iw list` 显示目标 5 GHz 信道带有 `(no IR)` 或 `(disabled)` 标志，`iw reg get` 显示当前国家码与预期不符。最应该先检查什么？",
+      "options": [
+        "wpa_supplicant 的 PSK 是否与 AP 一致",
+        "监管域：`regulatory.db` 是否安装、国家码是否正确设置，以及 hostapd 的 `country_code` 与信道选择是否落在允许范围内",
+        "是否把 NAPI weight 调大，以便在 5 GHz 上收包",
+        "是否关闭 802.11w，因为 PMF 会禁止 5 GHz 信道"
+      ],
+      "answer": 1,
+      "explain": "正确项是 B。`(disabled)`/`(no IR)` 是 cfg80211 按监管域给信道打的标志，AP 在 NO_IR 或禁用信道上无法合法启动；应先确认 `regulatory.db`、国家码、hostapd 的 `country_code` 与所选信道。A 错在 PSK 影响的是四次握手，不会让 5 GHz AP 起不来；C 与 NAPI 无关；D 错在 PMF（802.11w）是管理帧保护，并不会按频段禁止 5 GHz。"
+    }
+  ]
+}

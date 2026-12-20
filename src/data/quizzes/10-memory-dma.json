@@ -1,0 +1,49 @@
+{
+  "chapter": "10-memory-dma",
+  "questions": [
+    {
+      "q": "关于什么样的内存可以用作 DMA 缓冲，下列说法正确的是？",
+      "options": [
+        "vmalloc() 返回虚拟地址连续，因此可以直接作为 dma_map_single() 的缓冲，设备也能按该地址访问。",
+        "只要把 kmalloc() 返回的地址做一次 virt_to_phys()，就可以把结果直接写进设备寄存器，无需 DMA API。",
+        "来自 kmalloc() 或页分配器、在 DMA 期间保持有效的缓冲，可以通过 dma_map_single() 映射出 dma_addr_t 后给设备使用；栈、vmalloc 与 ioremap 地址不适合直接这样做。",
+        "dma_alloc_coherent() 返回的 CPU 指针可以直接写进设备寄存器，因为它是物理地址。"
+      ],
+      "answer": 2,
+      "explain": "正确项是 C。kmalloc()/页分配器内存可以经 DMA API 映射，设备要使用返回的 dma_addr_t。A 错在 vmalloc 的虚拟连续不代表物理连续，且其地址不能直接映射给设备；B 绕过了 IOMMU、cache 维护与所有权协议；D 错在 dma_alloc_coherent() 的第一个返回值是 CPU 虚拟指针，设备必须用它的第二个参数 dma_handle。"
+    },
+    {
+      "q": "驱动用 dma_map_single(dev, rx_buf, len, DMA_FROM_DEVICE) 把接收缓冲交给设备，设备写完后触发中断。以下处理顺序正确的是？",
+      "options": [
+        "中断里直接读 rx_buf，因为映射后 CPU 与设备一致；读完再 dma_unmap_single()。",
+        "在中断（线程）里先 dma_sync_single_for_cpu() 或 dma_unmap_single() 取回所有权，再读 rx_buf；若还要继续接收，则在处理后 dma_sync_single_for_device() 或重新映射并启动下一轮。",
+        "映射后 CPU 可以继续写 rx_buf 来填充初始值，因为方向是 DMA_FROM_DEVICE。",
+        "读之前不需要做任何同步，只有在释放内存前 unmap 一次即可。"
+      ],
+      "answer": 1,
+      "explain": "正确项是 B。映射后缓冲归设备所有，CPU 不能在设备拥有期间读写；设备完成并同步/解除映射后 CPU 才能读。A、D 漏掉了所有权交接，在非一致平台上可能读到旧数据；C 与 DMA_FROM_DEVICE 的方向和所有权相反，映射后的缓冲不应由 CPU 写入。"
+    },
+    {
+      "q": "一个只支持 32 位寻址的设备，在 probe 里没有调用 dma_set_mask_and_coherent()，直接进行 dma_alloc_coherent() 与 dma_map_single()；在高地址内存较多的板子上偶尔失败或行为异常。最合理的修复是？",
+      "options": [
+        "改用 GFP_ATOMIC 重试分配，问题就会消失。",
+        "把分配改到 vmalloc()，让设备访问虚拟地址。",
+        "把 dma_addr_t 强转成 32 位截断后写入设备，反正设备只用低 32 位。",
+        "在任何 DMA 分配/映射之前调用 dma_set_mask_and_coherent(dev, DMA_BIT_MASK(32)) 并检查返回值；映射返回后用 dma_mapping_error() 检查；若 mask 无法满足，应报错或放弃 DMA，而不是继续。"
+      ],
+      "answer": 3,
+      "explain": "正确项是 D。DMA mask 必须在分配前声明并检查，映射失败要用 dma_mapping_error() 判断；mask 不满足时继续使用 DMA 属于未定义行为。A 改变分配标志并不能修正寻址能力声明；C 截断 DMA 地址会产生错误的总线访问；B 的 vmalloc 地址既非物理连续，也不是 DMA 地址。"
+    },
+    {
+      "q": "在一个非一致（non-coherent）平台上，网卡驱动要接收 1500 字节的包，数据缓冲每个包处理完就复用；描述符环由 CPU 与设备长期共享、双方都会读写。下列选择最合理的是？",
+      "options": [
+        "描述符环用 dma_alloc_coherent()（长期共享、需要双方访问）；包数据用普通 DMA-able 缓冲，每次接收按 DMA_FROM_DEVICE 做 streaming 映射，设备完成后用 sync/unmap 取回所有权再处理。",
+        "包数据与描述符环都用 dma_alloc_coherent()，因为 coherent 可以免去所有同步。",
+        "描述符环用 vmalloc()，包数据用 kzalloc() 但不做 DMA 映射，直接把 CPU 指针写进网卡寄存器。",
+        "全部用栈缓冲，避免分配失败。"
+      ],
+      "answer": 0,
+      "explain": "正确项是 A。长期共享的描述符/状态块适合 coherent 分配；大块且按包交接的数据适合 streaming 映射，由映射/同步处理 cache 与所有权。B 把 coherent 当成免费且无需任何顺序保证的万能方案，成本也过高；C 混用了虚拟地址与 DMA 地址；D 的栈缓冲生命周期与物理连续性都不适合 DMA。"
+    }
+  ]
+}

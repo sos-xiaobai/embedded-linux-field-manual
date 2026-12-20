@@ -1,0 +1,49 @@
+{
+  "chapter": "18-i2c-spi-regmap",
+  "questions": [
+    {
+      "q": "关于 I2C/SPI 的控制器驱动与外设驱动，下列说法正确的是？",
+      "options": [
+        "传感器驱动为了降低延迟，应直接读写 SoC 的 I2C 控制器寄存器，绕过 i2c_adapter。",
+        "I2C 控制器驱动注册 i2c_adapter 并实现传输算法；传感器驱动绑定 i2c_client，通过 i2c_transfer()/SMBus 接口访问器件。",
+        "spi_device 代表 SoC 的 SPI 控制器，spi_controller 代表挂在片选上的外设。",
+        "一个 i2c_msg 可以同时完成“写寄存器地址”和“读多个字节”，所以不需要两条消息。"
+      ],
+      "answer": 1,
+      "explain": "正确项是 B。控制器驱动负责 adapter/controller 与底层传输，外设驱动负责 client/device 的协议与用户接口。A 会让每个传感器重复实现 SoC 时序并破坏并发与恢复；C 把 spi_device 与 spi_controller 的角色颠倒了；D 错在写地址与读数据通常是两条 i2c_msg，由 core 在两者之间产生重复起始。"
+    },
+    {
+      "q": "驱动用两条 i2c_msg（写寄存器号、读 2 字节）调用 i2c_transfer(client->adapter, msgs, 2)，返回值为 1。下列判断最恰当的是？",
+      "options": [
+        "只完成了 1 条消息的传输，属于短传输；应返回 -EIO 或重试，不能当作成功。",
+        "成功读取了 1 个字节，继续使用 buffer 即可。",
+        "返回值 1 表示从机 ACK 了地址但没有数据，属于正常情况。",
+        "i2c_transfer() 返回读取的字节数，1 表示读到了 1 字节。"
+      ],
+      "answer": 0,
+      "explain": "正确项是 A。i2c_transfer() 返回实际完成的消息数，成功时必须等于 num；只返回 1 说明第二条读消息没有执行，应按 -EIO 处理。B、D 把它当字节数；C 是臆造的语义，ACK 与消息计数不是一回事。"
+    },
+    {
+      "q": "一颗传感器的温度数据寄存器由硬件周期性更新。驱动用 regmap（cache_type = REGCACHE_RBTREE）读它，发现 i2cget 能读到新值，而驱动总是读到旧值。最合适的修复是？",
+      "options": [
+        "把 cache_type 改成 REGCACHE_NONE 关闭整个器件的缓存，其他寄存器也不再缓存。",
+        "增大 max_register，让 regmap 覆盖到数据寄存器。",
+        "每次读温度前调用 regcache_sync()，把旧缓存写回硬件。",
+        "在 regmap_config 中通过 volatile_reg（或 volatile_table）把温度、状态等硬件更新寄存器标为易失，使其读取绕过缓存。"
+      ],
+      "answer": 3,
+      "explain": "正确项是 D。regmap 对有缓存值的非易失寄存器可直接返回缓存；由硬件更新的数据/状态寄存器必须标为 volatile，才能每次访问总线。A 虽能绕过问题但丢掉了配置寄存器的缓存收益；C 是把缓存写回硬件的同步操作，不适用于读新数据；B 与缓存命中无关。"
+    },
+    {
+      "q": "逻辑分析仪显示某 SPI 传感器要求 CPOL=1、CPHA=1，但驱动从设备树拿到的 spi_device.mode 却是 SPI_MODE_0，读回数据总是错位。最合适的处理是？",
+      "options": [
+        "把两个 spi_transfer 合并成一个，片选时序会自动修正模式。",
+        "把 spi-max-frequency 降到 1 Hz，错位就会消失。",
+        "修正设备树里的 spi-cpol/spi-cpha（或板级代码设置的 mode），使 mode 与硬件一致，并在驱动中校验/调用 spi_setup()。",
+        "改用 i2c_transfer() 发送同一命令。"
+      ],
+      "answer": 2,
+      "explain": "正确项是 C。CPOL/CPHA 决定时钟空闲电平与采样边沿，必须由 spi_device.mode 正确描述；设备树属性或板级设置才是事实来源。A、B 都不能改变采样边沿；D 换了总线协议，与当前硬件无关。"
+    }
+  ]
+}

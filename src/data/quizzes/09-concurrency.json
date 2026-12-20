@@ -1,0 +1,49 @@
+{
+  "chapter": "09-concurrency",
+  "questions": [
+    {
+      "q": "在启用 PREEMPT_RT 的内核上，关于 spinlock_t 与 raw_spinlock_t，下列说法正确的是？",
+      "options": [
+        "spinlock_t 被映射为基于 rtmutex 的可睡眠锁，_irqsave 不再真正关闭硬中断；硬中断上下文里需要真正自旋语义的锁应选 raw_spinlock_t。",
+        "两者都保持严格自旋语义，且 _irqsave 变体都会关闭硬中断。",
+        "raw_spinlock_t 会睡眠，spinlock_t 保持严格自旋。",
+        "PREEMPT_RT 只影响调度器，spinlock_t 的语义与非 RT 内核完全相同。"
+      ],
+      "answer": 0,
+      "explain": "正确项是 A。PREEMPT_RT 把 spinlock_t 变成可睡眠的 rtmutex 型锁，_irqsave 也不再真正屏蔽硬中断；raw_spinlock_t 在所有配置下都保持严格自旋，适用于必须在硬中断中持有的极短临界区。B、D 否认了这一语义变化；C 把两者的角色说反了。"
+    },
+    {
+      "q": "某驱动的 ioctl 在持有 spin_lock_irqsave(&priv->ring.lock, flags) 期间直接调用 copy_to_user()。这段代码最主要的问题是什么？",
+      "options": [
+        "spin_lock_irqsave() 不能在进程上下文使用，必须换成 mutex，其他不用改。",
+        "copy_to_user() 可能因缺页而睡眠，而自旋锁临界区内不能睡眠；应在锁内拷贝到临时缓冲或取好快照，解锁后再调用 copy_to_user()。",
+        "copy_to_user() 返回 0 表示失败，所以应该改判断条件。",
+        "没有问题，只要 copy_to_user() 执行得足够快。"
+      ],
+      "answer": 1,
+      "explain": "正确项是 B。用户内存可能缺页，copy_to_user() 会睡眠，持自旋锁时这是原子上下文睡眠错误。A 恰恰相反：进程上下文正是 spin_lock_irqsave() 的常见使用处；C 对返回值的理解错误；D 忽略了睡眠与缺页不是靠“快”能避免的。"
+    },
+    {
+      "q": "一个驱动用指针维护“读多写少”的配置表：读侧可能来自进程上下文和 softirq，均不睡眠；写侧用 mutex 串行更新并替换整个对象。下列说法正确的是？",
+      "options": [
+        "读者必须持有同一把 mutex，否则写者无法安全释放旧对象。",
+        "synchronize_rcu() 可以在硬中断里调用，它不会睡眠。",
+        "rcu_assign_pointer() 之后可以立即 kfree(old)，因为读者没有拿锁。",
+        "写者用 rcu_assign_pointer() 发布新对象后，要等一个宽限期（如 synchronize_rcu()）才能释放旧对象；读者在 rcu_read_lock()/rcu_read_unlock() 内用 rcu_dereference() 访问，且不能睡眠。"
+      ],
+      "answer": 3,
+      "explain": "正确项是 D。RCU 允许读侧无锁访问旧版本，写者发布后必须等宽限期结束、确认旧读者离开，才能释放旧对象；读侧临界区不能睡眠，synchronize_rcu() 也不能在硬中断调用。A 把 RCU 误当成需要读者加锁的机制；C 会造成 use-after-free；B 错在 synchronize_rcu() 的睡眠属性。"
+    },
+    {
+      "q": "关于 lockdep 与 KCSAN，下列说法正确的是？",
+      "options": [
+        "lockdep 能检测所有未加锁的数据竞争，KCSAN 能检测所有 ABBA 死锁。",
+        "只要 lockdep 与 KCSAN 都没有报错，就证明驱动没有并发问题。",
+        "lockdep 依据实际执行路径检查锁依赖与上下文规则；KCSAN 用采样检测普通访存的数据竞争；两者都可能漏报，不能替代代码审查与压力测试。",
+        "KCSAN 只在 32 位系统上有效，且要求所有共享访问都使用 atomic_t。"
+      ],
+      "answer": 2,
+      "explain": "正确项是 C。lockdep 关注锁依赖、上下文与锁类型规则，看不到所有漏锁的共享变量；KCSAN 基于采样检测普通访问的数据竞争，可能漏报，对内存序的建模也有限。A 把两者能力对调；B 把“未发现”当成“不存在”；D 与 KCSAN 的编译插桩和采样机制不符。"
+    }
+  ]
+}

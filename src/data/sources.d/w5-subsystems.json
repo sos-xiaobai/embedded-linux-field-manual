@@ -1,0 +1,122 @@
+[
+  {
+    "id": "w5-gpio-sim-src",
+    "title": "Linux v6.18: drivers/gpio/gpio-sim.c",
+    "url": "https://github.com/torvalds/linux/blob/v6.18/drivers/gpio/gpio-sim.c",
+    "scope": "gpio-sim 的 configfs 对象模型、sysfs pull/value 行为、can_sleep 设置与 irq_sim 映射实现。"
+  },
+  {
+    "id": "w5-regmap-core",
+    "title": "Linux v6.18: drivers/base/regmap/regmap.c",
+    "url": "https://github.com/torvalds/linux/blob/v6.18/drivers/base/regmap/regmap.c",
+    "scope": "regmap_read/regmap_write 的缓存读路径、cache_only/cache_bypass 与 regcache 交互。"
+  },
+  {
+    "id": "w5-iio-abi",
+    "title": "Linux v6.18: Documentation/ABI/testing/sysfs-bus-iio",
+    "url": "https://github.com/torvalds/linux/blob/v6.18/Documentation/ABI/testing/sysfs-bus-iio",
+    "scope": "IIO sysfs ABI：raw/scale/offset 的换算与单位、采样频率、buffer 与 trigger 属性。"
+  },
+  {
+    "id": "w5-hwmon-sysfs",
+    "title": "Naming and data format standards for sysfs files",
+    "url": "https://docs.kernel.org/hwmon/sysfs-interface.html",
+    "scope": "hwmon sysfs 属性命名、temp/in/fan/pwm 等单位的约定。"
+  },
+  {
+    "id": "w5-thermal-sysfs",
+    "title": "Generic Thermal Sysfs driver How To",
+    "url": "https://docs.kernel.org/driver-api/thermal/sysfs-api.html",
+    "scope": "thermal zone/trip/cooling device 的 sysfs 属性、governor 与 thermal 自带的 hwmon 接口。"
+  },
+  {
+    "id": "w5-thermal-zones-binding",
+    "title": "Linux v6.18: Documentation/devicetree/bindings/thermal/thermal-zones.yaml",
+    "url": "https://github.com/torvalds/linux/blob/v6.18/Documentation/devicetree/bindings/thermal/thermal-zones.yaml",
+    "scope": "thermal-sensors、trips（temperature/hysteresis/type）与 cooling-maps 的真实 binding 契约。"
+  },
+  {
+    "id": "w5-gpio-keys-binding",
+    "title": "Linux v6.18: Documentation/devicetree/bindings/input/gpio-keys.yaml",
+    "url": "https://github.com/torvalds/linux/blob/v6.18/Documentation/devicetree/bindings/input/gpio-keys.yaml",
+    "scope": "gpio-keys 的 linux,code、debounce-interval 与中断/唤醒属性。"
+  },
+  {
+    "id": "w5-gpio-keys",
+    "title": "Linux v6.18: drivers/input/keyboard/gpio_keys.c",
+    "url": "https://github.com/torvalds/linux/blob/v6.18/drivers/input/keyboard/gpio_keys.c",
+    "scope": "gpio-keys 如何先尝试 gpiod_set_debounce、失败后回退到定时器去抖，以及如何上报 input 事件。"
+  },
+  {
+    "id": "w5-alsa-pcm-guide",
+    "title": "Writing an ALSA Driver",
+    "url": "https://docs.kernel.org/sound/kernel-api/writing-an-alsa-driver.html",
+    "scope": "snd_pcm_hardware、snd_pcm_ops、period 边界、snd_pcm_period_elapsed 与 XRUN 的驱动侧说明。"
+  },
+  {
+    "id": "w5-alsa-pcm-lib",
+    "title": "Linux v6.18: sound/core/pcm_lib.c",
+    "url": "https://github.com/torvalds/linux/blob/v6.18/sound/core/pcm_lib.c",
+    "scope": "SNDRV_PCM_POS_XRUN 到 XRUN 状态与 -EPIPE 的 PCM 核心处理路径。"
+  },
+  {
+    "id": "w5-aplay",
+    "title": "aplay(1) — alsa-utils — Debian trixie — Debian Manpages",
+    "url": "https://manpages.debian.org/trixie/alsa-utils/aplay.1.en.html",
+    "scope": "aplay 的 -D、-v、--dump-hw-params、--list-devices 等观测选项。"
+  },
+  {
+    "id": "w5-simple-card-binding",
+    "title": "Linux v6.18: Documentation/devicetree/bindings/sound/simple-card.yaml",
+    "url": "https://github.com/torvalds/linux/blob/v6.18/Documentation/devicetree/bindings/sound/simple-card.yaml",
+    "scope": "simple-audio-card 的 cpu/codec 子节点、format、bitclock/frame-master、mclk-fs、widgets 与 routing 契约。"
+  },
+  {
+    "id": "w5-audio-graph-binding",
+    "title": "Linux v6.18: Documentation/devicetree/bindings/sound/audio-graph-card.yaml",
+    "url": "https://github.com/torvalds/linux/blob/v6.18/Documentation/devicetree/bindings/sound/audio-graph-card.yaml",
+    "scope": "audio-graph-card 通过 port/endpoint/remote-endpoint 与 dai-format 描述 DAI 连接的示例。"
+  },
+  {
+    "id": "w5-asoc-dapm",
+    "title": "Dynamic Audio Power Management for Portable Devices",
+    "url": "https://docs.kernel.org/sound/soc/dapm.html",
+    "scope": "ASoC DAPM 的 widget、route、kcontrol 与按需上下电机制。"
+  },
+  {
+    "id": "w5-drm-kms-helpers",
+    "title": "Mode Setting Helper Functions",
+    "url": "https://docs.kernel.org/gpu/drm-kms-helpers.html",
+    "scope": "DRM atomic helper、drmm_mode_config_init、CRTC/plane/connector 初始化与 commit tail 的职责。"
+  },
+  {
+    "id": "w5-vimc",
+    "title": "7.26. The Virtual Media Controller Driver (vimc)",
+    "url": "https://docs.kernel.org/admin-guide/media/vimc.html",
+    "scope": "vimc 的默认 media graph，以及用 media-ctl/v4l2-ctl 配置 Sensor/Debayer/Scaler 的示例命令。"
+  },
+  {
+    "id": "w5-v4l2-ctl",
+    "title": "v4l2-ctl(1) — v4l-utils — Debian testing — Debian Manpages",
+    "url": "https://manpages.debian.org/testing/v4l-utils/v4l2-ctl.1.en.html",
+    "scope": "v4l2-ctl 的 -d/-z、--list-devices、--all、--stream-mmap/--stream-count/--stream-to 等选项。"
+  },
+  {
+    "id": "w5-v4l2-expbuf",
+    "title": "7.21. ioctl VIDIOC_EXPBUF",
+    "url": "https://docs.kernel.org/userspace-api/media/v4l/vidioc-expbuf.html",
+    "scope": "REQBUFS 之后把 V4L2 buffer 导出为 dma-buf fd 的前提、字段与关闭 fd 的回收语义。"
+  },
+  {
+    "id": "w5-v4l2-dmabuf",
+    "title": "3.4. Streaming I/O (DMA buffer importing)",
+    "url": "https://docs.kernel.org/userspace-api/media/v4l/dmabuf.html",
+    "scope": "V4L2 以 V4L2_MEMORY_DMABUF 导入 dma-buf 的流程与每 plane 一个 fd 的约定。"
+  },
+  {
+    "id": "w5-video-interfaces",
+    "title": "Linux v6.18: Documentation/devicetree/bindings/media/video-interfaces.yaml",
+    "url": "https://github.com/torvalds/linux/blob/v6.18/Documentation/devicetree/bindings/media/video-interfaces.yaml",
+    "scope": "port/endpoint、remote-endpoint、data-lanes、clock-lanes、link-frequencies 等视频接口属性。"
+  }
+]

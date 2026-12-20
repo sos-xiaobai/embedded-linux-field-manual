@@ -1,0 +1,3023 @@
+{
+  "checkedAt": "2026-12-20",
+  "method": "HTTP GET, redirects followed; 30s timeout; browser-like UA; retries with backoff on 429/5xx/network errors; LWN fetched sequentially; anti-bot/404-page detection on HTML. HTTP accessibility only — does not assert content accuracy or version applicability.",
+  "total": 399,
+  "checked": 399,
+  "ok": 399,
+  "failed": 0,
+  "results": {
+    "linux-kernel-docs": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://docs.kernel.org/",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:08:34.972Z"
+    },
+    "kernel-releases": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://www.kernel.org/category/releases.html",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:08:34.915Z"
+    },
+    "kernel-coding-style": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://docs.kernel.org/process/coding-style.html",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:08:35.028Z"
+    },
+    "kernel-submitting-patches": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://docs.kernel.org/process/submitting-patches.html",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:08:34.987Z"
+    },
+    "kernel-license-rules": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://docs.kernel.org/process/license-rules.html",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:08:34.947Z"
+    },
+    "bootlin-docs": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://bootlin.com/docs/",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:08:36.266Z"
+    },
+    "bootlin-kernel-slides": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://bootlin.com/doc/training/linux-kernel/linux-kernel-slides.pdf",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:08:35.659Z"
+    },
+    "bootlin-embedded-slides": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://bootlin.com/doc/training/embedded-linux/embedded-linux-slides.pdf",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:08:35.699Z"
+    },
+    "ldd3": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://lwn.net/Kernel/LDD3/",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:09:00.612Z"
+    },
+    "arm-arm": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://support.arm.com/documentation/ddi0487/latest/",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:08:37.441Z"
+    },
+    "arm-exception": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://support.arm.com/documentation/102412/latest/",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:08:36.441Z"
+    },
+    "arm-gic": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://support.arm.com/documentation/ddi0471/latest/",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:08:36.875Z"
+    },
+    "arm64-booting": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://docs.kernel.org/arch/arm64/booting.html",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:08:35.728Z"
+    },
+    "tf-a-docs": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://tf-a.docs.trustedfirmware.org/en/latest/",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:08:37.472Z"
+    },
+    "uboot-docs": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://docs.u-boot.org/en/latest/",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:08:36.444Z"
+    },
+    "uboot-driver-model": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://docs.u-boot.org/en/latest/develop/driver-model/index.html",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:08:36.644Z"
+    },
+    "uboot-bootstd": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://docs.u-boot.org/en/latest/develop/bootstd/index.html",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:08:37.201Z"
+    },
+    "uboot-fit": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://docs.u-boot.org/en/latest/usage/fit/index.html",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:08:36.615Z"
+    },
+    "kernel-initrd": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://docs.kernel.org/admin-guide/initrd.html",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:08:36.683Z"
+    },
+    "systemd-man": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://www.freedesktop.org/software/systemd/man/latest/systemd.html",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:08:36.869Z"
+    },
+    "buildroot-manual": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://buildroot.org/downloads/manual/manual.html",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:08:39.025Z"
+    },
+    "yocto-docs": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://docs.yoctoproject.org/",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:08:37.715Z"
+    },
+    "gcc-manual": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://gcc.gnu.org/onlinedocs/gcc/",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:08:38.436Z"
+    },
+    "binutils-ld": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://sourceware.org/binutils/docs/ld/",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:08:38.841Z"
+    },
+    "elf-gabi": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://www.sco.com/developers/gabi/latest/contents.html",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:08:39.096Z"
+    },
+    "aapcs64": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://raw.githubusercontent.com/ARM-software/abi-aa/main/aapcs64/aapcs64.rst",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:09:19.014Z",
+      "note": "github.com was not reachable from the verification network; the same raw content was verified via raw.githubusercontent.com.",
+      "via": "raw content"
+    },
+    "dt-spec": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://devicetree-specification.readthedocs.io/en/stable/",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:08:38.599Z"
+    },
+    "kernel-devicetree": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://docs.kernel.org/devicetree/index.html",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:08:37.776Z"
+    },
+    "kernel-dt-bindings": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://docs.kernel.org/devicetree/bindings/index.html",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:08:37.837Z"
+    },
+    "kernel-dt-writing-bindings": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://docs.kernel.org/devicetree/bindings/writing-bindings.html",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:08:37.905Z"
+    },
+    "dt-schema": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://api.github.com/repos/devicetree-org/dt-schema",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:09:20.977Z",
+      "note": "github.com was not reachable from the verification network; the same repository API was verified via api.github.com.",
+      "via": "repository API"
+    },
+    "kernel-kbuild": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://docs.kernel.org/kbuild/index.html",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:08:37.973Z"
+    },
+    "kernel-modules": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://docs.kernel.org/kbuild/modules.html",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:08:38.129Z"
+    },
+    "kernel-kconfig": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://docs.kernel.org/kbuild/kconfig-language.html",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:08:38.229Z"
+    },
+    "kernel-driver-model": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://docs.kernel.org/driver-api/driver-model/overview.html",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:08:38.309Z"
+    },
+    "kernel-driver-binding": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://docs.kernel.org/driver-api/driver-model/binding.html",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:08:38.386Z"
+    },
+    "kernel-platform": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://docs.kernel.org/driver-api/driver-model/platform.html",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:08:38.469Z"
+    },
+    "kernel-devres": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://docs.kernel.org/driver-api/driver-model/devres.html",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:08:38.511Z"
+    },
+    "kernel-design-patterns": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://docs.kernel.org/driver-api/driver-model/design-patterns.html",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:08:38.537Z"
+    },
+    "kernel-component": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://docs.kernel.org/driver-api/component.html",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:08:38.585Z"
+    },
+    "kernel-genericirq": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://docs.kernel.org/core-api/genericirq.html",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:08:38.670Z"
+    },
+    "kernel-irq-concepts": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://docs.kernel.org/core-api/irq/concepts.html",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:08:38.653Z"
+    },
+    "kernel-irq-domain": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://docs.kernel.org/core-api/irq/irq-domain.html",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:08:38.681Z"
+    },
+    "kernel-irq-affinity": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://docs.kernel.org/core-api/irq/irq-affinity.html",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:08:38.726Z"
+    },
+    "kernel-locking": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://docs.kernel.org/locking/index.html",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:08:38.737Z"
+    },
+    "kernel-locktypes": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://docs.kernel.org/locking/locktypes.html",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:08:38.758Z"
+    },
+    "kernel-lockdep": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://docs.kernel.org/locking/lockdep-design.html",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:08:38.861Z"
+    },
+    "kernel-rt-mutex": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://docs.kernel.org/locking/rt-mutex-design.html",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:08:38.815Z"
+    },
+    "kernel-hacking-locking": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://docs.kernel.org/kernel-hacking/locking.html",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:08:38.975Z"
+    },
+    "lwn-rcu": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://lwn.net/Articles/262464/",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:09:02.987Z"
+    },
+    "kernel-workqueue": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://docs.kernel.org/core-api/workqueue.html",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:08:39.095Z"
+    },
+    "kernel-dma-api": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://docs.kernel.org/core-api/dma-api.html",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:08:38.917Z"
+    },
+    "kernel-dma-howto": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://docs.kernel.org/core-api/dma-api-howto.html",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:08:38.956Z"
+    },
+    "kernel-mm-concepts": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://docs.kernel.org/admin-guide/mm/concepts.html",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:08:39.027Z"
+    },
+    "kernel-device-io": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://docs.kernel.org/driver-api/device-io.html",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:08:39.115Z"
+    },
+    "kernel-mm-slab": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://docs.kernel.org/mm/slab.html",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:08:39.168Z"
+    },
+    "kernel-mm-vmalloc": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://docs.kernel.org/mm/vmalloc.html",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:08:39.292Z"
+    },
+    "kernel-mm-page-cache": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://docs.kernel.org/mm/page_cache.html",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:08:39.295Z"
+    },
+    "kernel-mm-reclaim": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://docs.kernel.org/mm/page_reclaim.html",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:08:39.159Z"
+    },
+    "kernel-timekeeping": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://docs.kernel.org/timers/timekeeping.html",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:08:39.376Z"
+    },
+    "kernel-timers": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://docs.kernel.org/timers/index.html",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:08:39.182Z"
+    },
+    "kernel-hrtimers": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://docs.kernel.org/timers/hrtimers.html",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:08:39.235Z"
+    },
+    "kernel-delay-sleep": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://docs.kernel.org/timers/delay_sleep_functions.html",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:08:39.247Z"
+    },
+    "kernel-runtime-pm": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://docs.kernel.org/power/runtime_pm.html",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:08:39.313Z"
+    },
+    "kernel-pm-devices": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://docs.kernel.org/driver-api/pm/devices.html",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:08:39.361Z"
+    },
+    "kernel-suspend-flows": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://docs.kernel.org/admin-guide/pm/suspend-flows.html",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:08:39.316Z"
+    },
+    "kernel-opp": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://docs.kernel.org/power/opp.html",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:08:39.362Z"
+    },
+    "kernel-clk": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://docs.kernel.org/driver-api/clk.html",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:08:39.365Z"
+    },
+    "kernel-regulator": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://docs.kernel.org/driver-api/regulator.html",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:08:39.437Z"
+    },
+    "kernel-scheduler": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://docs.kernel.org/scheduler/index.html",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:08:39.385Z"
+    },
+    "kernel-eevdf": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://docs.kernel.org/scheduler/sched-eevdf.html",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:08:39.435Z"
+    },
+    "kernel-sched-rt": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://docs.kernel.org/scheduler/sched-rt-group.html",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:08:39.427Z"
+    },
+    "kernel-cgroup-v2": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://docs.kernel.org/admin-guide/cgroup-v2.html",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:08:39.563Z"
+    },
+    "lwn-eevdf": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://lwn.net/Articles/925371/",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:09:05.340Z"
+    },
+    "lwn-preempt-rt": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://lwn.net/Articles/997958/",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:09:07.414Z"
+    },
+    "lwn-preempt-models": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://lwn.net/Articles/944686/",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:09:09.755Z"
+    },
+    "kernel-vfs": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://docs.kernel.org/filesystems/vfs.html",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:08:39.466Z"
+    },
+    "kernel-ext4": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://docs.kernel.org/filesystems/ext4/index.html",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:08:39.450Z"
+    },
+    "kernel-squashfs": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://docs.kernel.org/filesystems/squashfs.html",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:08:39.498Z"
+    },
+    "kernel-overlayfs": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://docs.kernel.org/filesystems/overlayfs.html",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:08:39.592Z"
+    },
+    "kernel-ubifs": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://docs.kernel.org/filesystems/ubifs.html",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:08:39.502Z"
+    },
+    "kernel-fuse": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://docs.kernel.org/filesystems/fuse/index.html",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:08:39.515Z"
+    },
+    "kernel-sysfs": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://docs.kernel.org/filesystems/sysfs.html",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:08:39.761Z"
+    },
+    "kernel-procfs": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://docs.kernel.org/filesystems/proc.html",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:08:39.714Z"
+    },
+    "kernel-debugfs": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://docs.kernel.org/filesystems/debugfs.html",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:08:39.575Z"
+    },
+    "kernel-configfs": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://docs.kernel.org/filesystems/configfs.html",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:08:39.730Z"
+    },
+    "kernel-seq-file": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://docs.kernel.org/filesystems/seq_file.html",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:08:39.630Z"
+    },
+    "kernel-block": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://docs.kernel.org/block/index.html",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:08:39.708Z"
+    },
+    "kernel-mmc": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://docs.kernel.org/driver-api/mmc/index.html",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:08:39.664Z"
+    },
+    "kernel-mtd": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://docs.kernel.org/driver-api/mtd/index.html",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:08:39.689Z"
+    },
+    "kernel-mtdnand": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://docs.kernel.org/driver-api/mtdnand.html",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:08:39.907Z"
+    },
+    "kernel-ioctl": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://docs.kernel.org/driver-api/ioctl.html",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:08:39.922Z"
+    },
+    "kernel-syscall-adding": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://docs.kernel.org/process/adding-syscalls.html",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:08:39.918Z"
+    },
+    "kernel-gpio": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://docs.kernel.org/driver-api/gpio/index.html",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:08:39.848Z"
+    },
+    "kernel-gpio-consumer": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://docs.kernel.org/driver-api/gpio/consumer.html",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:08:39.896Z"
+    },
+    "kernel-gpio-driver": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://docs.kernel.org/driver-api/gpio/driver.html",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:08:39.855Z"
+    },
+    "kernel-gpio-sim": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://docs.kernel.org/admin-guide/gpio/gpio-sim.html",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:08:39.924Z"
+    },
+    "kernel-pinctrl": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://docs.kernel.org/driver-api/pin-control.html",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:08:40.112Z"
+    },
+    "kernel-i2c": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://docs.kernel.org/driver-api/i2c.html",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:08:40.043Z"
+    },
+    "i2c-spec": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://www.nxp.com/docs/en/user-guide/UM10204.pdf",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:08:40.046Z"
+    },
+    "kernel-spi": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://docs.kernel.org/spi/index.html",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:08:39.990Z"
+    },
+    "regmap-header": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://raw.githubusercontent.com/torvalds/linux/v6.18/include/linux/regmap.h",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:14:00.060Z",
+      "note": "github.com was not reachable from the verification network; the same raw content was verified via raw.githubusercontent.com.",
+      "via": "raw content"
+    },
+    "kernel-input": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://docs.kernel.org/driver-api/input.html",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:08:40.124Z"
+    },
+    "kernel-iio": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://docs.kernel.org/driver-api/iio/index.html",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:08:39.982Z"
+    },
+    "kernel-hwmon": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://docs.kernel.org/hwmon/hwmon-kernel-api.html",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:08:40.049Z"
+    },
+    "kernel-thermal": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://docs.kernel.org/driver-api/thermal/index.html",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:08:40.136Z"
+    },
+    "kernel-asoc": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://docs.kernel.org/sound/soc/index.html",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:08:40.122Z"
+    },
+    "kernel-sound-dai": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://docs.kernel.org/sound/soc/dai.html",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:08:40.120Z"
+    },
+    "kernel-sound-codec": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://docs.kernel.org/sound/soc/codec.html",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:08:40.119Z"
+    },
+    "kernel-drm-kms": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://docs.kernel.org/gpu/drm-kms.html",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:08:40.819Z"
+    },
+    "kernel-drm-internals": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://docs.kernel.org/gpu/drm-internals.html",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:08:40.396Z"
+    },
+    "kernel-fb": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://docs.kernel.org/fb/framebuffer.html",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:08:40.194Z"
+    },
+    "kernel-dma-buf": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://docs.kernel.org/driver-api/dma-buf.html",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:08:40.379Z"
+    },
+    "kernel-media": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://docs.kernel.org/userspace-api/media/index.html",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:08:40.194Z"
+    },
+    "kernel-v4l2": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://docs.kernel.org/userspace-api/media/v4l/v4l2.html",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:08:40.370Z"
+    },
+    "kernel-v4l2-subdev": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://docs.kernel.org/driver-api/media/v4l2-subdev.html",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:08:40.400Z"
+    },
+    "kernel-v4l2-vb2": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://docs.kernel.org/driver-api/media/v4l2-videobuf2.html",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:08:40.315Z"
+    },
+    "kernel-media-controller": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://docs.kernel.org/driver-api/media/mc-core.html",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:08:40.632Z"
+    },
+    "kernel-v4l2-async": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://docs.kernel.org/driver-api/media/v4l2-async.html",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:08:40.487Z"
+    },
+    "kernel-camera-sensor": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://docs.kernel.org/driver-api/media/camera-sensor.html",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:08:40.461Z"
+    },
+    "kernel-vivid": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://docs.kernel.org/admin-guide/media/vivid.html",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:08:40.549Z"
+    },
+    "kernel-networking": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://docs.kernel.org/networking/index.html",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:08:40.513Z"
+    },
+    "kernel-net-kapi": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://docs.kernel.org/networking/kapi.html",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:08:41.571Z"
+    },
+    "kernel-napi": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://docs.kernel.org/networking/napi.html",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:08:40.623Z"
+    },
+    "kernel-skbuff": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://docs.kernel.org/networking/skbuff.html",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:08:40.589Z"
+    },
+    "kernel-phy": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://docs.kernel.org/networking/phy.html",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:08:40.707Z"
+    },
+    "kernel-dsa": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://docs.kernel.org/networking/dsa/dsa.html",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:08:40.722Z"
+    },
+    "kernel-80211-intro": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://docs.kernel.org/driver-api/80211/introduction.html",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:08:40.704Z"
+    },
+    "kernel-cfg80211": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://docs.kernel.org/driver-api/80211/cfg80211.html",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:08:40.908Z"
+    },
+    "kernel-mac80211": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://docs.kernel.org/driver-api/80211/mac80211.html",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:08:41.185Z"
+    },
+    "kernel-mac80211-adv": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://docs.kernel.org/driver-api/80211/mac80211-advanced.html",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:08:40.959Z"
+    },
+    "kernel-hwsim": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://wireless.docs.kernel.org/en/latest/en/users/drivers/mac80211_hwsim.html",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:08:42.287Z"
+    },
+    "kernel-regulatory": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://docs.kernel.org/networking/regulatory.html",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:08:40.890Z"
+    },
+    "kernel-firmware": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://docs.kernel.org/driver-api/firmware/index.html",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:08:40.963Z"
+    },
+    "wpa-supplicant": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://w1.fi/wpa_supplicant/",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:08:41.679Z"
+    },
+    "wireless-iw": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://wireless.docs.kernel.org/en/latest/en/users/documentation/iw.html",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:08:41.940Z"
+    },
+    "ieee-80211": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://www.ieee802.org/11/",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:08:48.328Z"
+    },
+    "kernel-usb": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://docs.kernel.org/driver-api/usb/index.html",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:08:41.264Z"
+    },
+    "kernel-usb-writing": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://docs.kernel.org/driver-api/usb/writing_usb_driver.html",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:08:41.373Z"
+    },
+    "kernel-usb-urb": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://docs.kernel.org/driver-api/usb/URB.html",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:08:41.567Z"
+    },
+    "kernel-usb-gadget": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://docs.kernel.org/driver-api/usb/gadget.html",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:08:42.156Z"
+    },
+    "kernel-usb-configfs": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://docs.kernel.org/usb/gadget_configfs.html",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:08:41.657Z"
+    },
+    "kernel-ftrace": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://docs.kernel.org/trace/ftrace.html",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:08:42.049Z"
+    },
+    "kernel-events": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://docs.kernel.org/trace/events.html",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:08:41.965Z"
+    },
+    "kernel-kprobes": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://docs.kernel.org/trace/kprobes.html",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:08:42.087Z"
+    },
+    "kernel-kprobetrace": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://docs.kernel.org/trace/kprobetrace.html",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:08:42.124Z"
+    },
+    "kernel-gdb": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://docs.kernel.org/process/debugging/gdb-kernel-debugging.html",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:08:42.137Z"
+    },
+    "kernel-kgdb": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://docs.kernel.org/process/debugging/kgdb.html",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:08:42.304Z"
+    },
+    "kernel-dynamic-debug": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://docs.kernel.org/admin-guide/dynamic-debug-howto.html",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:08:42.319Z"
+    },
+    "kernel-ramoops": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://docs.kernel.org/admin-guide/ramoops.html",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:08:42.221Z"
+    },
+    "kernel-pstore-blk": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://docs.kernel.org/admin-guide/pstore-blk.html",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:08:42.315Z"
+    },
+    "kernel-lockup-watchdogs": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://docs.kernel.org/admin-guide/lockup-watchdogs.html",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:08:42.306Z"
+    },
+    "kernel-bpf": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://docs.kernel.org/bpf/index.html",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:08:42.368Z"
+    },
+    "kernel-bpf-verifier": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://docs.kernel.org/bpf/verifier.html",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:08:42.424Z"
+    },
+    "kernel-libbpf": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://docs.kernel.org/bpf/libbpf/index.html",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:08:42.384Z"
+    },
+    "kernel-btf": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://docs.kernel.org/bpf/btf.html",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:08:42.539Z"
+    },
+    "kernel-security": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://docs.kernel.org/security/index.html",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:08:42.418Z"
+    },
+    "kernel-lsm": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://docs.kernel.org/security/lsm.html",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:08:42.454Z"
+    },
+    "kernel-selinux": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://docs.kernel.org/admin-guide/LSM/SELinux.html",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:08:42.457Z"
+    },
+    "kernel-apparmor": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://docs.kernel.org/admin-guide/LSM/apparmor.html",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:08:42.514Z"
+    },
+    "kernel-self-protection": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://docs.kernel.org/security/self-protection.html",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:08:42.572Z"
+    },
+    "kernel-dm-verity": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://docs.kernel.org/admin-guide/device-mapper/verity.html",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:08:42.541Z"
+    },
+    "kernel-security-bugs": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://docs.kernel.org/process/security-bugs.html",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:08:42.599Z"
+    },
+    "kernel-kasan": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://docs.kernel.org/dev-tools/kasan.html",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:08:42.708Z"
+    },
+    "kernel-kfence": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://docs.kernel.org/dev-tools/kfence.html",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:08:42.674Z"
+    },
+    "kernel-kcsan": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://docs.kernel.org/dev-tools/kcsan.html",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:08:42.782Z"
+    },
+    "kernel-kcov": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://docs.kernel.org/dev-tools/kcov.html",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:08:42.715Z"
+    },
+    "kernel-realtime-preempt": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://docs.kernel.org/core-api/real-time/index.html",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:08:42.673Z"
+    },
+    "kernel-rtla": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://docs.kernel.org/tools/rtla/rtla-timerlat.html",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:08:42.751Z"
+    },
+    "osadl-latency": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://www.osadl.org/Latency-plots.latency-plots.0.html",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:08:45.580Z"
+    },
+    "cyclictest-man": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://manpages.debian.org/testing/rt-tests/cyclictest.8.en.html",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:08:44.673Z"
+    },
+    "kernel-fault-injection": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://docs.kernel.org/fault-injection/fault-injection.html",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:08:42.922Z"
+    },
+    "kernel-kunit": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://docs.kernel.org/dev-tools/kunit/index.html",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:08:42.858Z"
+    },
+    "kernel-kunit-usage": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://docs.kernel.org/dev-tools/kunit/usage.html",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:08:43.130Z"
+    },
+    "kernel-kselftest": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://docs.kernel.org/dev-tools/kselftest.html",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:08:42.991Z"
+    },
+    "kernel-testing-overview": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://docs.kernel.org/dev-tools/testing-overview.html",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:08:43.038Z"
+    },
+    "kernel-sparse": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://docs.kernel.org/dev-tools/sparse.html",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:08:43.077Z"
+    },
+    "kernel-coccinelle": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://docs.kernel.org/dev-tools/coccinelle.html",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:08:43.252Z"
+    },
+    "kernel-checkpatch": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://docs.kernel.org/dev-tools/checkpatch.html",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:08:43.261Z"
+    },
+    "ltp": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://api.github.com/repos/linux-test-project/ltp",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:09:40.846Z",
+      "note": "github.com was not reachable from the verification network; the same repository API was verified via api.github.com.",
+      "via": "repository API"
+    },
+    "syzkaller": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://api.github.com/repos/google/syzkaller/contents/docs?ref=master",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:09:41.635Z",
+      "note": "github.com was not reachable from the verification network; the same contents API was verified via api.github.com.",
+      "via": "contents API"
+    },
+    "lwn-design-patterns-1": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://lwn.net/Articles/336224/",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:09:12.117Z"
+    },
+    "lwn-design-patterns-2": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://lwn.net/Articles/336255/",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:09:14.482Z"
+    },
+    "lwn-design-patterns-3": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://lwn.net/Articles/336262/",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:09:16.854Z"
+    },
+    "rauc": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://rauc.readthedocs.io/en/latest/",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:08:43.829Z"
+    },
+    "swupdate": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://sbabic.github.io/swupdate/",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:08:43.677Z"
+    },
+    "ebpf-io": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://ebpf.io/what-is-ebpf/",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:08:44.592Z"
+    },
+    "bpftrace-docs": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://bpftrace.org/docs/",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:08:44.166Z"
+    },
+    "perf-wiki": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://perfwiki.github.io/main/",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:08:44.030Z"
+    },
+    "kernel-pwm": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://docs.kernel.org/driver-api/pwm.html",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:08:44.143Z"
+    },
+    "kernel-rtc": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://docs.kernel.org/admin-guide/rtc.html",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:08:44.757Z"
+    },
+    "kernel-watchdog": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://docs.kernel.org/watchdog/watchdog-kernel-api.html",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:08:44.345Z"
+    },
+    "man7-syscall": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://man7.org/linux/man-pages/man2/syscall.2.html",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:08:45.171Z"
+    },
+    "man7-ioctl": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://man7.org/linux/man-pages/man2/ioctl.2.html",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:08:45.412Z"
+    },
+    "man7-mmap": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://man7.org/linux/man-pages/man2/mmap.2.html",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:08:45.578Z"
+    },
+    "man7-epoll": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://man7.org/linux/man-pages/man7/epoll.7.html",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:08:45.755Z"
+    },
+    "man7-eventfd": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://man7.org/linux/man-pages/man2/eventfd.2.html",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:08:45.454Z"
+    },
+    "man7-netlink": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://man7.org/linux/man-pages/man7/netlink.7.html",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:08:45.701Z"
+    },
+    "man7-signal": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://man7.org/linux/man-pages/man7/signal.7.html",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:08:45.736Z"
+    },
+    "man7-namespaces": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://man7.org/linux/man-pages/man7/namespaces.7.html",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:08:45.810Z"
+    },
+    "man7-cgroups": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://man7.org/linux/man-pages/man7/cgroups.7.html",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:08:47.177Z"
+    },
+    "man7-capabilities": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://man7.org/linux/man-pages/man7/capabilities.7.html",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:08:46.255Z"
+    },
+    "man7-seccomp": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://man7.org/linux/man-pages/man2/seccomp.2.html",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:08:46.011Z"
+    },
+    "man7-io-uring": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://man7.org/linux/man-pages/man7/io_uring.7.html",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:08:45.985Z"
+    },
+    "man7-perf-event-open": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://man7.org/linux/man-pages/man2/perf_event_open.2.html",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:08:47.042Z"
+    },
+    "man7-rtnetlink": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://man7.org/linux/man-pages/man7/rtnetlink.7.html",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:08:46.742Z"
+    },
+    "man7-taskset": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://man7.org/linux/man-pages/man1/taskset.1.html",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:08:46.295Z"
+    },
+    "man7-chrt": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://man7.org/linux/man-pages/man1/chrt.1.html",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:08:46.539Z"
+    },
+    "man7-tc": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://man7.org/linux/man-pages/man8/tc.8.html",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:08:46.577Z"
+    },
+    "man7-ip": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://man7.org/linux/man-pages/man8/ip.8.html",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:08:47.159Z"
+    },
+    "man7-ethtool": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://man7.org/linux/man-pages/man8/ethtool.8.html",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:08:46.849Z"
+    },
+    "w1-stable-api": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://docs.kernel.org/process/stable-api-nonsense.html",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:08:46.934Z"
+    },
+    "w1-tfa-firmware-design": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://tf-a.docs.trustedfirmware.org/en/latest/design/firmware-design.html",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:08:51.212Z"
+    },
+    "w1-tfa-image-terminology": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://tf-a.docs.trustedfirmware.org/en/latest/getting_started/image-terminology.html",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:08:49.992Z"
+    },
+    "w1-kernel-init-main": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://raw.githubusercontent.com/torvalds/linux/v6.18/init/main.c",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:09:42.446Z",
+      "note": "github.com was not reachable from the verification network; the same raw content was verified via raw.githubusercontent.com.",
+      "via": "raw content"
+    },
+    "w1-kernel-ramfs-initramfs": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://docs.kernel.org/filesystems/ramfs-rootfs-initramfs.html",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:08:47.169Z"
+    },
+    "w1-kernel-params": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://docs.kernel.org/admin-guide/kernel-parameters.html",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:08:48.813Z"
+    },
+    "w1-uboot-bootflow": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://docs.u-boot.org/en/latest/usage/cmd/bootflow.html",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:08:49.154Z"
+    },
+    "w1-uboot-booti": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://docs.u-boot.org/en/latest/usage/cmd/booti.html",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:08:49.275Z"
+    },
+    "w1-uboot-env": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://docs.u-boot.org/en/latest/usage/environment.html",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:08:50.317Z"
+    },
+    "w1-fit-spec": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://fitspec.osfw.foundation/",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:08:49.153Z"
+    },
+    "w1-systemd-bootup": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://www.freedesktop.org/software/systemd/man/latest/bootup.html",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:08:49.385Z"
+    },
+    "w1-gcc-directory-options": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://gcc.gnu.org/onlinedocs/gcc/Directory-Options.html",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:08:50.162Z"
+    },
+    "w1-gcc-aarch64-options": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://gcc.gnu.org/onlinedocs/gcc/AArch64-Options.html",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:08:51.483Z"
+    },
+    "w1-gcc-configure": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://gcc.gnu.org/install/configure.html",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:08:51.219Z"
+    },
+    "w1-ld-so-man": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://man7.org/linux/man-pages/man8/ld.so.8.html",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:08:50.671Z"
+    },
+    "w1-kbuild-reproducible": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://docs.kernel.org/kbuild/reproducible-builds.html",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:08:50.254Z"
+    },
+    "w1-yocto-reproducible": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://docs.yoctoproject.org/test-manual/reproducible-builds.html",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:08:51.170Z"
+    },
+    "w1-buildroot-reproducible": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://raw.githubusercontent.com/buildroot/buildroot/master/Config.in",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:09:43.279Z",
+      "note": "github.com was not reachable from the verification network; the same raw content was verified via raw.githubusercontent.com.",
+      "via": "raw content"
+    },
+    "w1-kbuild-dtbs": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://raw.githubusercontent.com/torvalds/linux/v6.18/scripts/Makefile.dtbs",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:09:43.957Z",
+      "note": "github.com was not reachable from the verification network; the same raw content was verified via raw.githubusercontent.com.",
+      "via": "raw content"
+    },
+    "w1-dt-usage-model": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://docs.kernel.org/devicetree/usage-model.html",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:08:50.452Z"
+    },
+    "w1-dt-overlay-notes": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://docs.kernel.org/devicetree/overlay-notes.html",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:08:50.530Z"
+    },
+    "w1-dt-writing-schema": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://docs.kernel.org/devicetree/bindings/writing-schema.html",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:08:50.686Z"
+    },
+    "w1-dt-abi": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://docs.kernel.org/devicetree/bindings/ABI.html",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:08:50.757Z"
+    },
+    "w1-dtc-man": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://manpages.debian.org/bookworm/device-tree-compiler/dtc.1.en.html",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:08:55.494Z"
+    },
+    "w1-fdtoverlay-man": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://manpages.debian.org/testing/device-tree-compiler/fdtoverlay.1.en.html",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:08:59.878Z"
+    },
+    "w1-platform-match": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://raw.githubusercontent.com/torvalds/linux/v6.18/drivers/base/platform.c",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:09:44.754Z",
+      "note": "github.com was not reachable from the verification network; the same raw content was verified via raw.githubusercontent.com.",
+      "via": "raw content"
+    },
+    "w1-of-platform": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://raw.githubusercontent.com/torvalds/linux/v6.18/drivers/of/platform.c",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:09:45.591Z",
+      "note": "github.com was not reachable from the verification network; the same raw content was verified via raw.githubusercontent.com.",
+      "via": "raw content"
+    },
+    "w2-linux-module-h": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://raw.githubusercontent.com/torvalds/linux/v6.18/include/linux/module.h",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:09:46.202Z",
+      "note": "github.com was not reachable from the verification network; the same raw content was verified via raw.githubusercontent.com.",
+      "via": "raw content"
+    },
+    "w2-linux-module-main-c": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://raw.githubusercontent.com/torvalds/linux/v6.18/kernel/module/main.c",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:09:46.861Z",
+      "note": "github.com was not reachable from the verification network; the same raw content was verified via raw.githubusercontent.com.",
+      "via": "raw content"
+    },
+    "w2-linux-err-h": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://raw.githubusercontent.com/torvalds/linux/v6.18/include/linux/err.h",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:09:47.511Z",
+      "note": "github.com was not reachable from the verification network; the same raw content was verified via raw.githubusercontent.com.",
+      "via": "raw content"
+    },
+    "w2-linux-printk-h": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://raw.githubusercontent.com/torvalds/linux/v6.18/include/linux/printk.h",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:09:48.285Z",
+      "note": "github.com was not reachable from the verification network; the same raw content was verified via raw.githubusercontent.com.",
+      "via": "raw content"
+    },
+    "w2-linux-dev-printk-h": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://raw.githubusercontent.com/torvalds/linux/v6.18/include/linux/dev_printk.h",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:09:48.875Z",
+      "note": "github.com was not reachable from the verification network; the same raw content was verified via raw.githubusercontent.com.",
+      "via": "raw content"
+    },
+    "w2-linux-device-class-h": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://raw.githubusercontent.com/torvalds/linux/v6.18/include/linux/device/class.h",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:14:00.411Z",
+      "note": "github.com was not reachable from the verification network; the same raw content was verified via raw.githubusercontent.com.",
+      "via": "raw content"
+    },
+    "w2-linux-fs-h": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://raw.githubusercontent.com/torvalds/linux/v6.18/include/linux/fs.h",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:10:08.112Z",
+      "note": "github.com was not reachable from the verification network; the same raw content was verified via raw.githubusercontent.com.",
+      "via": "raw content"
+    },
+    "w2-linux-miscdevice-h": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://raw.githubusercontent.com/torvalds/linux/v6.18/include/linux/miscdevice.h",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:10:08.674Z",
+      "note": "github.com was not reachable from the verification network; the same raw content was verified via raw.githubusercontent.com.",
+      "via": "raw content"
+    },
+    "w2-linux-misc-c": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://raw.githubusercontent.com/torvalds/linux/v6.18/drivers/char/misc.c",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:14:01.009Z",
+      "note": "github.com was not reachable from the verification network; the same raw content was verified via raw.githubusercontent.com.",
+      "via": "raw content"
+    },
+    "w2-linux-read-write-c": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://raw.githubusercontent.com/torvalds/linux/v6.18/fs/read_write.c",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:10:31.759Z",
+      "note": "github.com was not reachable from the verification network; the same raw content was verified via raw.githubusercontent.com.",
+      "via": "raw content"
+    },
+    "w2-linux-char-dev-c": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://raw.githubusercontent.com/torvalds/linux/v6.18/fs/char_dev.c",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:10:32.450Z",
+      "note": "github.com was not reachable from the verification network; the same raw content was verified via raw.githubusercontent.com.",
+      "via": "raw content"
+    },
+    "w2-linux-uaccess-h": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://raw.githubusercontent.com/torvalds/linux/v6.18/include/linux/uaccess.h",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:10:33.181Z",
+      "note": "github.com was not reachable from the verification network; the same raw content was verified via raw.githubusercontent.com.",
+      "via": "raw content"
+    },
+    "w2-linux-ioctl-uapi-h": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://raw.githubusercontent.com/torvalds/linux/v6.18/include/uapi/asm-generic/ioctl.h",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:10:38.979Z",
+      "note": "github.com was not reachable from the verification network; the same raw content was verified via raw.githubusercontent.com.",
+      "via": "raw content"
+    },
+    "w2-linux-open-c": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://raw.githubusercontent.com/torvalds/linux/v6.18/fs/open.c",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:10:39.732Z",
+      "note": "github.com was not reachable from the verification network; the same raw content was verified via raw.githubusercontent.com.",
+      "via": "raw content"
+    },
+    "w2-linux-poll-h": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://raw.githubusercontent.com/torvalds/linux/v6.18/include/linux/poll.h",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:10:40.415Z",
+      "note": "github.com was not reachable from the verification network; the same raw content was verified via raw.githubusercontent.com.",
+      "via": "raw content"
+    },
+    "w2-linux-dd-c": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://raw.githubusercontent.com/torvalds/linux/v6.18/drivers/base/dd.c",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:10:41.138Z",
+      "note": "github.com was not reachable from the verification network; the same raw content was verified via raw.githubusercontent.com.",
+      "via": "raw content"
+    },
+    "w2-linux-platform-c": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://raw.githubusercontent.com/torvalds/linux/v6.18/drivers/base/platform.c",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:10:41.558Z",
+      "note": "github.com was not reachable from the verification network; the same raw content was verified via raw.githubusercontent.com.",
+      "via": "raw content"
+    },
+    "w2-linux-platform-device-h": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://raw.githubusercontent.com/torvalds/linux/v6.18/include/linux/platform_device.h",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:10:42.152Z",
+      "note": "github.com was not reachable from the verification network; the same raw content was verified via raw.githubusercontent.com.",
+      "via": "raw content"
+    },
+    "w2-linux-device-driver-h": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://raw.githubusercontent.com/torvalds/linux/v6.18/include/linux/device/driver.h",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:10:42.754Z",
+      "note": "github.com was not reachable from the verification network; the same raw content was verified via raw.githubusercontent.com.",
+      "via": "raw content"
+    },
+    "w2-linux-mod-devicetable-h": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://raw.githubusercontent.com/torvalds/linux/v6.18/include/linux/mod_devicetable.h",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:10:43.448Z",
+      "note": "github.com was not reachable from the verification network; the same raw content was verified via raw.githubusercontent.com.",
+      "via": "raw content"
+    },
+    "w2-linux-devres-c": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://raw.githubusercontent.com/torvalds/linux/v6.18/drivers/base/devres.c",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:10:44.079Z",
+      "note": "github.com was not reachable from the verification network; the same raw content was verified via raw.githubusercontent.com.",
+      "via": "raw content"
+    },
+    "w2-linux-core-c": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://raw.githubusercontent.com/torvalds/linux/v6.18/drivers/base/core.c",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:10:45.015Z",
+      "note": "github.com was not reachable from the verification network; the same raw content was verified via raw.githubusercontent.com.",
+      "via": "raw content"
+    },
+    "w2-linux-of-platform-c": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://raw.githubusercontent.com/torvalds/linux/v6.18/drivers/of/platform.c",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:10:45.396Z",
+      "note": "github.com was not reachable from the verification network; the same raw content was verified via raw.githubusercontent.com.",
+      "via": "raw content"
+    },
+    "w2-linux-driver-model-bus": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://docs.kernel.org/driver-api/driver-model/bus.html",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:08:51.290Z"
+    },
+    "w2-linux-driver-model-device": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://docs.kernel.org/driver-api/driver-model/device.html",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:08:51.292Z"
+    },
+    "w2-linux-driver-model-driver": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://docs.kernel.org/driver-api/driver-model/driver.html",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:08:51.703Z"
+    },
+    "w3-irq-header": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://raw.githubusercontent.com/torvalds/linux/v6.18/include/linux/interrupt.h",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:10:46.187Z",
+      "note": "github.com was not reachable from the verification network; the same raw content was verified via raw.githubusercontent.com.",
+      "via": "raw content"
+    },
+    "w3-irq-manage": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://raw.githubusercontent.com/torvalds/linux/v6.18/kernel/irq/manage.c",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:10:46.914Z",
+      "note": "github.com was not reachable from the verification network; the same raw content was verified via raw.githubusercontent.com.",
+      "via": "raw content"
+    },
+    "w3-gic-v3": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://raw.githubusercontent.com/torvalds/linux/v6.18/drivers/irqchip/irq-gic-v3.c",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:10:47.596Z",
+      "note": "github.com was not reachable from the verification network; the same raw content was verified via raw.githubusercontent.com.",
+      "via": "raw content"
+    },
+    "w3-spinlock-h": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://raw.githubusercontent.com/torvalds/linux/v6.18/include/linux/spinlock.h",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:10:48.237Z",
+      "note": "github.com was not reachable from the verification network; the same raw content was verified via raw.githubusercontent.com.",
+      "via": "raw content"
+    },
+    "w3-memory-barriers": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://docs.kernel.org/core-api/wrappers/memory-barriers.html",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:08:51.747Z"
+    },
+    "w3-seqlock": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://docs.kernel.org/locking/seqlock.html",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:08:51.463Z"
+    },
+    "w3-circular-buffers": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://docs.kernel.org/core-api/circular-buffers.html",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:08:51.621Z"
+    },
+    "w3-atomic-bitops": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://docs.kernel.org/core-api/wrappers/atomic_bitops.html",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:08:51.765Z"
+    },
+    "w3-refcount-vs-atomic": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://docs.kernel.org/core-api/refcount-vs-atomic.html",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:08:51.750Z"
+    },
+    "w3-rcu-whatis": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://docs.kernel.org/RCU/whatisRCU.html",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:08:51.816Z"
+    },
+    "w3-dma-mapping-h": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://raw.githubusercontent.com/torvalds/linux/v6.18/include/linux/dma-mapping.h",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:10:48.855Z",
+      "note": "github.com was not reachable from the verification network; the same raw content was verified via raw.githubusercontent.com.",
+      "via": "raw content"
+    },
+    "w3-memory-allocation": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://docs.kernel.org/core-api/memory-allocation.html",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:08:51.860Z"
+    },
+    "w3-physical-memory": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://docs.kernel.org/mm/physical_memory.html",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:08:51.927Z"
+    },
+    "w3-dma-contiguous": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://raw.githubusercontent.com/torvalds/linux/v6.18/kernel/dma/contiguous.c",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:10:49.517Z",
+      "note": "github.com was not reachable from the verification network; the same raw content was verified via raw.githubusercontent.com.",
+      "via": "raw content"
+    },
+    "w3-cma-debugfs": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://docs.kernel.org/admin-guide/mm/cma_debugfs.html",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:08:51.843Z"
+    },
+    "w3-hrtimer-h": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://raw.githubusercontent.com/torvalds/linux/v6.18/include/linux/hrtimer.h",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:10:50.277Z",
+      "note": "github.com was not reachable from the verification network; the same raw content was verified via raw.githubusercontent.com.",
+      "via": "raw content"
+    },
+    "w3-pm-runtime-h": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://raw.githubusercontent.com/torvalds/linux/v6.18/include/linux/pm_runtime.h",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:14:01.618Z",
+      "note": "github.com was not reachable from the verification network; the same raw content was verified via raw.githubusercontent.com.",
+      "via": "raw content"
+    },
+    "w3-clk-h": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://raw.githubusercontent.com/torvalds/linux/v6.18/include/linux/clk.h",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:11:09.464Z",
+      "note": "github.com was not reachable from the verification network; the same raw content was verified via raw.githubusercontent.com.",
+      "via": "raw content"
+    },
+    "w3-reg-consumer-h": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://raw.githubusercontent.com/torvalds/linux/v6.18/include/linux/regulator/consumer.h",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:11:13.470Z",
+      "note": "github.com was not reachable from the verification network; the same raw content was verified via raw.githubusercontent.com.",
+      "via": "raw content"
+    },
+    "w3-pm-h": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://raw.githubusercontent.com/torvalds/linux/v6.18/include/linux/pm.h",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:11:14.287Z",
+      "note": "github.com was not reachable from the verification network; the same raw content was verified via raw.githubusercontent.com.",
+      "via": "raw content"
+    },
+    "w4-uaccess-h": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://raw.githubusercontent.com/torvalds/linux/v6.18/include/linux/uaccess.h",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:11:14.681Z",
+      "note": "github.com was not reachable from the verification network; the same raw content was verified via raw.githubusercontent.com.",
+      "via": "raw content"
+    },
+    "w4-overflow-h": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://raw.githubusercontent.com/torvalds/linux/v6.18/include/linux/overflow.h",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:11:15.783Z",
+      "note": "github.com was not reachable from the verification network; the same raw content was verified via raw.githubusercontent.com.",
+      "via": "raw content"
+    },
+    "w4-eventfd-h": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://raw.githubusercontent.com/torvalds/linux/v6.18/include/linux/eventfd.h",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:11:16.438Z",
+      "note": "github.com was not reachable from the verification network; the same raw content was verified via raw.githubusercontent.com.",
+      "via": "raw content"
+    },
+    "w4-eventfd-src": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://raw.githubusercontent.com/torvalds/linux/v6.18/fs/eventfd.c",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:11:17.137Z",
+      "note": "github.com was not reachable from the verification network; the same raw content was verified via raw.githubusercontent.com.",
+      "via": "raw content"
+    },
+    "w4-poll-h": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://raw.githubusercontent.com/torvalds/linux/v6.18/include/linux/poll.h",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:11:17.483Z",
+      "note": "github.com was not reachable from the verification network; the same raw content was verified via raw.githubusercontent.com.",
+      "via": "raw content"
+    },
+    "w4-arm64-syscall-src": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://raw.githubusercontent.com/torvalds/linux/v6.18/arch/arm64/kernel/syscall.c",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:11:18.076Z",
+      "note": "github.com was not reachable from the verification network; the same raw content was verified via raw.githubusercontent.com.",
+      "via": "raw content"
+    },
+    "w4-sysctl-kernel": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://docs.kernel.org/admin-guide/sysctl/kernel.html",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:08:51.957Z"
+    },
+    "w4-sysfs-file-src": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://raw.githubusercontent.com/torvalds/linux/v6.18/fs/sysfs/file.c",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:11:18.727Z",
+      "note": "github.com was not reachable from the verification network; the same raw content was verified via raw.githubusercontent.com.",
+      "via": "raw content"
+    },
+    "w4-netlink-kernel-doc": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://docs.kernel.org/core-api/netlink.html",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:08:51.920Z"
+    },
+    "w4-sched-fair-src": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://raw.githubusercontent.com/torvalds/linux/v6.18/kernel/sched/fair.c",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:11:19.979Z",
+      "note": "github.com was not reachable from the verification network; the same raw content was verified via raw.githubusercontent.com.",
+      "via": "raw content"
+    },
+    "w4-sched-core-src": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://raw.githubusercontent.com/torvalds/linux/v6.18/kernel/sched/core.c",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:11:21.144Z",
+      "note": "github.com was not reachable from the verification network; the same raw content was verified via raw.githubusercontent.com.",
+      "via": "raw content"
+    },
+    "w4-sched-rt-src": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://raw.githubusercontent.com/torvalds/linux/v6.18/kernel/sched/rt.c",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:11:21.815Z",
+      "note": "github.com was not reachable from the verification network; the same raw content was verified via raw.githubusercontent.com.",
+      "via": "raw content"
+    },
+    "w4-sched-h": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://raw.githubusercontent.com/torvalds/linux/v6.18/include/linux/sched.h",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:11:22.640Z",
+      "note": "github.com was not reachable from the verification network; the same raw content was verified via raw.githubusercontent.com.",
+      "via": "raw content"
+    },
+    "w4-sched-debug-src": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://raw.githubusercontent.com/torvalds/linux/v6.18/kernel/sched/debug.c",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:11:23.498Z",
+      "note": "github.com was not reachable from the verification network; the same raw content was verified via raw.githubusercontent.com.",
+      "via": "raw content"
+    },
+    "w4-mutex-h": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://raw.githubusercontent.com/torvalds/linux/v6.18/include/linux/mutex.h",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:11:24.407Z",
+      "note": "github.com was not reachable from the verification network; the same raw content was verified via raw.githubusercontent.com.",
+      "via": "raw content"
+    },
+    "w4-rt-throttle-commit": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://api.github.com/repos/torvalds/linux/commits/5f6bd380c7bdbe10f7b4e8ddcceed60ce0714c6d",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:11:25.108Z",
+      "note": "github.com was not reachable from the verification network; the same commit API was verified via api.github.com.",
+      "via": "commit API"
+    },
+    "w4-man7-futex": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://man7.org/linux/man-pages/man2/futex.2.html",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:08:53.499Z"
+    },
+    "w4-sysctl-vm": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://docs.kernel.org/admin-guide/sysctl/vm.html",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:08:52.236Z"
+    },
+    "w4-mm-memory-src": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://raw.githubusercontent.com/torvalds/linux/v6.18/mm/memory.c",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:11:25.984Z",
+      "note": "github.com was not reachable from the verification network; the same raw content was verified via raw.githubusercontent.com.",
+      "via": "raw content"
+    },
+    "w4-mm-types": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://raw.githubusercontent.com/torvalds/linux/v6.18/include/linux/mm_types.h",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:11:26.760Z",
+      "note": "github.com was not reachable from the verification network; the same raw content was verified via raw.githubusercontent.com.",
+      "via": "raw content"
+    },
+    "w4-mm-h": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://raw.githubusercontent.com/torvalds/linux/v6.18/include/linux/mm.h",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:11:28.129Z",
+      "note": "github.com was not reachable from the verification network; the same raw content was verified via raw.githubusercontent.com.",
+      "via": "raw content"
+    },
+    "w4-fs-h": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://raw.githubusercontent.com/torvalds/linux/v6.18/include/linux/fs.h",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:11:29.322Z",
+      "note": "github.com was not reachable from the verification network; the same raw content was verified via raw.githubusercontent.com.",
+      "via": "raw content"
+    },
+    "w4-mm-oom-src": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://raw.githubusercontent.com/torvalds/linux/v6.18/mm/oom_kill.c",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:11:30.030Z",
+      "note": "github.com was not reachable from the verification network; the same raw content was verified via raw.githubusercontent.com.",
+      "via": "raw content"
+    },
+    "w4-mm-filemap-src": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://raw.githubusercontent.com/torvalds/linux/v6.18/mm/filemap.c",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:11:30.927Z",
+      "note": "github.com was not reachable from the verification network; the same raw content was verified via raw.githubusercontent.com.",
+      "via": "raw content"
+    },
+    "w4-fs-locking": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://docs.kernel.org/filesystems/locking.html",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:08:52.080Z"
+    },
+    "w4-man7-madvise": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://man7.org/linux/man-pages/man2/madvise.2.html",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:08:52.843Z"
+    },
+    "w4-man7-mallopt": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://man7.org/linux/man-pages/man3/mallopt.3.html",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:08:52.930Z"
+    },
+    "w4-fs-namei-src": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://raw.githubusercontent.com/torvalds/linux/v6.18/fs/namei.c",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:11:31.718Z",
+      "note": "github.com was not reachable from the verification network; the same raw content was verified via raw.githubusercontent.com.",
+      "via": "raw content"
+    },
+    "w4-fs-dcache-src": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://raw.githubusercontent.com/torvalds/linux/v6.18/fs/dcache.c",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:11:32.558Z",
+      "note": "github.com was not reachable from the verification network; the same raw content was verified via raw.githubusercontent.com.",
+      "via": "raw content"
+    },
+    "w4-fs-open-src": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://raw.githubusercontent.com/torvalds/linux/v6.18/fs/open.c",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:11:32.926Z",
+      "note": "github.com was not reachable from the verification network; the same raw content was verified via raw.githubusercontent.com.",
+      "via": "raw content"
+    },
+    "w4-fs-ext4-file": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://raw.githubusercontent.com/torvalds/linux/v6.18/fs/ext4/file.c",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:11:33.599Z",
+      "note": "github.com was not reachable from the verification network; the same raw content was verified via raw.githubusercontent.com.",
+      "via": "raw content"
+    },
+    "w4-fs-ext4-fsync": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://raw.githubusercontent.com/torvalds/linux/v6.18/fs/ext4/fsync.c",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:11:34.262Z",
+      "note": "github.com was not reachable from the verification network; the same raw content was verified via raw.githubusercontent.com.",
+      "via": "raw content"
+    },
+    "w4-fs-ext4-inode": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://raw.githubusercontent.com/torvalds/linux/v6.18/fs/ext4/inode.c",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:11:35.254Z",
+      "note": "github.com was not reachable from the verification network; the same raw content was verified via raw.githubusercontent.com.",
+      "via": "raw content"
+    },
+    "w4-ext4-admin": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://docs.kernel.org/admin-guide/ext4.html",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:08:52.408Z"
+    },
+    "w4-ext4-journal": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://docs.kernel.org/filesystems/ext4/journal.html",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:08:52.550Z"
+    },
+    "w4-path-lookup-doc": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://docs.kernel.org/filesystems/path-lookup.html",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:08:52.818Z"
+    },
+    "w4-mtdsuper": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://raw.githubusercontent.com/torvalds/linux/v6.18/drivers/mtd/mtdsuper.c",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:11:39.196Z",
+      "note": "github.com was not reachable from the verification network; the same raw content was verified via raw.githubusercontent.com.",
+      "via": "raw content"
+    },
+    "w4-fuse-io": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://docs.kernel.org/filesystems/fuse/fuse-io.html",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:08:52.909Z"
+    },
+    "w4-blk-mq-doc": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://docs.kernel.org/block/blk-mq.html",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:08:53.033Z"
+    },
+    "w4-blk-writeback-cache": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://docs.kernel.org/block/writeback_cache_control.html",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:08:52.991Z"
+    },
+    "w4-blk-stat": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://docs.kernel.org/block/stat.html",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:08:53.164Z"
+    },
+    "w4-blk-mq-src": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://raw.githubusercontent.com/torvalds/linux/v6.18/block/blk-mq.c",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:11:40.004Z",
+      "note": "github.com was not reachable from the verification network; the same raw content was verified via raw.githubusercontent.com.",
+      "via": "raw content"
+    },
+    "w4-blk-types": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://raw.githubusercontent.com/torvalds/linux/v6.18/include/linux/blk_types.h",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:11:40.702Z",
+      "note": "github.com was not reachable from the verification network; the same raw content was verified via raw.githubusercontent.com.",
+      "via": "raw content"
+    },
+    "w4-mmc-queue-src": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://raw.githubusercontent.com/torvalds/linux/v6.18/drivers/mmc/core/queue.c",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:11:41.375Z",
+      "note": "github.com was not reachable from the verification network; the same raw content was verified via raw.githubusercontent.com.",
+      "via": "raw content"
+    },
+    "w4-mmc-core-src": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://raw.githubusercontent.com/torvalds/linux/v6.18/drivers/mmc/core/mmc.c",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:11:42.171Z",
+      "note": "github.com was not reachable from the verification network; the same raw content was verified via raw.githubusercontent.com.",
+      "via": "raw content"
+    },
+    "w4-mtdcore-src": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://raw.githubusercontent.com/torvalds/linux/v6.18/drivers/mtd/mtdcore.c",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:11:42.913Z",
+      "note": "github.com was not reachable from the verification network; the same raw content was verified via raw.githubusercontent.com.",
+      "via": "raw content"
+    },
+    "w4-ubi-abi": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://raw.githubusercontent.com/torvalds/linux/v6.18/Documentation/ABI/stable/sysfs-class-ubi",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:11:43.879Z",
+      "note": "github.com was not reachable from the verification network; the same raw content was verified via raw.githubusercontent.com.",
+      "via": "raw content"
+    },
+    "w4-ubi-kconfig": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://raw.githubusercontent.com/torvalds/linux/v6.18/drivers/mtd/ubi/Kconfig",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:11:44.473Z",
+      "note": "github.com was not reachable from the verification network; the same raw content was verified via raw.githubusercontent.com.",
+      "via": "raw content"
+    },
+    "w4-mtdblock-src": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://raw.githubusercontent.com/torvalds/linux/v6.18/drivers/mtd/mtdblock.c",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:11:45.230Z",
+      "note": "github.com was not reachable from the verification network; the same raw content was verified via raw.githubusercontent.com.",
+      "via": "raw content"
+    },
+    "w4-sysfs-block-abi": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://raw.githubusercontent.com/torvalds/linux/v6.18/Documentation/ABI/stable/sysfs-block",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:11:46.023Z",
+      "note": "github.com was not reachable from the verification network; the same raw content was verified via raw.githubusercontent.com.",
+      "via": "raw content"
+    },
+    "w4-mtd-spi-nor": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://docs.kernel.org/driver-api/mtd/spi-nor.html",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:08:53.094Z"
+    },
+    "w5-gpio-sim-src": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://raw.githubusercontent.com/torvalds/linux/v6.18/drivers/gpio/gpio-sim.c",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:11:46.849Z",
+      "note": "github.com was not reachable from the verification network; the same raw content was verified via raw.githubusercontent.com.",
+      "via": "raw content"
+    },
+    "w5-regmap-core": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://raw.githubusercontent.com/torvalds/linux/v6.18/drivers/base/regmap/regmap.c",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:11:47.719Z",
+      "note": "github.com was not reachable from the verification network; the same raw content was verified via raw.githubusercontent.com.",
+      "via": "raw content"
+    },
+    "w5-iio-abi": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://raw.githubusercontent.com/torvalds/linux/v6.18/Documentation/ABI/testing/sysfs-bus-iio",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:11:48.639Z",
+      "note": "github.com was not reachable from the verification network; the same raw content was verified via raw.githubusercontent.com.",
+      "via": "raw content"
+    },
+    "w5-hwmon-sysfs": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://docs.kernel.org/hwmon/sysfs-interface.html",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:08:53.162Z"
+    },
+    "w5-thermal-sysfs": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://docs.kernel.org/driver-api/thermal/sysfs-api.html",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:08:53.384Z"
+    },
+    "w5-thermal-zones-binding": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://raw.githubusercontent.com/torvalds/linux/v6.18/Documentation/devicetree/bindings/thermal/thermal-zones.yaml",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:11:49.481Z",
+      "note": "github.com was not reachable from the verification network; the same raw content was verified via raw.githubusercontent.com.",
+      "via": "raw content"
+    },
+    "w5-gpio-keys-binding": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://raw.githubusercontent.com/torvalds/linux/v6.18/Documentation/devicetree/bindings/input/gpio-keys.yaml",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:11:50.267Z",
+      "note": "github.com was not reachable from the verification network; the same raw content was verified via raw.githubusercontent.com.",
+      "via": "raw content"
+    },
+    "w5-gpio-keys": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://raw.githubusercontent.com/torvalds/linux/v6.18/drivers/input/keyboard/gpio_keys.c",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:11:50.913Z",
+      "note": "github.com was not reachable from the verification network; the same raw content was verified via raw.githubusercontent.com.",
+      "via": "raw content"
+    },
+    "w5-alsa-pcm-guide": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://docs.kernel.org/sound/kernel-api/writing-an-alsa-driver.html",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:08:53.503Z"
+    },
+    "w5-alsa-pcm-lib": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://raw.githubusercontent.com/torvalds/linux/v6.18/sound/core/pcm_lib.c",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:11:51.850Z",
+      "note": "github.com was not reachable from the verification network; the same raw content was verified via raw.githubusercontent.com.",
+      "via": "raw content"
+    },
+    "w5-aplay": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://manpages.debian.org/trixie/alsa-utils/aplay.1.en.html",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:08:58.543Z"
+    },
+    "w5-simple-card-binding": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://raw.githubusercontent.com/torvalds/linux/v6.18/Documentation/devicetree/bindings/sound/simple-card.yaml",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:11:52.820Z",
+      "note": "github.com was not reachable from the verification network; the same raw content was verified via raw.githubusercontent.com.",
+      "via": "raw content"
+    },
+    "w5-audio-graph-binding": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://raw.githubusercontent.com/torvalds/linux/v6.18/Documentation/devicetree/bindings/sound/audio-graph-card.yaml",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:11:54.037Z",
+      "note": "github.com was not reachable from the verification network; the same raw content was verified via raw.githubusercontent.com.",
+      "via": "raw content"
+    },
+    "w5-asoc-dapm": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://docs.kernel.org/sound/soc/dapm.html",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:08:53.541Z"
+    },
+    "w5-drm-kms-helpers": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://docs.kernel.org/gpu/drm-kms-helpers.html",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:08:57.099Z"
+    },
+    "w5-vimc": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://docs.kernel.org/admin-guide/media/vimc.html",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:08:53.576Z"
+    },
+    "w5-v4l2-ctl": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://manpages.debian.org/testing/v4l-utils/v4l2-ctl.1.en.html",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:08:55.054Z"
+    },
+    "w5-v4l2-expbuf": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://docs.kernel.org/userspace-api/media/v4l/vidioc-expbuf.html",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:08:53.710Z"
+    },
+    "w5-v4l2-dmabuf": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://docs.kernel.org/userspace-api/media/v4l/dmabuf.html",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:08:53.830Z"
+    },
+    "w5-video-interfaces": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://raw.githubusercontent.com/torvalds/linux/v6.18/Documentation/devicetree/bindings/media/video-interfaces.yaml",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:11:56.822Z",
+      "note": "github.com was not reachable from the verification network; the same raw content was verified via raw.githubusercontent.com.",
+      "via": "raw content"
+    },
+    "w6-netdev-h": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://raw.githubusercontent.com/torvalds/linux/v6.18/include/linux/netdevice.h",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:11:57.715Z",
+      "note": "github.com was not reachable from the verification network; the same raw content was verified via raw.githubusercontent.com.",
+      "via": "raw content"
+    },
+    "w6-net-dev-c": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://raw.githubusercontent.com/torvalds/linux/v6.18/net/core/dev.c",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:11:58.807Z",
+      "note": "github.com was not reachable from the verification network; the same raw content was verified via raw.githubusercontent.com.",
+      "via": "raw content"
+    },
+    "w6-sch-generic-c": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://raw.githubusercontent.com/torvalds/linux/v6.18/net/sched/sch_generic.c",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:11:59.705Z",
+      "note": "github.com was not reachable from the verification network; the same raw content was verified via raw.githubusercontent.com.",
+      "via": "raw content"
+    },
+    "w6-skbuff-h": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://raw.githubusercontent.com/torvalds/linux/v6.18/include/linux/skbuff.h",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:12:00.510Z",
+      "note": "github.com was not reachable from the verification network; the same raw content was verified via raw.githubusercontent.com.",
+      "via": "raw content"
+    },
+    "w6-net-statistics": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://docs.kernel.org/networking/statistics.html",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:08:53.965Z"
+    },
+    "w6-net-procfs-c": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://raw.githubusercontent.com/torvalds/linux/v6.18/net/core/net-procfs.c",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:12:01.265Z",
+      "note": "github.com was not reachable from the verification network; the same raw content was verified via raw.githubusercontent.com.",
+      "via": "raw content"
+    },
+    "w6-ethtool-h": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://raw.githubusercontent.com/torvalds/linux/v6.18/include/linux/ethtool.h",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:12:02.295Z",
+      "note": "github.com was not reachable from the verification network; the same raw content was verified via raw.githubusercontent.com.",
+      "via": "raw content"
+    },
+    "w6-ss-man": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://man7.org/linux/man-pages/man8/ss.8.html",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:08:54.182Z"
+    },
+    "w6-cfg80211-h": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://raw.githubusercontent.com/torvalds/linux/v6.18/include/net/cfg80211.h",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:12:03.869Z",
+      "note": "github.com was not reachable from the verification network; the same raw content was verified via raw.githubusercontent.com.",
+      "via": "raw content"
+    },
+    "w6-mac80211-h": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://raw.githubusercontent.com/torvalds/linux/v6.18/include/net/mac80211.h",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:12:05.373Z",
+      "note": "github.com was not reachable from the verification network; the same raw content was verified via raw.githubusercontent.com.",
+      "via": "raw content"
+    },
+    "w6-hwsim-c": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://raw.githubusercontent.com/torvalds/linux/v6.18/drivers/net/wireless/virtual/mac80211_hwsim.c",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:12:21.083Z",
+      "note": "github.com was not reachable from the verification network; the same raw content was verified via raw.githubusercontent.com.",
+      "via": "raw content"
+    },
+    "w6-reg-c": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://raw.githubusercontent.com/torvalds/linux/v6.18/net/wireless/reg.c",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:12:22.182Z",
+      "note": "github.com was not reachable from the verification network; the same raw content was verified via raw.githubusercontent.com.",
+      "via": "raw content"
+    },
+    "w6-brcm80211": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://wireless.docs.kernel.org/en/latest/en/users/drivers/brcm80211.html",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:08:55.195Z"
+    },
+    "w6-hostapd-conf": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://raw.githubusercontent.com/masap/hostap/master/hostapd/hostapd.conf",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:12:22.944Z",
+      "note": "github.com was not reachable from the verification network; the same raw content was verified via raw.githubusercontent.com.",
+      "via": "raw content"
+    },
+    "w6-usb2-spec": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://www.usb.org/document-library/usb-20-specification",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:08:55.877Z"
+    },
+    "w6-usb3-spec": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://www.usb.org/document-library/usb-32-revision-11-june-2022",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:08:56.176Z"
+    },
+    "w6-usbmon": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://docs.kernel.org/usb/usbmon.html",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:08:55.635Z"
+    },
+    "w6-usb-h": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://raw.githubusercontent.com/torvalds/linux/v6.18/include/linux/usb.h",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:12:23.702Z",
+      "note": "github.com was not reachable from the verification network; the same raw content was verified via raw.githubusercontent.com.",
+      "via": "raw content"
+    },
+    "w6-usb-urb-c": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://raw.githubusercontent.com/torvalds/linux/v6.18/drivers/usb/core/urb.c",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:12:24.336Z",
+      "note": "github.com was not reachable from the verification network; the same raw content was verified via raw.githubusercontent.com.",
+      "via": "raw content"
+    },
+    "w6-usb-hcd-c": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://raw.githubusercontent.com/torvalds/linux/v6.18/drivers/usb/core/hcd.c",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:12:25.117Z",
+      "note": "github.com was not reachable from the verification network; the same raw content was verified via raw.githubusercontent.com.",
+      "via": "raw content"
+    },
+    "w6-usb-gadget-serial": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://docs.kernel.org/usb/gadget_serial.html",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:08:55.735Z"
+    },
+    "w6-usb-dma": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://docs.kernel.org/driver-api/usb/dma.html",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:08:55.886Z"
+    },
+    "w6-firmware-request": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://docs.kernel.org/driver-api/firmware/request_firmware.html",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:08:55.970Z"
+    },
+    "w6-rfkill": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://docs.kernel.org/driver-api/rfkill.html",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:08:56.019Z"
+    },
+    "w7-tfa-tbb": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://tf-a.docs.trustedfirmware.org/en/latest/design/trusted-board-boot.html",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:08:57.693Z"
+    },
+    "w7-uboot-fit-signature": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://docs.u-boot.org/en/latest/usage/fit/signature.html",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:08:56.593Z"
+    },
+    "w7-module-signing": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://docs.kernel.org/admin-guide/module-signing.html",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:08:56.301Z"
+    },
+    "w7-rt-configuration": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://docs.kernel.org/core-api/real-time/kernel-configuration.html",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:08:56.490Z"
+    },
+    "w7-rt-differences": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://docs.kernel.org/core-api/real-time/differences.html",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:08:56.664Z"
+    },
+    "w7-rt-hardware": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://docs.kernel.org/core-api/real-time/hardware.html",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:08:56.701Z"
+    },
+    "w7-kconfig-preempt": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://raw.githubusercontent.com/torvalds/linux/v6.18/kernel/Kconfig.preempt",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:12:25.713Z",
+      "note": "github.com was not reachable from the verification network; the same raw content was verified via raw.githubusercontent.com.",
+      "via": "raw content"
+    },
+    "w7-kunit-tool": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://docs.kernel.org/dev-tools/kunit/run_wrapper.html",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:08:56.833Z"
+    },
+    "w7-kunit-test-header": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://raw.githubusercontent.com/torvalds/linux/v6.18/include/kunit/test.h",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:12:26.423Z",
+      "note": "github.com was not reachable from the verification network; the same raw content was verified via raw.githubusercontent.com.",
+      "via": "raw content"
+    },
+    "w7-notifier-header": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://raw.githubusercontent.com/torvalds/linux/v6.18/include/linux/notifier.h",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:12:27.026Z",
+      "note": "github.com was not reachable from the verification network; the same raw content was verified via raw.githubusercontent.com.",
+      "via": "raw content"
+    },
+    "w7-component-core": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://raw.githubusercontent.com/torvalds/linux/v6.18/drivers/base/component.c",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:12:28.061Z",
+      "note": "github.com was not reachable from the verification network; the same raw content was verified via raw.githubusercontent.com.",
+      "via": "raw content"
+    },
+    "w7-mfd-core": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://raw.githubusercontent.com/torvalds/linux/v6.18/drivers/mfd/mfd-core.c",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:12:42.188Z",
+      "note": "github.com was not reachable from the verification network; the same raw content was verified via raw.githubusercontent.com.",
+      "via": "raw content"
+    },
+    "w7-rk8xx-core": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://raw.githubusercontent.com/torvalds/linux/v6.18/drivers/mfd/rk8xx-core.c",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:12:42.846Z",
+      "note": "github.com was not reachable from the verification network; the same raw content was verified via raw.githubusercontent.com.",
+      "via": "raw content"
+    },
+    "w7-swupdate-description": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://sbabic.github.io/swupdate/sw-description.html",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:08:57.167Z"
+    },
+    "w7-swupdate-signed": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://sbabic.github.io/swupdate/signed_images.html",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:08:57.261Z"
+    },
+    "w7-watchdog-api": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://docs.kernel.org/watchdog/watchdog-api.html",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:08:57.219Z"
+    },
+    "w7-systemd-exec": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://www.freedesktop.org/software/systemd/man/latest/systemd.exec.html",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:08:57.502Z"
+    },
+    "w7-sysrq": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://docs.kernel.org/admin-guide/sysrq.html",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:08:57.373Z"
+    },
+    "w7-rauc-using": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://rauc.readthedocs.io/en/latest/using.html",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:08:58.194Z"
+    },
+    "w7-rauc-integration": {
+      "ok": true,
+      "httpStatus": 200,
+      "finalUrl": "https://rauc.readthedocs.io/en/latest/integration.html",
+      "checkedAt": "2026-12-20",
+      "checkedAtUtc": "2026-12-19T18:08:58.070Z"
+    }
+  }
+}

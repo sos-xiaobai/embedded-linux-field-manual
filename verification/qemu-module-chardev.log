@@ -1,0 +1,86 @@
+=== EL LAB READY ===
+~ # echo READY
+READY
+~ # /tests/hello
+3
+poweroff -f
+hello from Linux 6.18.7 (aarch64)
+built Dec 20 2026 01:56:50
+~ # insmod /tests/hello_mod.ko who=embedded count=2
+~ # dmesg | tail -n 6
+    HOME=/
+    TERM=linux
+hello_mod: loading out-of-tree module taints kernel.
+hello_mod: hello, embedded! (count=2)
+hello_mod:   line 1/2
+hello_mod:   line 2/2
+~ # lsmod | grep hello_mod
+hello_mod 12288 0 - Live 0xffff800079290000 (O)
+~ # cat /sys/module/hello_mod/parameters/who
+embedded
+~ # rmmod hello_mod
+~ # dmesg | tail -n 4
+hello_mod: hello, embedded! (count=2)
+hello_mod:   line 1/2
+hello_mod:   line 2/2
+hello_mod: goodbye, embedded
+~ # insmod /tests/hello_mod.ko fail_init=1
+hello_mod: fail_init=1: refusing to load (simulated error path)
+insmod: can't insert '/tests/hello_mod.ko': Input/output error
+~ # echo "fail_init insmod exit=$?"
+fail_init insmod exit=1
+~ # dmesg | tail -n 3
+hello_mod:   line 2/2
+hello_mod: goodbye, embedded
+hello_mod: fail_init=1: refusing to load (simulated error path)
+~ # lsmod | grep hello_mod || echo "not loaded (expected)"
+not loaded (expected)
+~ # echo ===CHARDEV===
+===CHARDEV===
+~ # insmod /tests/demo_chardev.ko
+~ # dmesg | tail -n 3
+hello_mod: goodbye, embedded
+hello_mod: fail_init=1: refusing to load (simulated error path)
+demo_chardev: registered /dev/el_demo (buffer 1024 bytes)
+~ # ls -l /dev/el_demo
+crw-rw-rw-    1 0        0          10, 259 Dec 19 18:10 [1;35m/dev/el_demo[m
+~ # /tests/test_chardev
+== el_demo user-space test ==
+[1] DEMO_IOC_GET_SIZE -> 1024
+  PASS  ioctl(GET_SIZE) returns a non-zero buffer size
+  PASS  write('hello') returns 5
+  PASS  read() returns 'hello'
+  PASS  large writes/reads keep FIFO order across ring wrap
+  PASS  empty non-blocking read returns -1/EAGAIN
+  PASS  write() fills the ring buffer
+  PASS  full non-blocking write returns -1/EAGAIN
+  PASS  poll(POLLIN) reports readable data
+  PASS  read() consumes exactly the bytes poll reported
+  PASS  blocking read wakes after a later write
+ALL CHECKS PASSED
+~ # echo "TEST_EXIT=$?"
+TEST_EXIT=0
+~ # dmesg | tail -n 16
+clk: Disabling unused clocks
+PM: genpd: Disabling unused power domains
+Freeing unused kernel memory: 3776K
+Run /init as init process
+  with arguments:
+    /init
+  with environment:
+    HOME=/
+    TERM=linux
+hello_mod: loading out-of-tree module taints kernel.
+hello_mod: hello, embedded! (count=2)
+hello_mod:   line 1/2
+hello_mod:   line 2/2
+hello_mod: goodbye, embedded
+hello_mod: fail_init=1: refusing to load (simulated error path)
+demo_chardev: registered /dev/el_demo (buffer 1024 bytes)
+~ # rmmod demo_chardev
+~ # dmesg | tail -n 3
+hello_mod: fail_init=1: refusing to load (simulated error path)
+demo_chardev: registered /dev/el_demo (buffer 1024 bytes)
+demo_chardev: unregistered /dev/el_demo
+~ # poweroff -f
+reboot: Power down

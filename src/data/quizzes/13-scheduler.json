@@ -1,0 +1,49 @@
+{
+  "chapter": "13-scheduler",
+  "questions": [
+    {
+      "q": "关于 Linux 6.6 起成为 fair 类默认算法的 EEVDF，下列表述正确的是？",
+      "options": [
+        "它总是选择 vruntime 最小的任务，和 CFS 完全一样；",
+        "只要把 nice 设为 -20，该任务就会获得 100% 的 CPU，不受其他任务影响；",
+        "它在 eligible（lag ≥ 0）的任务中选择 virtual deadline 最早的那个；任务请求的 slice 会影响 virtual deadline；",
+        "EEVDF 只用于 SCHED_FIFO/SCHED_RR 实时任务。"
+      ],
+      "answer": 2,
+      "explain": "正确项是 C。EEVDF 先用 lag 是否非负判断任务是否有资格（eligible），再在其中选 virtual deadline 最早者；deadline 由 vruntime 与 slice/权重共同决定，因此短切片的延迟敏感任务可以排在前面。A 描述的是 CFS 式“只挑最小 vruntime”的直觉，忽略了 eligible 与 deadline 两个条件；B 错在 nice 只是相对权重，只在竞争时体现，不能提供独占保证；D 错在 SCHED_FIFO/SCHED_RR 属于 RT 类，EEVDF 是 fair 类（SCHED_NORMAL 等）的算法。"
+    },
+    {
+      "q": "在 Linux 6.18 上，一个 SCHED_FIFO 线程陷入死循环。关于它是否会被“RT throttling”限制，下列说法正确的是？",
+      "options": [
+        "任何 6.18 内核都会在它用满 0.95 秒后强制暂停 50 毫秒，因为 sched_rt_runtime_us 默认是 950000；",
+        "6.18 中 FIFO/RR 的运行时超限限流位于 CONFIG_RT_GROUP_SCHED 条件内；未启用该配置时，v6.12 移除默认 RT 带宽控制后改由 DL fair server（debugfs 的 fair_server）承担带宽保护；",
+        "sched_rt_runtime_us 只限制 nice 值，对 FIFO/RR 没有影响；",
+        "6.12 之后 RT 带宽控制被完全删除，任何配置下 RT 任务都不再受限。"
+      ],
+      "answer": 1,
+      "explain": "正确项是 B，这是 6.18 的 rt.c 与 sched-rt-group 文档、6.12 提交 5f6bd380c7bd 共同反映的行为。A 错在默认值虽仍是 950000/1000000，但未启用 CONFIG_RT_GROUP_SCHED 时旧的默认限流已被移除；C 错在 sched_rt_runtime_us 是 RT 带宽参数而非 nice；D 错在启用 RT_GROUP_SCHED 或 fair server 时仍有带宽控制，并非完全删除。工程含义是：不能默认写这个 sysctl 就能防住死循环的 RT 线程。"
+    },
+    {
+      "q": "某服务在 cgroup v2 中设置了 cpu.max = \"20000 100000\"，但它的一个 SCHED_FIFO 线程仍能把所在 CPU 跑到 100%。最合理的解释是？",
+      "options": [
+        "cgroup v2 的 CPU 控制器只约束 fair 类任务（以及支持 cgroup_set_weight 的 BPF 调度器），不约束 SCHED_FIFO/RR/DEADLINE；对 RT 带宽控制需要 RT_GROUP_SCHED 等单独机制；",
+        "cpu.max 的配额单位是毫秒，20000 被当成 20 秒，相当于没有限制；",
+        "只有给该 cgroup 设置 cpu.weight 之后，cpu.max 才会生效；",
+        "因为该线程设置了 nice -20，所以绕过了 cgroup 限制。"
+      ],
+      "answer": 0,
+      "explain": "正确项是 A。cgroup v2 文档明确说明 cpu.weight/cpu.max 只作用于 fair 类任务；RT/DEADLINE 不受其间额控制，启用 CONFIG_RT_GROUP_SCHED 时启用 cpu 控制器还要求所有 RT 任务在根 cgroup。B 错在 cpu.max 的配额/周期单位是微秒，20000/100000 表示 20ms/100ms；C 错在 cpu.weight 与 cpu.max 是相互独立的接口；D 错在 nice 只影响 fair 类的权重，与是否受 cpu.max 约束无关。"
+    },
+    {
+      "q": "在未开启 PREEMPT_RT 的主线内核上，高优先级 RT 任务 H 等待一个普通 mutex，该锁被低优先级任务 L 持有，中间优先级任务 M 持续占用 CPU。下列判断正确的是？",
+      "options": [
+        "普通 mutex 会自动做优先级继承，L 会立刻继承 H 的优先级，所以 M 无法干扰；",
+        "spinlock 与 mutex 都实现了优先级继承，因此问题只会来自中断。",
+        "只要把 L 的 nice 设为 -20，就等价于优先级继承；",
+        "主线普通 mutex 默认不做优先级继承，M 可能一直抢占 L，使 H 的等待时间无界拉长；可改用 rtmutex（内核）或 PREEMPT_RT，用户态显式使用 PTHREAD_PRIO_INHERIT，并尽量缩短临界区、减少跨优先级共享锁；"
+      ],
+      "answer": 3,
+      "explain": "正确项是 D。未开启 PREEMPT_RT 时普通 mutex 不做 PI；rtmutex 才实现优先级继承，PREEMPT_RT 会把普通 mutex 换成基于 rtmutex 的实现；用户态 PI 依赖 futex 的 FUTEX_LOCK_PI 类操作与 PTHREAD_PRIO_INHERIT 属性。A 错在把 rtmutex 的语义套到普通 mutex 上；C 错在 nice 只是 fair 类内部权重，且不能解决锁反转；B 错在自旋锁不做优先级继承，且不可抢占区本身就会阻塞高优先级任务。"
+    }
+  ]
+}

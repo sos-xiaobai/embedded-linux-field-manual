@@ -1,0 +1,49 @@
+{
+  "chapter": "16-block-storage",
+  "questions": [
+    {
+      "q": "关于块设备与 MTD 两条存储栈，下列说法正确的是？",
+      "options": [
+        "raw NAND 上的 UBIFS 依赖 UBI 卷；/dev/mtdN 是 MTD 字符设备；ext4 需要真正的块设备，squashfs 可通过只读的 ubiblock 在 raw NAND 上使用；",
+        "`/dev/mtdblockN` 是带磨损均衡与坏块管理的完整块设备，可直接在 raw NAND 上 mkfs.ext4 并挂载运行；",
+        "bio 只用于 MTD 路径，块设备从 page cache 直接写入驱动，不经过 bio 与 blk-mq；",
+        "blk-mq 只用于 NVMe，eMMC 与 SD 仍走单队列块层。"
+      ],
+      "answer": 0,
+      "explain": "正确项是 A。raw NAND 是 MTD 设备，UBIFS 工作在 UBI 卷上，squashfs 可通过 CONFIG_MTD_UBI_BLOCK 提供的只读 ubiblock 承载。B 错在 mtdblock 没有磨损均衡与坏块管理，内核明确建议 NAND 使用 UBI block/文件系统；C 错在块设备 I/O 正是通过 bio → request → blk-mq → 驱动完成的；D 错在 eMMC/SD 的 MMC 块驱动通过 mmc_mq_ops 接在 blk-mq 上，NVMe 只是多硬件队列的典型用户之一。"
+    },
+    {
+      "q": "关于 bio、request 与 blk-mq，下列表述正确的是？",
+      "options": [
+        "一个 bio 只能描述一个物理页，因此块层无需合并即按页下发；",
+        "bio 描述设备、扇区、页向量、操作标志与完成回调；块层可把相邻 bio 合并成 request，再由 blk-mq 的软件队列/调度器/硬件队列下发；块层与设备不保证请求完成顺序；",
+        "blk-mq 的调度器可以跨所有硬件队列重排请求，并保证先提交的请求先完成；",
+        "`REQ_FUA` 表示请求完成后丢弃该数据，`REQ_PREFLUSH` 表示预读。"
+      ],
+      "answer": 1,
+      "explain": "正确项是 B。bio 可包含多个不连续页的向量（scatter-gather），记录 `bi_bdev`、`bi_opf`、`bi_iter`、`bi_io_vec`、`bi_end_io` 等；块层可以把 bio 合并为 request；blk-mq 有每 CPU 软件队列、硬件队列与 tag，完成顺序没有全局保证。A 错在 bio 支持多页向量且合并是块层的重要优化；C 错在调度只发生在同一队列之内，且不保证完成顺序；D 错在 `REQ_FUA` 表示“写完成即持久”，`REQ_PREFLUSH` 表示“本次 I/O 前先刷缓存”。"
+    },
+    {
+      "q": "关于 UBI 与 MTD 的运维与观测，下列说法正确的是？",
+      "options": [
+        "`ubiformat /dev/mtd4` 只是在现有数据后附加 UBI 头，不会破坏原内容；",
+        "UBI 会预留坏块池并保证设备不会出现坏块，因此无需关注 `bad_peb_count`。",
+        "UBI 本身是文件系统，可直接 `mount -t ubifs /dev/mtd4`；",
+        "UBI 把物理擦除块（PEB）映射为逻辑擦除块（LEB），负责坏块处理、磨损均衡与卷管理；`ubinfo -a` 与 `/sys/class/ubi/ubi0/{bad_peb_count,max_ec}` 可用于观测，`ubiblock` 提供只读块设备；"
+      ],
+      "answer": 3,
+      "explain": "正确项是 D。UBI 是卷管理与磨损均衡层，不是文件系统；UBIFS 在其卷上运行；`ubinfo` 与 `/sys/class/ubi/*` 暴露坏块、擦除计数与可用 LEB 等信息；`MTD_UBI_BLOCK` 提供只读 ubiblock。A 错在 `ubiformat` 会擦除整个 MTD 分区后写入 UBI 镜像；C 错在 UBI 不是文件系统，UBIFS 挂载的是 `ubi0:rootfs` 这类卷而不是 `/dev/mtd4`；B 错在 UBI 只能管理坏块并预留坏块池，不能阻止坏块出现，`bad_peb_count` 增长正是要关注的信号。"
+    },
+    {
+      "q": "关于 eMMC 的寿命字段与 fsync 的掉电持久性，下列说法正确的是？",
+      "options": [
+        "只要调用 `fsync()`，即使 eMMC 的写缓存不实现 flush，数据也一定不会丢；",
+        "`life_time` 是内核已经换算好的百分比整数（例如 0–100），直接读取即可；",
+        "eMMC 的 `pre_eol_info`、`life_time` 是内核导出的原始 EXT_CSD 字节，数值语义要按 JEDEC eMMC 规范与器件手册解释；`fsync` 的持久性依赖文件系统回写/日志、块层的 PREFLUSH/FUA 与设备真正执行 cache flush，量产前应做掉电测试；",
+        "`discard`/TRIM 会把闪存数据清零，且能保证掉电一致性，因此可以代替 `fsync`。"
+      ],
+      "answer": 2,
+      "explain": "正确项是 C。MMC 核心在卡设备 sysfs 中导出 `pre_eol_info`（一个字节）与 `life_time`（两个字节：TYP_A/TYP_B），它们都是原始 EXT_CSD 字段，含义与阈值由 JEDEC 规范和器件手册定义；`fsync` 要经过文件系统 → REQ_PREFLUSH/REQ_FUA → 驱动/设备的 cache flush 才能兑现，设备不配合就无法保证。A 错在设备不执行 flush 时文件系统无能为力；B 错在 `life_time` 是两个十六进制字节，不是内核换算的百分比；D 错在 discard/TRIM 只表示“这些块不再使用”，不保证清零、不是安全擦除，也不能替代 `fsync`。"
+    }
+  ]
+}
