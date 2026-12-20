@@ -5,12 +5,16 @@
 
 一套为**有 STM32 裸机经验、计算机背景、正在或准备从事嵌入式 Linux 驱动开发**的工程师准备的中文学习手册。它是一个**完全离线的静态网站**：不需要服务器、不加载任何外部脚本/字体/CDN，双击 `index.html` 即可阅读；也可用本地静态服务器预览。
 
+**在线访问（GitHub Pages）：** <https://sos-xiaobai.github.io/embedded-linux-field-manual/>  
+**GitHub 仓库：** <https://github.com/sos-xiaobai/embedded-linux-field-manual>
+
 ---
 
 ## 立即开始
 
-1. **直接打开：** 双击 [index.html](index.html)（Chrome / Edge / Firefox / Safari 现代版本）。
-2. 或本地预览：
+1. **在线访问：** 打开 <https://sos-xiaobai.github.io/embedded-linux-field-manual/>（GitHub Pages，HTTPS）。
+2. **离线打开：** 双击 [index.html](index.html)（Chrome / Edge / Firefox / Safari 现代版本）。
+3. 或本地预览：
 
    ```bash
    npm run serve
